@@ -1,0 +1,35 @@
+ Especificación del problema 
+El problema consiste en organizar y administrar los horarios de la carrera de 
+Ingeniería en Tecnologías de la Información (ITI), garantizando que no existan 
+traslapes entre asignaturas, grupos, docentes y aulas durante el periodo escolar. Se 
+requiere permitir la consulta, generación y validación de horarios, atendiendo 
+restricciones de disponibilidad y capacidad. 
+Objetivos: 
+• Evitar conflictos de uso simultáneo de recursos (docentes, aulas, grupos). 
+• Facilitar la administración de catálogos (materias, docentes, aulas y grupos). 
+• Proveer una vista clara de horarios por grupo, docente o aula. 
+• Permitir la validación de restricciones y la detección de traslapes. 
+Recursos y restricciones: 
+• Un docente no puede impartir dos materias en la misma franja horaria. 
+• Un aula no puede albergar dos grupos a la vez. 
+• Un grupo no puede cursar dos materias al mismo tiempo. 
+• Se respetan ventanas de tiempo y días laborables (Lunes–Viernes). 
+ 
+2. Diseño de componentes 
+Componentes Principales: 
+1) Gestión de Materias: alta/baja/cambio y atributos (clave, nombre, semestre, 
+horas/semana). 
+2) Gestión de Docentes: alta/baja/cambio, datos de contacto y disponibilidad. 
+3) Gestión de Aulas: clave, capacidad, tipo (teoría/laboratorio/cómputo). 
+4) Gestión de Grupos: clave (p.ej., ITI-602), semestre, turno y cupo. 
+5) Motor de Asignación: genera propuestas de horario considerando restricciones 
+duras (no traslapes) y blandas (preferencias). 
+6) Validador de Conflictos: revisa traslapes por docente, aula y grupo; reporte de 
+incidencias. 
+7) Consulta de Horarios: vistas por grupo, por docente y por aula; exportación a 
+PDF/Excel. 
+8) Autenticación y Roles: rol “Coordinación” (edición total) y rol “Consulta” (sólo 
+lectura). 
+Modelo de datos (resumen): Docente, Materia, Grupo, Aula, Horario, con relaciones 
+1–N hacia Horario y asociaciones de Materia/Grupo/Docente/Aula en cada registro de 
+Horario
