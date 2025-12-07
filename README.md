@@ -525,37 +525,9 @@ def validar_restricciones(sesión, horario_actual):
 
 ### Instalación Paso a Paso
 
-```bash
-# 1. Clonar o descargar el proyecto
-cd c:\xammp\htdocs\PaginaOrdenamiento
-
-# 2. Crear entorno virtual
-python -m venv .venv
-
-# 3. Activar entorno
-# Windows:
-.venv\Scripts\activate
-# Linux/Mac:
-source .venv/bin/activate
-
-# 4. Instalar dependencias
-pip install flask flask-cors cython
-
-# 5. Compilar módulo Cython
-python setup.py build_ext --inplace
-
-# 6. Iniciar servidor backend
-python server.py
-# Debería mostrar: "🚀 Servidor de Backtracking con Cython iniciado"
-
-# 7. Abrir index.html en navegador
-# http://localhost/PaginaOrdenamiento/index.html
-```
-
-### Uso de Archivos Batch (Windows)
-
 **instalar.bat:**  Instala dependencias y compila Cython  
 **iniciar.bat:**   Inicia el servidor Flask
+
 
 ---
 
