@@ -22,6 +22,7 @@
 
     // ========== Navigation ===========
     function initNavigation() {
+        // Main sections navigation
         document.querySelectorAll('.nav-btn').forEach(btn => {
             btn.addEventListener('click', () => {
                 const section = btn.dataset.section;
@@ -29,6 +30,17 @@
                 document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
                 btn.classList.add('active');
                 el(`section-${section}`).classList.add('active');
+            });
+        });
+
+        // Catalog tabs navigation
+        document.querySelectorAll('.catalog-tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                const catalog = tab.dataset.catalog;
+                document.querySelectorAll('.catalog-tab').forEach(t => t.classList.remove('active'));
+                document.querySelectorAll('.catalog-panel').forEach(p => p.classList.remove('active'));
+                tab.classList.add('active');
+                el(`catalog-${catalog}`).classList.add('active');
             });
         });
     }
@@ -803,39 +815,159 @@
 
     function exportPDF() {
         const { jsPDF } = window.jspdf;
-        const doc = new jsPDF();
         
-        doc.setFontSize(18);
-        doc.text('Horario ITI - Planificación', 14, 20);
-        doc.setFontSize(10);
-        doc.text(`Generado: ${new Date().toLocaleString()}`, 14, 28);
-        
-        doc.setFontSize(12);
-        doc.text('Estadísticas', 14, 38);
-        doc.setFontSize(10);
-        doc.text(`Sesiones: ${state.horario.length}`, 14, 45);
-        const total = state.solicitudes.reduce((a, s) => a + s.horas, 0);
-        const cob = total ? Math.round((state.horario.length / total) * 100) : 0;
-        doc.text(`Cobertura: ${cob}%`, 14, 51);
-        
-        const tableData = state.horario.map(h => [
-            h.day, `${h.hour}:00`,
-            getNombre('grupos', h.grupoId),
-            getNombre('materias', h.materiaId),
-            getNombre('docentes', h.docenteId),
-            getNombre('aulas', h.aulaId)
-        ]);
-        
-        doc.autoTable({
-            startY: 58,
-            head: [['Día', 'Hora', 'Grupo', 'Materia', 'Docente', 'Aula']],
-            body: tableData,
-            styles: { fontSize: 8 },
-            headStyles: { fillColor: [34, 211, 238] }
+        if (!state.grupos.length) {
+            Swal.fire('Info', 'No hay grupos para exportar', 'info');
+            return;
+        }
+
+        // Crear PDF en orientación horizontal (landscape)
+        const doc = new jsPDF({
+            orientation: 'landscape',
+            unit: 'mm',
+            format: 'letter'
         });
-        
-        doc.save('horario.pdf');
-        showSuccess('PDF exportado');
+
+        let isFirstPage = true;
+
+        // Generar una página por cada grupo
+        state.grupos.forEach((grupo, index) => {
+            if (!isFirstPage) {
+                doc.addPage();
+            }
+            isFirstPage = false;
+
+            // Filtrar horario del grupo
+            const horarioGrupo = state.horario.filter(h => h.grupoId === grupo.id);
+
+            // Header de la página
+            doc.setFillColor(34, 211, 238);
+            doc.rect(0, 0, 280, 25, 'F');
+            
+            doc.setTextColor(255, 255, 255);
+            doc.setFontSize(20);
+            doc.setFont(undefined, 'bold');
+            doc.text(`Horario: ${grupo.clave}`, 14, 12);
+            
+            doc.setFontSize(11);
+            doc.setFont(undefined, 'normal');
+            doc.text(`Semestre ${grupo.semestre} - Turno ${grupo.turno}`, 14, 19);
+            
+            doc.setFontSize(9);
+            doc.text(`Generado: ${new Date().toLocaleDateString()}`, 230, 12);
+            doc.text(`Cupo: ${grupo.cupo} estudiantes`, 230, 19);
+
+            // Crear tabla de horarios (formato grid)
+            const startY = 32;
+            const startX = 10;
+            const colWidth = 52; // Ancho de cada columna (día)
+            const rowHeight = 12; // Alto de cada fila (hora)
+            const headerHeight = 10;
+
+            // Dibujar encabezado con días
+            doc.setFillColor(30, 41, 59);
+            doc.rect(startX, startY, 20, headerHeight, 'F'); // Celda "Hora"
+            
+            doc.setTextColor(255, 255, 255);
+            doc.setFontSize(10);
+            doc.setFont(undefined, 'bold');
+            doc.text('Hora', startX + 10, startY + 7, { align: 'center' });
+
+            DAYS.forEach((day, dayIdx) => {
+                const x = startX + 20 + (dayIdx * colWidth);
+                doc.setFillColor(34, 211, 238);
+                doc.rect(x, startY, colWidth, headerHeight, 'F');
+                doc.setTextColor(255, 255, 255);
+                doc.text(day, x + colWidth / 2, startY + 7, { align: 'center' });
+            });
+
+            // Dibujar filas de horarios
+            doc.setFont(undefined, 'normal');
+            HOURS.forEach((hour, hourIdx) => {
+                const y = startY + headerHeight + (hourIdx * rowHeight);
+
+                // Columna de hora
+                doc.setFillColor(51, 65, 85);
+                doc.rect(startX, y, 20, rowHeight, 'F');
+                doc.setTextColor(255, 255, 255);
+                doc.setFontSize(9);
+                doc.text(`${hour}:00`, startX + 10, y + 8, { align: 'center' });
+
+                // Columnas de días
+                DAYS.forEach((day, dayIdx) => {
+                    const x = startX + 20 + (dayIdx * colWidth);
+                    
+                    // Buscar sesión para este día y hora
+                    const sesion = horarioGrupo.find(h => h.day === day && h.hour === hour);
+                    
+                    if (sesion) {
+                        // Celda con clase
+                        doc.setFillColor(168, 85, 247, 0.15);
+                        doc.rect(x, y, colWidth, rowHeight, 'F');
+                        
+                        // Borde
+                        doc.setDrawColor(168, 85, 247);
+                        doc.setLineWidth(0.3);
+                        doc.rect(x, y, colWidth, rowHeight);
+                        
+                        // Contenido
+                        doc.setTextColor(30, 41, 59);
+                        doc.setFontSize(7);
+                        doc.setFont(undefined, 'bold');
+                        
+                        const materia = getNombre('materias', sesion.materiaId);
+                        const docente = getNombre('docentes', sesion.docenteId);
+                        const aula = getNombre('aulas', sesion.aulaId);
+                        
+                        // Dividir texto largo
+                        const materiaLines = doc.splitTextToSize(materia, colWidth - 4);
+                        const docenteLines = doc.splitTextToSize(docente, colWidth - 4);
+                        
+                        let textY = y + 3;
+                        materiaLines.slice(0, 2).forEach(line => {
+                            doc.text(line, x + 2, textY);
+                            textY += 2.5;
+                        });
+                        
+                        doc.setFont(undefined, 'normal');
+                        doc.setFontSize(6);
+                        doc.setTextColor(100, 116, 139);
+                        
+                        docenteLines.slice(0, 1).forEach(line => {
+                            doc.text(line, x + 2, textY);
+                            textY += 2.5;
+                        });
+                        
+                        doc.text(aula, x + 2, textY);
+                    } else {
+                        // Celda vacía
+                        doc.setFillColor(248, 250, 252);
+                        doc.rect(x, y, colWidth, rowHeight, 'F');
+                        doc.setDrawColor(226, 232, 240);
+                        doc.setLineWidth(0.1);
+                        doc.rect(x, y, colWidth, rowHeight);
+                    }
+                });
+            });
+
+            // Footer con estadísticas
+            const footerY = startY + headerHeight + (HOURS.length * rowHeight) + 5;
+            doc.setTextColor(100, 116, 139);
+            doc.setFontSize(8);
+            doc.setFont(undefined, 'normal');
+            
+            const totalHoras = horarioGrupo.length;
+            const materiasUnicas = new Set(horarioGrupo.map(h => h.materiaId)).size;
+            const docentesUnicos = new Set(horarioGrupo.map(h => h.docenteId)).size;
+            
+            doc.text(`Total de horas: ${totalHoras}`, startX, footerY);
+            doc.text(`Materias: ${materiasUnicas}`, startX + 50, footerY);
+            doc.text(`Docentes: ${docentesUnicos}`, startX + 100, footerY);
+            doc.text(`Página ${index + 1} de ${state.grupos.length}`, 240, footerY);
+        });
+
+        doc.save('horarios-ITI.pdf');
+        showSuccess(`PDF generado con ${state.grupos.length} horarios`);
     }
 
     function download(filename, content) {
@@ -878,7 +1010,39 @@
     }
 
     // ========== Seed Data ===========
-    function seed() {
+    async function loadSeedData() {
+        try {
+            console.log('🔄 Cargando seed_data.json...');
+            const resp = await fetch('seed_data.json');
+            if (!resp.ok) throw new Error('seed_data.json no disponible');
+            const data = await resp.json();
+            const cat = data.catalogos || {};
+
+            state.materias = cat.materias || [];
+            state.docentes = cat.docentes || [];
+            state.aulas = cat.aulas || [];
+            state.grupos = cat.grupos || [];
+            state.solicitudes = data.solicitudes || [];
+            state.horario = data.horario || [];
+            
+            console.log('✅ Datos cargados:', {
+                materias: state.materias.length,
+                docentes: state.docentes.length,
+                aulas: state.aulas.length,
+                grupos: state.grupos.length,
+                solicitudes: state.solicitudes.length,
+                horario: state.horario.length
+            });
+            
+            updateStats();
+        } catch (err) {
+            console.error('❌ Error al cargar seed JSON:', err);
+            console.warn('Usando datos de ejemplo...');
+            seedFallback();
+        }
+    }
+
+    function seedFallback() {
         state.materias.push(
             { id: crypto.randomUUID(), clave: 'ITI-602', nombre: 'Algoritmos Avanzados', semestre: 6, horas: 4 },
             { id: crypto.randomUUID(), clave: 'ITI-502', nombre: 'Bases de Datos', semestre: 5, horas: 3 }
@@ -898,12 +1062,14 @@
     }
 
     // ========== Init ===========
-    function init() {
-        seed();
+    async function init() {
+        await loadSeedData();
         initNavigation();
         renderCatalogs();
         renderSolicitudes();
+        renderHorario();
         updateStats();
+        updateSelects();
         
         el('vista-tipo').addEventListener('change', updateSelects);
         el('vista-id').addEventListener('change', renderHorario);

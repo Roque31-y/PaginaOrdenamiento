@@ -691,3 +691,115 @@ textarea:focus {
         width: 100%;
     }
 }
+
+/* ========== Catalog Tabs ========== */
+.catalog-tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 24px;
+    border-bottom: 2px solid var(--border);
+    overflow-x: auto;
+}
+
+.catalog-tab {
+    background: transparent;
+    border: none;
+    color: var(--muted);
+    font-size: 1rem;
+    font-weight: 600;
+    padding: 16px 24px;
+    cursor: pointer;
+    transition: all 0.2s;
+    border-bottom: 3px solid transparent;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+}
+
+.catalog-tab:hover {
+    color: var(--primary);
+    background: rgba(34,211,238,0.05);
+}
+
+.catalog-tab.active {
+    color: var(--primary);
+    border-bottom-color: var(--primary);
+    background: rgba(34,211,238,0.08);
+}
+
+.catalog-tab i {
+    font-size: 1.2rem;
+}
+
+.catalog-panel {
+    display: none;
+    animation: fadeIn 0.3s ease;
+}
+
+.catalog-panel.active {
+    display: block;
+}
+
+.catalog-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+    padding: 24px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+}
+
+.catalog-info h3 {
+    font-size: 1.5rem;
+    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.catalog-info p {
+    color: var(--muted);
+    font-size: 0.95rem;
+}
+
+.catalog-content {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px;
+    min-height: 400px;
+}
+
+/* ========== Items Grid ========== */
+.items-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 16px;
+}
+
+.items-grid:empty::before {
+    content: 'No hay registros. Haz clic en el botón "+" para agregar.';
+    color: var(--muted);
+    font-style: italic;
+    display: block;
+    text-align: center;
+    padding: 60px 20px;
+    grid-column: 1 / -1;
+    background: rgba(255,255,255,0.02);
+    border: 2px dashed var(--border);
+    border-radius: 12px;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

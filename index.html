@@ -61,45 +61,83 @@
                     <p class="section-description">Administra materias, docentes, aulas y grupos del programa ITI</p>
                 </div>
 
-                <div class="cards-grid">
-                    <div class="card">
-                        <div class="card-header">
+                <!-- Sub-navegación de catálogos -->
+                <nav class="catalog-tabs">
+                    <button class="catalog-tab active" data-catalog="materias">
+                        <i class="bi bi-journal-text"></i> Materias
+                    </button>
+                    <button class="catalog-tab" data-catalog="docentes">
+                        <i class="bi bi-person-badge"></i> Docentes
+                    </button>
+                    <button class="catalog-tab" data-catalog="aulas">
+                        <i class="bi bi-building"></i> Aulas
+                    </button>
+                    <button class="catalog-tab" data-catalog="grupos">
+                        <i class="bi bi-people"></i> Grupos
+                    </button>
+                </nav>
+
+                <!-- Panel de Materias -->
+                <div id="catalog-materias" class="catalog-panel active">
+                    <div class="catalog-header">
+                        <div class="catalog-info">
                             <h3><i class="bi bi-journal-text"></i> Materias</h3>
-                            <button class="btn primary small" onclick="openMateriaModal()">+ Agregar</button>
+                            <p>Catálogo de asignaturas del programa ITI</p>
                         </div>
-                        <div class="card-body">
-                            <div id="tabla-materias" class="items-list"></div>
-                        </div>
+                        <button class="btn primary" onclick="openMateriaModal()">
+                            <i class="bi bi-plus-circle"></i> Nueva Materia
+                        </button>
                     </div>
+                    <div class="catalog-content">
+                        <div id="tabla-materias" class="items-grid"></div>
+                    </div>
+                </div>
 
-                    <div class="card">
-                        <div class="card-header">
+                <!-- Panel de Docentes -->
+                <div id="catalog-docentes" class="catalog-panel">
+                    <div class="catalog-header">
+                        <div class="catalog-info">
                             <h3><i class="bi bi-person-badge"></i> Docentes</h3>
-                            <button class="btn primary small" onclick="openDocenteModal()">+ Agregar</button>
+                            <p>Personal académico con disponibilidad de horarios</p>
                         </div>
-                        <div class="card-body">
-                            <div id="tabla-docentes" class="items-list"></div>
-                        </div>
+                        <button class="btn primary" onclick="openDocenteModal()">
+                            <i class="bi bi-plus-circle"></i> Nuevo Docente
+                        </button>
                     </div>
+                    <div class="catalog-content">
+                        <div id="tabla-docentes" class="items-grid"></div>
+                    </div>
+                </div>
 
-                    <div class="card">
-                        <div class="card-header">
+                <!-- Panel de Aulas -->
+                <div id="catalog-aulas" class="catalog-panel">
+                    <div class="catalog-header">
+                        <div class="catalog-info">
                             <h3><i class="bi bi-building"></i> Aulas</h3>
-                            <button class="btn primary small" onclick="openAulaModal()">+ Agregar</button>
+                            <p>Espacios físicos disponibles para clases</p>
                         </div>
-                        <div class="card-body">
-                            <div id="tabla-aulas" class="items-list"></div>
-                        </div>
+                        <button class="btn primary" onclick="openAulaModal()">
+                            <i class="bi bi-plus-circle"></i> Nueva Aula
+                        </button>
                     </div>
+                    <div class="catalog-content">
+                        <div id="tabla-aulas" class="items-grid"></div>
+                    </div>
+                </div>
 
-                    <div class="card">
-                        <div class="card-header">
+                <!-- Panel de Grupos -->
+                <div id="catalog-grupos" class="catalog-panel">
+                    <div class="catalog-header">
+                        <div class="catalog-info">
                             <h3><i class="bi bi-people"></i> Grupos</h3>
-                            <button class="btn primary small" onclick="openGrupoModal()">+ Agregar</button>
+                            <p>Grupos estudiantiles por semestre y turno</p>
                         </div>
-                        <div class="card-body">
-                            <div id="tabla-grupos" class="items-list"></div>
-                        </div>
+                        <button class="btn primary" onclick="openGrupoModal()">
+                            <i class="bi bi-plus-circle"></i> Nuevo Grupo
+                        </button>
+                    </div>
+                    <div class="catalog-content">
+                        <div id="tabla-grupos" class="items-grid"></div>
                     </div>
                 </div>
             </section>
