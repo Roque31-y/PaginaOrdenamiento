@@ -237,6 +237,11 @@ h1 {
     overflow-y: auto;
 }
 
+.card-body.no-scroll {
+    max-height: none;
+    overflow: visible;
+}
+
 /* ========== Items List ========== */
 .items-list {
     display: flex;
@@ -417,7 +422,7 @@ textarea:focus {
 
 /* ========== Schedule Grid ========== */
 .schedule-grid {
-    overflow: auto;
+    overflow: visible;
     border-radius: 12px;
 }
 

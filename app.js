@@ -6,7 +6,7 @@
 
 (() => {
     const DAYS = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes"];
-    const HOURS = Array.from({ length: 13 }, (_, i) => 8 + i);
+    const HOURS = Array.from({ length: 14 }, (_, i) => 7 + i);
 
     const state = {
         role: "coordinacion",
@@ -343,7 +343,7 @@
             { label: 'Nombre', name: 'nombre', value: d?.nombre || '', required: true },
             { label: 'Correo', name: 'correo', type: 'email', value: d?.correo || '', required: true },
             { label: 'Días disponibles', name: 'dias', type: 'day-selector', options: DAYS, selected: d?.dias || [...DAYS] },
-            { label: 'Horario disponible', name: 'horario', type: 'time-range', desde: d?.desde || '08:00', hasta: d?.hasta || '18:00' }
+            { label: 'Horario disponible', name: 'horario', type: 'time-range', desde: d?.desde || '07:00', hasta: d?.hasta || '18:00' }
         ], (data) => {
             const diasStr = data.get('dias');
             const docente = {
@@ -516,7 +516,7 @@
             { label: 'Aula', name: 'aula', type: 'select', required: true, options: state.aulas.map(a => ({ value: a.id, label: `${a.clave} (${a.tipo})` })) },
             { label: 'Horas requeridas/semana', name: 'horas', type: 'number', value: '', required: true, min: 1, max: 10 },
             { label: 'Días preferidos', name: 'dias', type: 'day-selector', options: DAYS, selected: [...DAYS] },
-            { label: 'Horario preferido', name: 'horario', type: 'time-range', desde: '08:00', hasta: '18:00' }
+            { label: 'Horario preferido', name: 'horario', type: 'time-range', desde: '07:00', hasta: '18:00' }
         ], (data) => {
             const diasStr = data.get('dias');
             const solicitud = {
@@ -814,24 +814,28 @@
     }
 
     function exportPDF() {
-        const { jsPDF } = window.jspdf;
-        
-        if (!state.grupos.length) {
-            Swal.fire('Info', 'No hay grupos para exportar', 'info');
-            return;
-        }
+        try {
+            const { jsPDF } = window.jspdf;
+            
+            if (!state.grupos.length) {
+                Swal.fire('Info', 'No hay grupos para exportar', 'info');
+                return;
+            }
 
-        // Crear PDF en orientación horizontal (landscape)
-        const doc = new jsPDF({
-            orientation: 'landscape',
-            unit: 'mm',
-            format: 'letter'
-        });
+            console.log('Iniciando exportación PDF...');
 
-        let isFirstPage = true;
+            // Crear PDF en orientación horizontal (landscape)
+            const doc = new jsPDF({
+                orientation: 'landscape',
+                unit: 'mm',
+                format: 'letter'
+            });
 
-        // Generar una página por cada grupo
-        state.grupos.forEach((grupo, index) => {
+            let isFirstPage = true;
+
+            // Generar una página por cada grupo
+            state.grupos.forEach((grupo, index) => {
+                console.log(`Generando página ${index + 1} para grupo ${grupo.clave}`);
             if (!isFirstPage) {
                 doc.addPage();
             }
@@ -840,134 +844,202 @@
             // Filtrar horario del grupo
             const horarioGrupo = state.horario.filter(h => h.grupoId === grupo.id);
 
-            // Header de la página
-            doc.setFillColor(34, 211, 238);
-            doc.rect(0, 0, 280, 25, 'F');
-            
-            doc.setTextColor(255, 255, 255);
-            doc.setFontSize(20);
-            doc.setFont(undefined, 'bold');
-            doc.text(`Horario: ${grupo.clave}`, 14, 12);
-            
-            doc.setFontSize(11);
-            doc.setFont(undefined, 'normal');
-            doc.text(`Semestre ${grupo.semestre} - Turno ${grupo.turno}`, 14, 19);
-            
+            // ==================== ENCABEZADO SUPERIOR ====================
+            // Logo y títulos (simulado con texto)
             doc.setFontSize(9);
-            doc.text(`Generado: ${new Date().toLocaleDateString()}`, 230, 12);
-            doc.text(`Cupo: ${grupo.cupo} estudiantes`, 230, 19);
-
-            // Crear tabla de horarios (formato grid)
-            const startY = 32;
-            const startX = 10;
-            const colWidth = 52; // Ancho de cada columna (día)
-            const rowHeight = 12; // Alto de cada fila (hora)
-            const headerHeight = 10;
-
-            // Dibujar encabezado con días
-            doc.setFillColor(30, 41, 59);
-            doc.rect(startX, startY, 20, headerHeight, 'F'); // Celda "Hora"
-            
-            doc.setTextColor(255, 255, 255);
-            doc.setFontSize(10);
+            doc.setTextColor(0, 0, 0);
             doc.setFont(undefined, 'bold');
-            doc.text('Hora', startX + 10, startY + 7, { align: 'center' });
+            doc.text('Universidad Politécnica de Victoria', 14, 10);
+            doc.setFont(undefined, 'normal');
+            doc.setFontSize(8);
+            doc.text('Secretaría de Educación', 14, 14);
+            
+            // Título principal
+            doc.setFontSize(14);
+            doc.setFont(undefined, 'bold');
+            doc.text('HORARIO DE CLASES', 140, 12, { align: 'center' });
 
-            DAYS.forEach((day, dayIdx) => {
-                const x = startX + 20 + (dayIdx * colWidth);
-                doc.setFillColor(34, 211, 238);
-                doc.rect(x, startY, colWidth, headerHeight, 'F');
-                doc.setTextColor(255, 255, 255);
-                doc.text(day, x + colWidth / 2, startY + 7, { align: 'center' });
+            // ==================== INFORMACIÓN DEL GRUPO ====================
+            const startInfoY = 20;
+            doc.setFontSize(9);
+            doc.setFont(undefined, 'normal');
+            
+            // Información en dos columnas
+            doc.setFont(undefined, 'bold');
+            doc.text('Grupo:', 14, startInfoY);
+            doc.setFont(undefined, 'normal');
+            doc.text(grupo.clave, 35, startInfoY);
+            
+            doc.setFont(undefined, 'bold');
+            doc.text('Matrícula:', 14, startInfoY + 5);
+            doc.setFont(undefined, 'normal');
+            doc.text(grupo.id.substring(0, 10), 35, startInfoY + 5);
+            
+            doc.setFont(undefined, 'bold');
+            doc.text('Periodo Escolar:', 14, startInfoY + 10);
+            doc.setFont(undefined, 'normal');
+            doc.text('ENERO-ABRIL 2025', 35, startInfoY + 10);
+            
+            doc.setFont(undefined, 'bold');
+            doc.text('Programa académico:', 14, startInfoY + 15);
+            doc.setFont(undefined, 'normal');
+            doc.text('INGENIERÍA EN TECNOLOGÍAS DE LA INFORMACIÓN', 35, startInfoY + 15);
+            
+            doc.setFont(undefined, 'bold');
+            doc.text('Plan de Estudio:', 14, startInfoY + 20);
+            doc.setFont(undefined, 'normal');
+            doc.text('ITI-2024', 35, startInfoY + 20);
+            
+            doc.setFont(undefined, 'bold');
+            doc.text('Sede:', 220, startInfoY + 20);
+            doc.setFont(undefined, 'normal');
+            doc.text('VICTORIA', 232, startInfoY + 20);
+
+            // Línea separadora
+            doc.setDrawColor(0, 0, 0);
+            doc.setLineWidth(0.5);
+            doc.line(14, startInfoY + 24, 266, startInfoY + 24);
+
+            // ==================== TABLA DE HORARIOS ====================
+            const tableStartY = startInfoY + 28;
+            const cellHeight = 14;
+            const colWidths = {
+                materia: 50,
+                profesor: 40,
+                grupo: 18,
+                lunes: 20,
+                martes: 20,
+                miercoles: 20,
+                jueves: 20,
+                viernes: 20,
+                sabado: 18
+            };
+
+            // Encabezados de la tabla
+            doc.setFillColor(240, 240, 240);
+            doc.setDrawColor(0, 0, 0);
+            doc.setLineWidth(0.5);
+            doc.setFont(undefined, 'bold');
+            doc.setFontSize(9);
+            doc.setTextColor(0, 0, 0);
+
+            // Headers
+            const headers = [
+                { text: 'Materias', width: colWidths.materia },
+                { text: 'Profesor', width: colWidths.profesor },
+                { text: 'Grupo', width: colWidths.grupo },
+                { text: 'Lunes', width: colWidths.lunes },
+                { text: 'Martes', width: colWidths.martes },
+                { text: 'Miércoles', width: colWidths.miercoles },
+                { text: 'Jueves', width: colWidths.jueves },
+                { text: 'Viernes', width: colWidths.viernes },
+                { text: 'Sábado', width: colWidths.sabado }
+            ];
+
+            let currentX = 14;
+            headers.forEach(header => {
+                if (header.width > 0) {
+                    doc.setFillColor(240, 240, 240);
+                    doc.rect(currentX, tableStartY, header.width, cellHeight, 'FD');
+                    doc.text(header.text, currentX + (header.width / 2), tableStartY + 9, { align: 'center' });
+                    currentX += header.width;
+                }
             });
 
-            // Dibujar filas de horarios
+            // Agrupar horario por materia
+            const materiaMap = {};
+            horarioGrupo.forEach(h => {
+                const key = `${h.materiaId}-${h.docenteId}`;
+                if (!materiaMap[key]) {
+                    materiaMap[key] = {
+                        materia: getNombre('materias', h.materiaId),
+                        docente: getNombre('docentes', h.docenteId),
+                        grupo: grupo.clave,
+                        dias: { Lunes: [], Martes: [], Miércoles: [], Jueves: [], Viernes: [], Sábado: [] }
+                    };
+                }
+                materiaMap[key].dias[h.day].push(h.hour);
+            });
+
+            // Renderizar filas
+            let currentY = tableStartY + cellHeight;
             doc.setFont(undefined, 'normal');
-            HOURS.forEach((hour, hourIdx) => {
-                const y = startY + headerHeight + (hourIdx * rowHeight);
+            doc.setFontSize(8);
 
-                // Columna de hora
-                doc.setFillColor(51, 65, 85);
-                doc.rect(startX, y, 20, rowHeight, 'F');
-                doc.setTextColor(255, 255, 255);
-                doc.setFontSize(9);
-                doc.text(`${hour}:00`, startX + 10, y + 8, { align: 'center' });
+            Object.values(materiaMap).forEach(item => {
+                currentX = 14;
 
-                // Columnas de días
-                DAYS.forEach((day, dayIdx) => {
-                    const x = startX + 20 + (dayIdx * colWidth);
-                    
-                    // Buscar sesión para este día y hora
-                    const sesion = horarioGrupo.find(h => h.day === day && h.hour === hour);
-                    
-                    if (sesion) {
-                        // Celda con clase
-                        doc.setFillColor(168, 85, 247, 0.15);
-                        doc.rect(x, y, colWidth, rowHeight, 'F');
+                // Materia
+                if (colWidths.materia > 0) {
+                    doc.setFillColor(255, 255, 255);
+                    doc.rect(currentX, currentY, colWidths.materia, cellHeight, 'FD');
+                    const materiaLines = doc.splitTextToSize(item.materia, colWidths.materia - 4);
+                    doc.setFont(undefined, 'bold');
+                    doc.text(materiaLines.slice(0, 2), currentX + 2, currentY + 5);
+                    doc.setFont(undefined, 'normal');
+                    currentX += colWidths.materia;
+                }
+
+                // Profesor
+                if (colWidths.profesor > 0) {
+                    doc.setFillColor(255, 255, 255);
+                    doc.rect(currentX, currentY, colWidths.profesor, cellHeight, 'FD');
+                    const profLines = doc.splitTextToSize(item.docente, colWidths.profesor - 4);
+                    doc.text(profLines.slice(0, 2), currentX + 2, currentY + 5);
+                    currentX += colWidths.profesor;
+                }
+
+                // Grupo
+                if (colWidths.grupo > 0) {
+                    doc.setFillColor(255, 255, 255);
+                    doc.rect(currentX, currentY, colWidths.grupo, cellHeight, 'FD');
+                    doc.text(item.grupo, currentX + (colWidths.grupo / 2), currentY + 9, { align: 'center' });
+                    currentX += colWidths.grupo;
+                }
+
+                // Días de la semana
+                ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'].forEach(dia => {
+                    const width = dia === 'Sábado' ? colWidths.sabado : colWidths[dia.toLowerCase()];
+                    if (width > 0) {
+                        doc.setFillColor(255, 255, 255);
+                        doc.rect(currentX, currentY, width, cellHeight, 'FD');
                         
-                        // Borde
-                        doc.setDrawColor(168, 85, 247);
-                        doc.setLineWidth(0.3);
-                        doc.rect(x, y, colWidth, rowHeight);
+                        if (item.dias[dia] && item.dias[dia].length > 0) {
+                            const horas = item.dias[dia].sort((a, b) => a - b);
+                            doc.setFontSize(7);
+                            let textY = currentY + 4;
+                            horas.slice(0, 3).forEach(h => {
+                                doc.text(`${h}:00-${h + 1}:00`, currentX + (width / 2), textY, { align: 'center' });
+                                textY += 3;
+                            });
+                            doc.setFontSize(8);
+                        }
                         
-                        // Contenido
-                        doc.setTextColor(30, 41, 59);
-                        doc.setFontSize(7);
-                        doc.setFont(undefined, 'bold');
-                        
-                        const materia = getNombre('materias', sesion.materiaId);
-                        const docente = getNombre('docentes', sesion.docenteId);
-                        const aula = getNombre('aulas', sesion.aulaId);
-                        
-                        // Dividir texto largo
-                        const materiaLines = doc.splitTextToSize(materia, colWidth - 4);
-                        const docenteLines = doc.splitTextToSize(docente, colWidth - 4);
-                        
-                        let textY = y + 3;
-                        materiaLines.slice(0, 2).forEach(line => {
-                            doc.text(line, x + 2, textY);
-                            textY += 2.5;
-                        });
-                        
-                        doc.setFont(undefined, 'normal');
-                        doc.setFontSize(6);
-                        doc.setTextColor(100, 116, 139);
-                        
-                        docenteLines.slice(0, 1).forEach(line => {
-                            doc.text(line, x + 2, textY);
-                            textY += 2.5;
-                        });
-                        
-                        doc.text(aula, x + 2, textY);
-                    } else {
-                        // Celda vacía
-                        doc.setFillColor(248, 250, 252);
-                        doc.rect(x, y, colWidth, rowHeight, 'F');
-                        doc.setDrawColor(226, 232, 240);
-                        doc.setLineWidth(0.1);
-                        doc.rect(x, y, colWidth, rowHeight);
+                        currentX += width;
                     }
                 });
+
+                currentY += cellHeight;
             });
 
-            // Footer con estadísticas
-            const footerY = startY + headerHeight + (HOURS.length * rowHeight) + 5;
-            doc.setTextColor(100, 116, 139);
-            doc.setFontSize(8);
+            // ==================== PIE DE PÁGINA ====================
+            doc.setFontSize(7);
             doc.setFont(undefined, 'normal');
+            doc.setTextColor(100, 100, 100);
             
-            const totalHoras = horarioGrupo.length;
-            const materiasUnicas = new Set(horarioGrupo.map(h => h.materiaId)).size;
-            const docentesUnicos = new Set(horarioGrupo.map(h => h.docenteId)).size;
-            
-            doc.text(`Total de horas: ${totalHoras}`, startX, footerY);
-            doc.text(`Materias: ${materiasUnicas}`, startX + 50, footerY);
-            doc.text(`Docentes: ${docentesUnicos}`, startX + 100, footerY);
-            doc.text(`Página ${index + 1} de ${state.grupos.length}`, 240, footerY);
-        });
+            const footerY = 195;
+            doc.text('UNIVERSIDAD POLITÉCNICA DE VICTORIA', 14, footerY);
+            doc.text(`Total de horas: ${horarioGrupo.length}`, 140, footerY, { align: 'center' });
+            doc.text(`Página ${index + 1} de ${state.grupos.length}`, 252, footerY);
+            });
 
-        doc.save('horarios-ITI.pdf');
-        showSuccess(`PDF generado con ${state.grupos.length} horarios`);
+            console.log('Guardando PDF...');
+            doc.save('horarios-ITI.pdf');
+            showSuccess(`PDF generado con ${state.grupos.length} horarios`);
+        } catch (error) {
+            console.error('Error al exportar PDF:', error);
+            Swal.fire('Error', `No se pudo generar el PDF: ${error.message}`, 'error');
+        }
     }
 
     function download(filename, content) {
@@ -1048,7 +1120,7 @@
             { id: crypto.randomUUID(), clave: 'ITI-502', nombre: 'Bases de Datos', semestre: 5, horas: 3 }
         );
         state.docentes.push(
-            { id: crypto.randomUUID(), nombre: 'Ana Ruiz', correo: 'ana@uni.mx', dias: [...DAYS], desde: '08:00', hasta: '14:00' },
+            { id: crypto.randomUUID(), nombre: 'Ana Ruiz', correo: 'ana@uni.mx', dias: [...DAYS], desde: '07:00', hasta: '14:00' },
             { id: crypto.randomUUID(), nombre: 'Luis Pérez', correo: 'luis@uni.mx', dias: [...DAYS], desde: '10:00', hasta: '18:00' }
         );
         state.aulas.push(
