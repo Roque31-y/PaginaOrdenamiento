@@ -9,6 +9,7 @@
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js"></script>
+    <script src="https://d3js.org/d3.v7.min.js"></script>
 </head>
 <body>
     <div class="layout">
@@ -58,7 +59,7 @@
             <section id="section-catalogos" class="section active">
                 <div class="section-header">
                     <h2>Gestión de Catálogos</h2>
-                    <p class="section-description">Administra materias, docentes, aulas y grupos del programa ITI</p>
+                    <p class="section-description">Administra materias, docentes y grupos del programa ITI</p>
                 </div>
 
                 <!-- Sub-navegación de catálogos -->
@@ -68,9 +69,6 @@
                     </button>
                     <button class="catalog-tab" data-catalog="docentes">
                         <i class="bi bi-person-badge"></i> Docentes
-                    </button>
-                    <button class="catalog-tab" data-catalog="aulas">
-                        <i class="bi bi-building"></i> Aulas
                     </button>
                     <button class="catalog-tab" data-catalog="grupos">
                         <i class="bi bi-people"></i> Grupos
@@ -109,23 +107,7 @@
                     </div>
                 </div>
 
-                <!-- Panel de Aulas -->
-                <div id="catalog-aulas" class="catalog-panel">
-                    <div class="catalog-header">
-                        <div class="catalog-info">
-                            <h3><i class="bi bi-building"></i> Aulas</h3>
-                            <p>Espacios físicos disponibles para clases</p>
-                        </div>
-                        <button class="btn primary" onclick="openAulaModal()">
-                            <i class="bi bi-plus-circle"></i> Nueva Aula
-                        </button>
-                    </div>
-                    <div class="catalog-content">
-                        <div id="tabla-aulas" class="items-grid"></div>
-                    </div>
-                </div>
-
-                <!-- Panel de Grupos -->
+<!-- Panel de Grupos -->
                 <div id="catalog-grupos" class="catalog-panel">
                     <div class="catalog-header">
                         <div class="catalog-info">
@@ -161,7 +143,7 @@
             <section id="section-horarios" class="section">
                 <div class="section-header">
                     <h2>Visualización de Horarios</h2>
-                    <p class="section-description">Consulta horarios por grupo, docente o aula</p>
+                    <p class="section-description">Consulta horarios por grupo o docente</p>
                     <div class="actions-group">
                         <button id="btn-generar" class="btn primary">🤖 Generar con Backtracking</button>
                         <button id="btn-limpiar" class="btn ghost"><i class="bi bi-trash"></i> Limpiar Horario</button>
@@ -174,7 +156,6 @@
                             <select id="vista-tipo" class="select-input">
                                 <option value="grupo">Ver por Grupo</option>
                                 <option value="docente">Ver por Docente</option>
-                                <option value="aula">Ver por Aula</option>
                             </select>
                             <select id="vista-id" class="select-input"></select>
                         </div>
@@ -192,6 +173,7 @@
                     <p class="section-description">Detecta conflictos y exporta información</p>
                     <div class="actions-group">
                         <button id="btn-validar" class="btn primary"><i class="bi bi-search"></i> Validar Conflictos</button>
+                        <button id="btn-visualizar-grafo" class="btn primary"><i class="bi bi-diagram-3"></i> Visualizar Grafo</button>
                         <button id="btn-export-json" class="btn ghost"><i class="bi bi-filetype-json"></i> Exportar JSON</button>
                         <button id="btn-export-csv" class="btn ghost"><i class="bi bi-file-earmark-spreadsheet"></i> Exportar CSV</button>
                         <button id="btn-export-pdf" class="btn ghost">📕 Exportar PDF</button>
@@ -208,6 +190,34 @@
                 </div>
             </section>
         </main>
+    </div>
+
+    <!-- Modal de Grafo -->
+    <div id="modal-grafo" class="modal" style="display: none;">
+        <div class="modal-content" style="max-width: 95vw; max-height: 95vh; width: 1400px; height: 800px;">
+            <div class="modal-header">
+                <h3><i class="bi bi-diagram-3"></i> Grafo de Relaciones - Horarios</h3>
+                <button id="modal-grafo-close" class="btn-close">×</button>
+            </div>
+            <div class="modal-body" style="height: calc(100% - 60px); overflow: hidden;">
+                <div style="display: flex; gap: 15px; margin-bottom: 15px; align-items: center;">
+                    <label style="display: flex; align-items: center; gap: 8px;">
+                        <input type="checkbox" id="grafo-toggle-grupos" checked>
+                        <span style="color: #4A90E2; font-weight: bold;">● Grupos</span>
+                    </label>
+                    <label style="display: flex; align-items: center; gap: 8px;">
+                        <input type="checkbox" id="grafo-toggle-materias" checked>
+                        <span style="color: #E94B3C; font-weight: bold;">● Materias</span>
+                    </label>
+                    <label style="display: flex; align-items: center; gap: 8px;">
+                        <input type="checkbox" id="grafo-toggle-docentes" checked>
+                        <span style="color: #50C878; font-weight: bold;">● Docentes</span>
+                    </label>
+                    <button id="btn-reset-grafo" class="btn ghost" style="margin-left: auto;"><i class="bi bi-arrow-clockwise"></i> Reiniciar</button>
+                </div>
+                <div id="grafo-container" style="width: 100%; height: calc(100% - 50px); border: 1px solid #ddd; border-radius: 8px; background: #fafafa;"></div>
+            </div>
+        </div>
     </div>
 
     <!-- Modal genérico -->

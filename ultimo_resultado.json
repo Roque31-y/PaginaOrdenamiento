@@ -1,0 +1,2694 @@
+{
+  "success": true,
+  "horario": [
+    {
+      "id": "session-0",
+      "solicitudId": "sol-grp-iti-2-1-sin-ingles-mat-cai-doc-pendiente",
+      "grupoId": "grp-iti-2-1-sin-ingles",
+      "materiaId": "mat-cai",
+      "docenteId": "doc-pendiente",
+      "hour": 13,
+      "day": "Lunes"
+    },
+    {
+      "id": "session-1",
+      "solicitudId": "sol-grp-iti-2-2-mat-cai-doc-pendiente",
+      "grupoId": "grp-iti-2-2",
+      "materiaId": "mat-cai",
+      "docenteId": "doc-pendiente",
+      "hour": 18,
+      "day": "Lunes"
+    },
+    {
+      "id": "session-2",
+      "solicitudId": "sol-grp-iti-8-1-mat-negocios-electr-nicos-doc-m-s-i-mario-h-rodriguez-ch-vez",
+      "grupoId": "grp-iti-8-1",
+      "materiaId": "mat-negocios-electr-nicos",
+      "docenteId": "doc-m-s-i-mario-h-rodriguez-ch-vez",
+      "hour": 8,
+      "day": "Lunes"
+    },
+    {
+      "id": "session-3",
+      "solicitudId": "sol-grp-iti-8-1-mat-cai-doc-pendiente",
+      "grupoId": "grp-iti-8-1",
+      "materiaId": "mat-cai",
+      "docenteId": "doc-pendiente",
+      "hour": 14,
+      "day": "Lunes"
+    },
+    {
+      "id": "session-4",
+      "solicitudId": "sol-grp-iti-2-1-sin-ingles-mat-fudamentos-de-f-sica-doc-eduardo-patricio-gonz-lez-nu-o",
+      "grupoId": "grp-iti-2-1-sin-ingles",
+      "materiaId": "mat-fudamentos-de-f-sica",
+      "docenteId": "doc-eduardo-patricio-gonz-lez-nu-o",
+      "hour": 8,
+      "day": "Lunes"
+    },
+    {
+      "id": "session-5",
+      "solicitudId": "sol-grp-iti-2-1-sin-ingles-mat-fudamentos-de-f-sica-doc-eduardo-patricio-gonz-lez-nu-o",
+      "grupoId": "grp-iti-2-1-sin-ingles",
+      "materiaId": "mat-fudamentos-de-f-sica",
+      "docenteId": "doc-eduardo-patricio-gonz-lez-nu-o",
+      "hour": 9,
+      "day": "Lunes"
+    },
+    {
+      "id": "session-6",
+      "solicitudId": "sol-grp-iti-5-1-mat-cai-doc-pendiente",
+      "grupoId": "grp-iti-5-1",
+      "materiaId": "mat-cai",
+      "docenteId": "doc-pendiente",
+      "hour": 12,
+      "day": "Lunes"
+    },
+    {
+      "id": "session-7",
+      "solicitudId": "sol-grp-iti-5-1-mat-cai-doc-pendiente",
+      "grupoId": "grp-iti-5-1",
+      "materiaId": "mat-cai",
+      "docenteId": "doc-pendiente",
+      "hour": 15,
+      "day": "Lunes"
+    },
+    {
+      "id": "session-8",
+      "solicitudId": "sol-grp-iti-5-2-mat-cai-doc-pendiente",
+      "grupoId": "grp-iti-5-2",
+      "materiaId": "mat-cai",
+      "docenteId": "doc-pendiente",
+      "hour": 8,
+      "day": "Lunes"
+    },
+    {
+      "id": "session-9",
+      "solicitudId": "sol-grp-iti-5-2-mat-cai-doc-pendiente",
+      "grupoId": "grp-iti-5-2",
+      "materiaId": "mat-cai",
+      "docenteId": "doc-pendiente",
+      "hour": 9,
+      "day": "Lunes"
+    },
+    {
+      "id": "session-10",
+      "solicitudId": "sol-grp-iti-2-1-sin-ingles-mat-herramientas-multimedia-doc-m-s-i-mario-h-rodriguez-ch-vez",
+      "grupoId": "grp-iti-2-1-sin-ingles",
+      "materiaId": "mat-herramientas-multimedia",
+      "docenteId": "doc-m-s-i-mario-h-rodriguez-ch-vez",
+      "hour": 10,
+      "day": "Lunes"
+    },
+    {
+      "id": "session-11",
+      "solicitudId": "sol-grp-iti-2-1-sin-ingles-mat-herramientas-multimedia-doc-m-s-i-mario-h-rodriguez-ch-vez",
+      "grupoId": "grp-iti-2-1-sin-ingles",
+      "materiaId": "mat-herramientas-multimedia",
+      "docenteId": "doc-m-s-i-mario-h-rodriguez-ch-vez",
+      "hour": 8,
+      "day": "Martes"
+    },
+    {
+      "id": "session-12",
+      "solicitudId": "sol-grp-iti-2-1-sin-ingles-mat-herramientas-multimedia-doc-m-s-i-mario-h-rodriguez-ch-vez",
+      "grupoId": "grp-iti-2-1-sin-ingles",
+      "materiaId": "mat-herramientas-multimedia",
+      "docenteId": "doc-m-s-i-mario-h-rodriguez-ch-vez",
+      "hour": 9,
+      "day": "Martes"
+    },
+    {
+      "id": "session-13",
+      "solicitudId": "sol-grp-iti-2-1-sin-ingles-mat-inteligencia-emocional-doc-luis-f-castillo-cort-s",
+      "grupoId": "grp-iti-2-1-sin-ingles",
+      "materiaId": "mat-inteligencia-emocional",
+      "docenteId": "doc-luis-f-castillo-cort-s",
+      "hour": 11,
+      "day": "Lunes"
+    },
+    {
+      "id": "session-14",
+      "solicitudId": "sol-grp-iti-2-1-sin-ingles-mat-inteligencia-emocional-doc-luis-f-castillo-cort-s",
+      "grupoId": "grp-iti-2-1-sin-ingles",
+      "materiaId": "mat-inteligencia-emocional",
+      "docenteId": "doc-luis-f-castillo-cort-s",
+      "hour": 12,
+      "day": "Lunes"
+    },
+    {
+      "id": "session-15",
+      "solicitudId": "sol-grp-iti-2-1-sin-ingles-mat-inteligencia-emocional-doc-luis-f-castillo-cort-s",
+      "grupoId": "grp-iti-2-1-sin-ingles",
+      "materiaId": "mat-inteligencia-emocional",
+      "docenteId": "doc-luis-f-castillo-cort-s",
+      "hour": 11,
+      "day": "Martes"
+    },
+    {
+      "id": "session-16",
+      "solicitudId": "sol-grp-iti-2-1-sin-ingles-mat-valores-del-ser-doc-pendiente",
+      "grupoId": "grp-iti-2-1-sin-ingles",
+      "materiaId": "mat-valores-del-ser",
+      "docenteId": "doc-pendiente",
+      "hour": 13,
+      "day": "Martes"
+    },
+    {
+      "id": "session-17",
+      "solicitudId": "sol-grp-iti-2-1-sin-ingles-mat-valores-del-ser-doc-pendiente",
+      "grupoId": "grp-iti-2-1-sin-ingles",
+      "materiaId": "mat-valores-del-ser",
+      "docenteId": "doc-pendiente",
+      "hour": 14,
+      "day": "Martes"
+    },
+    {
+      "id": "session-18",
+      "solicitudId": "sol-grp-iti-2-1-sin-ingles-mat-valores-del-ser-doc-pendiente",
+      "grupoId": "grp-iti-2-1-sin-ingles",
+      "materiaId": "mat-valores-del-ser",
+      "docenteId": "doc-pendiente",
+      "hour": 15,
+      "day": "Martes"
+    },
+    {
+      "id": "session-19",
+      "solicitudId": "sol-grp-iti-2-1-sin-ingles-mat-introducci-n-a-la-iti-doc-m-t-i-israel-pulido-picazo",
+      "grupoId": "grp-iti-2-1-sin-ingles",
+      "materiaId": "mat-introducci-n-a-la-iti",
+      "docenteId": "doc-m-t-i-israel-pulido-picazo",
+      "hour": 15,
+      "day": "Lunes"
+    },
+    {
+      "id": "session-20",
+      "solicitudId": "sol-grp-iti-2-1-sin-ingles-mat-introducci-n-a-la-iti-doc-m-t-i-israel-pulido-picazo",
+      "grupoId": "grp-iti-2-1-sin-ingles",
+      "materiaId": "mat-introducci-n-a-la-iti",
+      "docenteId": "doc-m-t-i-israel-pulido-picazo",
+      "hour": 16,
+      "day": "Lunes"
+    },
+    {
+      "id": "session-21",
+      "solicitudId": "sol-grp-iti-2-1-sin-ingles-mat-introducci-n-a-la-iti-doc-m-t-i-israel-pulido-picazo",
+      "grupoId": "grp-iti-2-1-sin-ingles",
+      "materiaId": "mat-introducci-n-a-la-iti",
+      "docenteId": "doc-m-t-i-israel-pulido-picazo",
+      "hour": 17,
+      "day": "Lunes"
+    },
+    {
+      "id": "session-22",
+      "solicitudId": "sol-grp-iti-2-2-mat-inteligencia-emocional-doc-lic-alma-leticia",
+      "grupoId": "grp-iti-2-2",
+      "materiaId": "mat-inteligencia-emocional",
+      "docenteId": "doc-lic-alma-leticia",
+      "hour": 13,
+      "day": "Lunes"
+    },
+    {
+      "id": "session-23",
+      "solicitudId": "sol-grp-iti-2-2-mat-inteligencia-emocional-doc-lic-alma-leticia",
+      "grupoId": "grp-iti-2-2",
+      "materiaId": "mat-inteligencia-emocional",
+      "docenteId": "doc-lic-alma-leticia",
+      "hour": 14,
+      "day": "Lunes"
+    },
+    {
+      "id": "session-24",
+      "solicitudId": "sol-grp-iti-2-2-mat-inteligencia-emocional-doc-lic-alma-leticia",
+      "grupoId": "grp-iti-2-2",
+      "materiaId": "mat-inteligencia-emocional",
+      "docenteId": "doc-lic-alma-leticia",
+      "hour": 13,
+      "day": "Martes"
+    },
+    {
+      "id": "session-25",
+      "solicitudId": "sol-grp-iti-5-1-mat-habilidades-organizacionales-doc-myriam-ornela-llerena",
+      "grupoId": "grp-iti-5-1",
+      "materiaId": "mat-habilidades-organizacionales",
+      "docenteId": "doc-myriam-ornela-llerena",
+      "hour": 10,
+      "day": "Lunes"
+    },
+    {
+      "id": "session-26",
+      "solicitudId": "sol-grp-iti-5-1-mat-habilidades-organizacionales-doc-myriam-ornela-llerena",
+      "grupoId": "grp-iti-5-1",
+      "materiaId": "mat-habilidades-organizacionales",
+      "docenteId": "doc-myriam-ornela-llerena",
+      "hour": 11,
+      "day": "Lunes"
+    },
+    {
+      "id": "session-27",
+      "solicitudId": "sol-grp-iti-5-1-mat-habilidades-organizacionales-doc-myriam-ornela-llerena",
+      "grupoId": "grp-iti-5-1",
+      "materiaId": "mat-habilidades-organizacionales",
+      "docenteId": "doc-myriam-ornela-llerena",
+      "hour": 10,
+      "day": "Martes"
+    },
+    {
+      "id": "session-28",
+      "solicitudId": "sol-grp-iti-5-2-mat-habilidades-organizacionales-doc-lic-alma-leticia",
+      "grupoId": "grp-iti-5-2",
+      "materiaId": "mat-habilidades-organizacionales",
+      "docenteId": "doc-lic-alma-leticia",
+      "hour": 12,
+      "day": "Lunes"
+    },
+    {
+      "id": "session-29",
+      "solicitudId": "sol-grp-iti-5-2-mat-habilidades-organizacionales-doc-lic-alma-leticia",
+      "grupoId": "grp-iti-5-2",
+      "materiaId": "mat-habilidades-organizacionales",
+      "docenteId": "doc-lic-alma-leticia",
+      "hour": 12,
+      "day": "Martes"
+    },
+    {
+      "id": "session-30",
+      "solicitudId": "sol-grp-iti-5-2-mat-habilidades-organizacionales-doc-lic-alma-leticia",
+      "grupoId": "grp-iti-5-2",
+      "materiaId": "mat-habilidades-organizacionales",
+      "docenteId": "doc-lic-alma-leticia",
+      "hour": 12,
+      "day": "Miércoles"
+    },
+    {
+      "id": "session-31",
+      "solicitudId": "sol-grp-iti-5-2-mat-habilidades-organizacionales-doc-pendiente",
+      "grupoId": "grp-iti-5-2",
+      "materiaId": "mat-habilidades-organizacionales",
+      "docenteId": "doc-pendiente",
+      "hour": 16,
+      "day": "Lunes"
+    },
+    {
+      "id": "session-32",
+      "solicitudId": "sol-grp-iti-5-2-mat-habilidades-organizacionales-doc-pendiente",
+      "grupoId": "grp-iti-5-2",
+      "materiaId": "mat-habilidades-organizacionales",
+      "docenteId": "doc-pendiente",
+      "hour": 16,
+      "day": "Martes"
+    },
+    {
+      "id": "session-33",
+      "solicitudId": "sol-grp-iti-5-2-mat-habilidades-organizacionales-doc-pendiente",
+      "grupoId": "grp-iti-5-2",
+      "materiaId": "mat-habilidades-organizacionales",
+      "docenteId": "doc-pendiente",
+      "hour": 13,
+      "day": "Miércoles"
+    },
+    {
+      "id": "session-34",
+      "solicitudId": "sol-grp-iti-8-1-mat-graficaci-n-por-computadora-avanzada-doc-dr-marco-a-nu-o-maganda",
+      "grupoId": "grp-iti-8-1",
+      "materiaId": "mat-graficaci-n-por-computadora-avanzada",
+      "docenteId": "doc-dr-marco-a-nu-o-maganda",
+      "hour": 7,
+      "day": "Lunes"
+    },
+    {
+      "id": "session-35",
+      "solicitudId": "sol-grp-iti-8-1-mat-graficaci-n-por-computadora-avanzada-doc-dr-marco-a-nu-o-maganda",
+      "grupoId": "grp-iti-8-1",
+      "materiaId": "mat-graficaci-n-por-computadora-avanzada",
+      "docenteId": "doc-dr-marco-a-nu-o-maganda",
+      "hour": 9,
+      "day": "Lunes"
+    },
+    {
+      "id": "session-36",
+      "solicitudId": "sol-grp-iti-8-1-mat-graficaci-n-por-computadora-avanzada-doc-dr-marco-a-nu-o-maganda",
+      "grupoId": "grp-iti-8-1",
+      "materiaId": "mat-graficaci-n-por-computadora-avanzada",
+      "docenteId": "doc-dr-marco-a-nu-o-maganda",
+      "hour": 10,
+      "day": "Lunes"
+    },
+    {
+      "id": "session-37",
+      "solicitudId": "sol-grp-iti-8-1-mat-administraci-n-de-sistemas-integrales-doc-m-s-i-jos-fidencio-l-pez-luna",
+      "grupoId": "grp-iti-8-1",
+      "materiaId": "mat-administraci-n-de-sistemas-integrales",
+      "docenteId": "doc-m-s-i-jos-fidencio-l-pez-luna",
+      "hour": 11,
+      "day": "Lunes"
+    },
+    {
+      "id": "session-38",
+      "solicitudId": "sol-grp-iti-8-1-mat-administraci-n-de-sistemas-integrales-doc-m-s-i-jos-fidencio-l-pez-luna",
+      "grupoId": "grp-iti-8-1",
+      "materiaId": "mat-administraci-n-de-sistemas-integrales",
+      "docenteId": "doc-m-s-i-jos-fidencio-l-pez-luna",
+      "hour": 12,
+      "day": "Lunes"
+    },
+    {
+      "id": "session-39",
+      "solicitudId": "sol-grp-iti-8-1-mat-administraci-n-de-sistemas-integrales-doc-m-s-i-jos-fidencio-l-pez-luna",
+      "grupoId": "grp-iti-8-1",
+      "materiaId": "mat-administraci-n-de-sistemas-integrales",
+      "docenteId": "doc-m-s-i-jos-fidencio-l-pez-luna",
+      "hour": 13,
+      "day": "Lunes"
+    },
+    {
+      "id": "session-40",
+      "solicitudId": "sol-grp-iti-8-1-mat-proyectos-de-tecnolog-as-de-la-informaci-n-doc-erendira-guiterrez-meza",
+      "grupoId": "grp-iti-8-1",
+      "materiaId": "mat-proyectos-de-tecnolog-as-de-la-informaci-n",
+      "docenteId": "doc-erendira-guiterrez-meza",
+      "hour": 11,
+      "day": "Martes"
+    },
+    {
+      "id": "session-41",
+      "solicitudId": "sol-grp-iti-8-1-mat-proyectos-de-tecnolog-as-de-la-informaci-n-doc-erendira-guiterrez-meza",
+      "grupoId": "grp-iti-8-1",
+      "materiaId": "mat-proyectos-de-tecnolog-as-de-la-informaci-n",
+      "docenteId": "doc-erendira-guiterrez-meza",
+      "hour": 12,
+      "day": "Martes"
+    },
+    {
+      "id": "session-42",
+      "solicitudId": "sol-grp-iti-8-1-mat-proyectos-de-tecnolog-as-de-la-informaci-n-doc-erendira-guiterrez-meza",
+      "grupoId": "grp-iti-8-1",
+      "materiaId": "mat-proyectos-de-tecnolog-as-de-la-informaci-n",
+      "docenteId": "doc-erendira-guiterrez-meza",
+      "hour": 13,
+      "day": "Martes"
+    },
+    {
+      "id": "session-43",
+      "solicitudId": "sol-grp-iti-2-1-sin-ingles-mat-herramientas-ofimaticas-doc-m-i-hugo-o-camargo",
+      "grupoId": "grp-iti-2-1-sin-ingles",
+      "materiaId": "mat-herramientas-ofimaticas",
+      "docenteId": "doc-m-i-hugo-o-camargo",
+      "hour": 18,
+      "day": "Lunes"
+    },
+    {
+      "id": "session-44",
+      "solicitudId": "sol-grp-iti-2-1-sin-ingles-mat-herramientas-ofimaticas-doc-m-i-hugo-o-camargo",
+      "grupoId": "grp-iti-2-1-sin-ingles",
+      "materiaId": "mat-herramientas-ofimaticas",
+      "docenteId": "doc-m-i-hugo-o-camargo",
+      "hour": 17,
+      "day": "Martes"
+    },
+    {
+      "id": "session-45",
+      "solicitudId": "sol-grp-iti-2-1-sin-ingles-mat-herramientas-ofimaticas-doc-m-i-hugo-o-camargo",
+      "grupoId": "grp-iti-2-1-sin-ingles",
+      "materiaId": "mat-herramientas-ofimaticas",
+      "docenteId": "doc-m-i-hugo-o-camargo",
+      "hour": 18,
+      "day": "Martes"
+    },
+    {
+      "id": "session-46",
+      "solicitudId": "sol-grp-iti-2-1-sin-ingles-mat-herramientas-ofimaticas-doc-m-i-hugo-o-camargo",
+      "grupoId": "grp-iti-2-1-sin-ingles",
+      "materiaId": "mat-herramientas-ofimaticas",
+      "docenteId": "doc-m-i-hugo-o-camargo",
+      "hour": 17,
+      "day": "Miércoles"
+    },
+    {
+      "id": "session-47",
+      "solicitudId": "sol-grp-iti-2-2-mat-herramientas-multimedia-doc-m-s-i-mario-h-rodriguez-ch-vez",
+      "grupoId": "grp-iti-2-2",
+      "materiaId": "mat-herramientas-multimedia",
+      "docenteId": "doc-m-s-i-mario-h-rodriguez-ch-vez",
+      "hour": 11,
+      "day": "Lunes"
+    },
+    {
+      "id": "session-48",
+      "solicitudId": "sol-grp-iti-2-2-mat-herramientas-multimedia-doc-m-s-i-mario-h-rodriguez-ch-vez",
+      "grupoId": "grp-iti-2-2",
+      "materiaId": "mat-herramientas-multimedia",
+      "docenteId": "doc-m-s-i-mario-h-rodriguez-ch-vez",
+      "hour": 12,
+      "day": "Lunes"
+    },
+    {
+      "id": "session-49",
+      "solicitudId": "sol-grp-iti-2-2-mat-herramientas-multimedia-doc-m-s-i-mario-h-rodriguez-ch-vez",
+      "grupoId": "grp-iti-2-2",
+      "materiaId": "mat-herramientas-multimedia",
+      "docenteId": "doc-m-s-i-mario-h-rodriguez-ch-vez",
+      "hour": 10,
+      "day": "Martes"
+    },
+    {
+      "id": "session-50",
+      "solicitudId": "sol-grp-iti-2-2-mat-herramientas-multimedia-doc-m-s-i-mario-h-rodriguez-ch-vez",
+      "grupoId": "grp-iti-2-2",
+      "materiaId": "mat-herramientas-multimedia",
+      "docenteId": "doc-m-s-i-mario-h-rodriguez-ch-vez",
+      "hour": 11,
+      "day": "Martes"
+    },
+    {
+      "id": "session-51",
+      "solicitudId": "sol-grp-iti-2-2-mat-herramientas-multimedia-doc-ing-hugo-eduardo-trevi-o",
+      "grupoId": "grp-iti-2-2",
+      "materiaId": "mat-herramientas-multimedia",
+      "docenteId": "doc-ing-hugo-eduardo-trevi-o",
+      "hour": 17,
+      "day": "Lunes"
+    },
+    {
+      "id": "session-52",
+      "solicitudId": "sol-grp-iti-2-2-mat-herramientas-multimedia-doc-ing-hugo-eduardo-trevi-o",
+      "grupoId": "grp-iti-2-2",
+      "materiaId": "mat-herramientas-multimedia",
+      "docenteId": "doc-ing-hugo-eduardo-trevi-o",
+      "hour": 17,
+      "day": "Martes"
+    },
+    {
+      "id": "session-53",
+      "solicitudId": "sol-grp-iti-2-2-mat-herramientas-multimedia-doc-ing-hugo-eduardo-trevi-o",
+      "grupoId": "grp-iti-2-2",
+      "materiaId": "mat-herramientas-multimedia",
+      "docenteId": "doc-ing-hugo-eduardo-trevi-o",
+      "hour": 18,
+      "day": "Martes"
+    },
+    {
+      "id": "session-54",
+      "solicitudId": "sol-grp-iti-2-2-mat-herramientas-multimedia-doc-ing-hugo-eduardo-trevi-o",
+      "grupoId": "grp-iti-2-2",
+      "materiaId": "mat-herramientas-multimedia",
+      "docenteId": "doc-ing-hugo-eduardo-trevi-o",
+      "hour": 17,
+      "day": "Miércoles"
+    },
+    {
+      "id": "session-55",
+      "solicitudId": "sol-grp-iti-5-1-mat-ingenier-a-de-requerimientos-doc-alma-d-amaya-vazquez",
+      "grupoId": "grp-iti-5-1",
+      "materiaId": "mat-ingenier-a-de-requerimientos",
+      "docenteId": "doc-alma-d-amaya-vazquez",
+      "hour": 7,
+      "day": "Lunes"
+    },
+    {
+      "id": "session-56",
+      "solicitudId": "sol-grp-iti-5-1-mat-ingenier-a-de-requerimientos-doc-alma-d-amaya-vazquez",
+      "grupoId": "grp-iti-5-1",
+      "materiaId": "mat-ingenier-a-de-requerimientos",
+      "docenteId": "doc-alma-d-amaya-vazquez",
+      "hour": 8,
+      "day": "Lunes"
+    },
+    {
+      "id": "session-57",
+      "solicitudId": "sol-grp-iti-5-1-mat-ingenier-a-de-requerimientos-doc-alma-d-amaya-vazquez",
+      "grupoId": "grp-iti-5-1",
+      "materiaId": "mat-ingenier-a-de-requerimientos",
+      "docenteId": "doc-alma-d-amaya-vazquez",
+      "hour": 7,
+      "day": "Martes"
+    },
+    {
+      "id": "session-58",
+      "solicitudId": "sol-grp-iti-5-1-mat-ingenier-a-de-requerimientos-doc-alma-d-amaya-vazquez",
+      "grupoId": "grp-iti-5-1",
+      "materiaId": "mat-ingenier-a-de-requerimientos",
+      "docenteId": "doc-alma-d-amaya-vazquez",
+      "hour": 8,
+      "day": "Martes"
+    },
+    {
+      "id": "session-59",
+      "solicitudId": "sol-grp-iti-5-1-mat-habilidades-del-pensamiento-doc-pendiente",
+      "grupoId": "grp-iti-5-1",
+      "materiaId": "mat-habilidades-del-pensamiento",
+      "docenteId": "doc-pendiente",
+      "hour": 14,
+      "day": "Miércoles"
+    },
+    {
+      "id": "session-60",
+      "solicitudId": "sol-grp-iti-5-1-mat-habilidades-del-pensamiento-doc-pendiente",
+      "grupoId": "grp-iti-5-1",
+      "materiaId": "mat-habilidades-del-pensamiento",
+      "docenteId": "doc-pendiente",
+      "hour": 15,
+      "day": "Miércoles"
+    },
+    {
+      "id": "session-61",
+      "solicitudId": "sol-grp-iti-5-1-mat-habilidades-del-pensamiento-doc-pendiente",
+      "grupoId": "grp-iti-5-1",
+      "materiaId": "mat-habilidades-del-pensamiento",
+      "docenteId": "doc-pendiente",
+      "hour": 16,
+      "day": "Miércoles"
+    },
+    {
+      "id": "session-62",
+      "solicitudId": "sol-grp-iti-5-1-mat-habilidades-del-pensamiento-doc-pendiente",
+      "grupoId": "grp-iti-5-1",
+      "materiaId": "mat-habilidades-del-pensamiento",
+      "docenteId": "doc-pendiente",
+      "hour": 13,
+      "day": "Jueves"
+    },
+    {
+      "id": "session-63",
+      "solicitudId": "sol-grp-iti-5-2-mat-ingenier-a-de-requerimientos-doc-alma-d-amaya-vazquez",
+      "grupoId": "grp-iti-5-2",
+      "materiaId": "mat-ingenier-a-de-requerimientos",
+      "docenteId": "doc-alma-d-amaya-vazquez",
+      "hour": 10,
+      "day": "Lunes"
+    },
+    {
+      "id": "session-64",
+      "solicitudId": "sol-grp-iti-5-2-mat-ingenier-a-de-requerimientos-doc-alma-d-amaya-vazquez",
+      "grupoId": "grp-iti-5-2",
+      "materiaId": "mat-ingenier-a-de-requerimientos",
+      "docenteId": "doc-alma-d-amaya-vazquez",
+      "hour": 9,
+      "day": "Martes"
+    },
+    {
+      "id": "session-65",
+      "solicitudId": "sol-grp-iti-5-2-mat-ingenier-a-de-requerimientos-doc-alma-d-amaya-vazquez",
+      "grupoId": "grp-iti-5-2",
+      "materiaId": "mat-ingenier-a-de-requerimientos",
+      "docenteId": "doc-alma-d-amaya-vazquez",
+      "hour": 10,
+      "day": "Martes"
+    },
+    {
+      "id": "session-66",
+      "solicitudId": "sol-grp-iti-5-2-mat-ingenier-a-de-requerimientos-doc-alma-d-amaya-vazquez",
+      "grupoId": "grp-iti-5-2",
+      "materiaId": "mat-ingenier-a-de-requerimientos",
+      "docenteId": "doc-alma-d-amaya-vazquez",
+      "hour": 7,
+      "day": "Miércoles"
+    },
+    {
+      "id": "session-67",
+      "solicitudId": "sol-grp-iti-5-2-mat-ingenier-a-de-requerimientos-doc-m-t-i-israel-pulido-picazo",
+      "grupoId": "grp-iti-5-2",
+      "materiaId": "mat-ingenier-a-de-requerimientos",
+      "docenteId": "doc-m-t-i-israel-pulido-picazo",
+      "hour": 18,
+      "day": "Lunes"
+    },
+    {
+      "id": "session-68",
+      "solicitudId": "sol-grp-iti-5-2-mat-ingenier-a-de-requerimientos-doc-m-t-i-israel-pulido-picazo",
+      "grupoId": "grp-iti-5-2",
+      "materiaId": "mat-ingenier-a-de-requerimientos",
+      "docenteId": "doc-m-t-i-israel-pulido-picazo",
+      "hour": 17,
+      "day": "Martes"
+    },
+    {
+      "id": "session-69",
+      "solicitudId": "sol-grp-iti-5-2-mat-ingenier-a-de-requerimientos-doc-m-t-i-israel-pulido-picazo",
+      "grupoId": "grp-iti-5-2",
+      "materiaId": "mat-ingenier-a-de-requerimientos",
+      "docenteId": "doc-m-t-i-israel-pulido-picazo",
+      "hour": 18,
+      "day": "Martes"
+    },
+    {
+      "id": "session-70",
+      "solicitudId": "sol-grp-iti-5-2-mat-ingenier-a-de-requerimientos-doc-m-t-i-israel-pulido-picazo",
+      "grupoId": "grp-iti-5-2",
+      "materiaId": "mat-ingenier-a-de-requerimientos",
+      "docenteId": "doc-m-t-i-israel-pulido-picazo",
+      "hour": 17,
+      "day": "Miércoles"
+    },
+    {
+      "id": "session-71",
+      "solicitudId": "sol-grp-iti-8-1-mat-seminario-de-investigaci-n-doc-dr-jean-michael-recher",
+      "grupoId": "grp-iti-8-1",
+      "materiaId": "mat-seminario-de-investigaci-n",
+      "docenteId": "doc-dr-jean-michael-recher",
+      "hour": 14,
+      "day": "Martes"
+    },
+    {
+      "id": "session-72",
+      "solicitudId": "sol-grp-iti-8-1-mat-seminario-de-investigaci-n-doc-dr-jean-michael-recher",
+      "grupoId": "grp-iti-8-1",
+      "materiaId": "mat-seminario-de-investigaci-n",
+      "docenteId": "doc-dr-jean-michael-recher",
+      "hour": 12,
+      "day": "Miércoles"
+    },
+    {
+      "id": "session-73",
+      "solicitudId": "sol-grp-iti-8-1-mat-seminario-de-investigaci-n-doc-dr-jean-michael-recher",
+      "grupoId": "grp-iti-8-1",
+      "materiaId": "mat-seminario-de-investigaci-n",
+      "docenteId": "doc-dr-jean-michael-recher",
+      "hour": 13,
+      "day": "Miércoles"
+    },
+    {
+      "id": "session-74",
+      "solicitudId": "sol-grp-iti-8-1-mat-seminario-de-investigaci-n-doc-dr-jean-michael-recher",
+      "grupoId": "grp-iti-8-1",
+      "materiaId": "mat-seminario-de-investigaci-n",
+      "docenteId": "doc-dr-jean-michael-recher",
+      "hour": 14,
+      "day": "Miércoles"
+    },
+    {
+      "id": "session-75",
+      "solicitudId": "sol-grp-iti-2-1-sin-ingles-mat-fundamentos-de-redes-doc-m-t-i-israel-pulido-picazo",
+      "grupoId": "grp-iti-2-1-sin-ingles",
+      "materiaId": "mat-fundamentos-de-redes",
+      "docenteId": "doc-m-t-i-israel-pulido-picazo",
+      "hour": 7,
+      "day": "Lunes"
+    },
+    {
+      "id": "session-76",
+      "solicitudId": "sol-grp-iti-2-1-sin-ingles-mat-fundamentos-de-redes-doc-m-t-i-israel-pulido-picazo",
+      "grupoId": "grp-iti-2-1-sin-ingles",
+      "materiaId": "mat-fundamentos-de-redes",
+      "docenteId": "doc-m-t-i-israel-pulido-picazo",
+      "hour": 7,
+      "day": "Martes"
+    },
+    {
+      "id": "session-77",
+      "solicitudId": "sol-grp-iti-2-1-sin-ingles-mat-fundamentos-de-redes-doc-m-t-i-israel-pulido-picazo",
+      "grupoId": "grp-iti-2-1-sin-ingles",
+      "materiaId": "mat-fundamentos-de-redes",
+      "docenteId": "doc-m-t-i-israel-pulido-picazo",
+      "hour": 7,
+      "day": "Miércoles"
+    },
+    {
+      "id": "session-78",
+      "solicitudId": "sol-grp-iti-2-1-sin-ingles-mat-fundamentos-de-redes-doc-m-t-i-israel-pulido-picazo",
+      "grupoId": "grp-iti-2-1-sin-ingles",
+      "materiaId": "mat-fundamentos-de-redes",
+      "docenteId": "doc-m-t-i-israel-pulido-picazo",
+      "hour": 7,
+      "day": "Jueves"
+    },
+    {
+      "id": "session-79",
+      "solicitudId": "sol-grp-iti-2-1-sin-ingles-mat-fundamentos-de-redes-doc-m-t-i-israel-pulido-picazo",
+      "grupoId": "grp-iti-2-1-sin-ingles",
+      "materiaId": "mat-fundamentos-de-redes",
+      "docenteId": "doc-m-t-i-israel-pulido-picazo",
+      "hour": 7,
+      "day": "Viernes"
+    },
+    {
+      "id": "session-80",
+      "solicitudId": "sol-grp-iti-2-1-sin-ingles-mat-arquitectura-de-computadoras-doc-m-i-manuel-ruiz-m-ndez",
+      "grupoId": "grp-iti-2-1-sin-ingles",
+      "materiaId": "mat-arquitectura-de-computadoras",
+      "docenteId": "doc-m-i-manuel-ruiz-m-ndez",
+      "hour": 16,
+      "day": "Martes"
+    },
+    {
+      "id": "session-81",
+      "solicitudId": "sol-grp-iti-2-1-sin-ingles-mat-arquitectura-de-computadoras-doc-m-i-manuel-ruiz-m-ndez",
+      "grupoId": "grp-iti-2-1-sin-ingles",
+      "materiaId": "mat-arquitectura-de-computadoras",
+      "docenteId": "doc-m-i-manuel-ruiz-m-ndez",
+      "hour": 15,
+      "day": "Miércoles"
+    },
+    {
+      "id": "session-82",
+      "solicitudId": "sol-grp-iti-2-1-sin-ingles-mat-arquitectura-de-computadoras-doc-m-i-manuel-ruiz-m-ndez",
+      "grupoId": "grp-iti-2-1-sin-ingles",
+      "materiaId": "mat-arquitectura-de-computadoras",
+      "docenteId": "doc-m-i-manuel-ruiz-m-ndez",
+      "hour": 16,
+      "day": "Miércoles"
+    },
+    {
+      "id": "session-83",
+      "solicitudId": "sol-grp-iti-2-1-sin-ingles-mat-arquitectura-de-computadoras-doc-m-i-manuel-ruiz-m-ndez",
+      "grupoId": "grp-iti-2-1-sin-ingles",
+      "materiaId": "mat-arquitectura-de-computadoras",
+      "docenteId": "doc-m-i-manuel-ruiz-m-ndez",
+      "hour": 18,
+      "day": "Miércoles"
+    },
+    {
+      "id": "session-84",
+      "solicitudId": "sol-grp-iti-2-1-sin-ingles-mat-arquitectura-de-computadoras-doc-m-i-manuel-ruiz-m-ndez",
+      "grupoId": "grp-iti-2-1-sin-ingles",
+      "materiaId": "mat-arquitectura-de-computadoras",
+      "docenteId": "doc-m-i-manuel-ruiz-m-ndez",
+      "hour": 15,
+      "day": "Jueves"
+    },
+    {
+      "id": "session-85",
+      "solicitudId": "sol-grp-iti-2-2-mat-fudamentos-de-f-sica-doc-eduardo-patricio-gonz-lez-nu-o",
+      "grupoId": "grp-iti-2-2",
+      "materiaId": "mat-fudamentos-de-f-sica",
+      "docenteId": "doc-eduardo-patricio-gonz-lez-nu-o",
+      "hour": 7,
+      "day": "Lunes"
+    },
+    {
+      "id": "session-86",
+      "solicitudId": "sol-grp-iti-2-2-mat-fudamentos-de-f-sica-doc-eduardo-patricio-gonz-lez-nu-o",
+      "grupoId": "grp-iti-2-2",
+      "materiaId": "mat-fudamentos-de-f-sica",
+      "docenteId": "doc-eduardo-patricio-gonz-lez-nu-o",
+      "hour": 7,
+      "day": "Martes"
+    },
+    {
+      "id": "session-87",
+      "solicitudId": "sol-grp-iti-2-2-mat-fudamentos-de-f-sica-doc-eduardo-patricio-gonz-lez-nu-o",
+      "grupoId": "grp-iti-2-2",
+      "materiaId": "mat-fudamentos-de-f-sica",
+      "docenteId": "doc-eduardo-patricio-gonz-lez-nu-o",
+      "hour": 7,
+      "day": "Miércoles"
+    },
+    {
+      "id": "session-88",
+      "solicitudId": "sol-grp-iti-2-2-mat-fudamentos-de-f-sica-doc-eduardo-patricio-gonz-lez-nu-o",
+      "grupoId": "grp-iti-2-2",
+      "materiaId": "mat-fudamentos-de-f-sica",
+      "docenteId": "doc-eduardo-patricio-gonz-lez-nu-o",
+      "hour": 7,
+      "day": "Jueves"
+    },
+    {
+      "id": "session-89",
+      "solicitudId": "sol-grp-iti-2-2-mat-fudamentos-de-f-sica-doc-eduardo-patricio-gonz-lez-nu-o",
+      "grupoId": "grp-iti-2-2",
+      "materiaId": "mat-fudamentos-de-f-sica",
+      "docenteId": "doc-eduardo-patricio-gonz-lez-nu-o",
+      "hour": 7,
+      "day": "Viernes"
+    },
+    {
+      "id": "session-90",
+      "solicitudId": "sol-grp-iti-2-2-mat-ingl-s-ii-doc-lic-rodrigo-caballero-quevedo",
+      "grupoId": "grp-iti-2-2",
+      "materiaId": "mat-ingl-s-ii",
+      "docenteId": "doc-lic-rodrigo-caballero-quevedo",
+      "hour": 8,
+      "day": "Lunes"
+    },
+    {
+      "id": "session-91",
+      "solicitudId": "sol-grp-iti-2-2-mat-ingl-s-ii-doc-lic-rodrigo-caballero-quevedo",
+      "grupoId": "grp-iti-2-2",
+      "materiaId": "mat-ingl-s-ii",
+      "docenteId": "doc-lic-rodrigo-caballero-quevedo",
+      "hour": 8,
+      "day": "Martes"
+    },
+    {
+      "id": "session-92",
+      "solicitudId": "sol-grp-iti-2-2-mat-ingl-s-ii-doc-lic-rodrigo-caballero-quevedo",
+      "grupoId": "grp-iti-2-2",
+      "materiaId": "mat-ingl-s-ii",
+      "docenteId": "doc-lic-rodrigo-caballero-quevedo",
+      "hour": 8,
+      "day": "Miércoles"
+    },
+    {
+      "id": "session-93",
+      "solicitudId": "sol-grp-iti-2-2-mat-ingl-s-ii-doc-lic-rodrigo-caballero-quevedo",
+      "grupoId": "grp-iti-2-2",
+      "materiaId": "mat-ingl-s-ii",
+      "docenteId": "doc-lic-rodrigo-caballero-quevedo",
+      "hour": 8,
+      "day": "Jueves"
+    },
+    {
+      "id": "session-94",
+      "solicitudId": "sol-grp-iti-2-2-mat-ingl-s-ii-doc-lic-rodrigo-caballero-quevedo",
+      "grupoId": "grp-iti-2-2",
+      "materiaId": "mat-ingl-s-ii",
+      "docenteId": "doc-lic-rodrigo-caballero-quevedo",
+      "hour": 8,
+      "day": "Viernes"
+    },
+    {
+      "id": "session-95",
+      "solicitudId": "sol-grp-iti-2-2-mat-l-gica-computacional-doc-m-c-a-jorge-arturo-hern-ndez-almazan",
+      "grupoId": "grp-iti-2-2",
+      "materiaId": "mat-l-gica-computacional",
+      "docenteId": "doc-m-c-a-jorge-arturo-hern-ndez-almazan",
+      "hour": 9,
+      "day": "Lunes"
+    },
+    {
+      "id": "session-96",
+      "solicitudId": "sol-grp-iti-2-2-mat-l-gica-computacional-doc-m-c-a-jorge-arturo-hern-ndez-almazan",
+      "grupoId": "grp-iti-2-2",
+      "materiaId": "mat-l-gica-computacional",
+      "docenteId": "doc-m-c-a-jorge-arturo-hern-ndez-almazan",
+      "hour": 10,
+      "day": "Lunes"
+    },
+    {
+      "id": "session-97",
+      "solicitudId": "sol-grp-iti-2-2-mat-l-gica-computacional-doc-m-c-a-jorge-arturo-hern-ndez-almazan",
+      "grupoId": "grp-iti-2-2",
+      "materiaId": "mat-l-gica-computacional",
+      "docenteId": "doc-m-c-a-jorge-arturo-hern-ndez-almazan",
+      "hour": 9,
+      "day": "Martes"
+    },
+    {
+      "id": "session-98",
+      "solicitudId": "sol-grp-iti-2-2-mat-l-gica-computacional-doc-m-c-a-jorge-arturo-hern-ndez-almazan",
+      "grupoId": "grp-iti-2-2",
+      "materiaId": "mat-l-gica-computacional",
+      "docenteId": "doc-m-c-a-jorge-arturo-hern-ndez-almazan",
+      "hour": 9,
+      "day": "Miércoles"
+    },
+    {
+      "id": "session-99",
+      "solicitudId": "sol-grp-iti-2-2-mat-l-gica-computacional-doc-m-c-a-jorge-arturo-hern-ndez-almazan",
+      "grupoId": "grp-iti-2-2",
+      "materiaId": "mat-l-gica-computacional",
+      "docenteId": "doc-m-c-a-jorge-arturo-hern-ndez-almazan",
+      "hour": 10,
+      "day": "Miércoles"
+    },
+    {
+      "id": "session-100",
+      "solicitudId": "sol-grp-iti-2-2-mat-fundamentos-de-redes-doc-m-a-t-hiram-herrera-rivas",
+      "grupoId": "grp-iti-2-2",
+      "materiaId": "mat-fundamentos-de-redes",
+      "docenteId": "doc-m-a-t-hiram-herrera-rivas",
+      "hour": 12,
+      "day": "Martes"
+    },
+    {
+      "id": "session-101",
+      "solicitudId": "sol-grp-iti-2-2-mat-fundamentos-de-redes-doc-m-a-t-hiram-herrera-rivas",
+      "grupoId": "grp-iti-2-2",
+      "materiaId": "mat-fundamentos-de-redes",
+      "docenteId": "doc-m-a-t-hiram-herrera-rivas",
+      "hour": 11,
+      "day": "Miércoles"
+    },
+    {
+      "id": "session-102",
+      "solicitudId": "sol-grp-iti-2-2-mat-fundamentos-de-redes-doc-m-a-t-hiram-herrera-rivas",
+      "grupoId": "grp-iti-2-2",
+      "materiaId": "mat-fundamentos-de-redes",
+      "docenteId": "doc-m-a-t-hiram-herrera-rivas",
+      "hour": 12,
+      "day": "Miércoles"
+    },
+    {
+      "id": "session-103",
+      "solicitudId": "sol-grp-iti-2-2-mat-fundamentos-de-redes-doc-m-a-t-hiram-herrera-rivas",
+      "grupoId": "grp-iti-2-2",
+      "materiaId": "mat-fundamentos-de-redes",
+      "docenteId": "doc-m-a-t-hiram-herrera-rivas",
+      "hour": 13,
+      "day": "Miércoles"
+    },
+    {
+      "id": "session-104",
+      "solicitudId": "sol-grp-iti-2-2-mat-fundamentos-de-redes-doc-m-a-t-hiram-herrera-rivas",
+      "grupoId": "grp-iti-2-2",
+      "materiaId": "mat-fundamentos-de-redes",
+      "docenteId": "doc-m-a-t-hiram-herrera-rivas",
+      "hour": 10,
+      "day": "Jueves"
+    },
+    {
+      "id": "session-105",
+      "solicitudId": "sol-grp-iti-2-2-mat-ingles-ii-doc-pendiente",
+      "grupoId": "grp-iti-2-2",
+      "materiaId": "mat-ingles-ii",
+      "docenteId": "doc-pendiente",
+      "hour": 14,
+      "day": "Jueves"
+    },
+    {
+      "id": "session-106",
+      "solicitudId": "sol-grp-iti-2-2-mat-ingles-ii-doc-pendiente",
+      "grupoId": "grp-iti-2-2",
+      "materiaId": "mat-ingles-ii",
+      "docenteId": "doc-pendiente",
+      "hour": 15,
+      "day": "Jueves"
+    },
+    {
+      "id": "session-107",
+      "solicitudId": "sol-grp-iti-2-2-mat-ingles-ii-doc-pendiente",
+      "grupoId": "grp-iti-2-2",
+      "materiaId": "mat-ingles-ii",
+      "docenteId": "doc-pendiente",
+      "hour": 13,
+      "day": "Viernes"
+    },
+    {
+      "id": "session-108",
+      "solicitudId": "sol-grp-iti-2-2-mat-ingles-ii-doc-pendiente",
+      "grupoId": "grp-iti-2-2",
+      "materiaId": "mat-ingles-ii",
+      "docenteId": "doc-pendiente",
+      "hour": 14,
+      "day": "Viernes"
+    },
+    {
+      "id": "session-109",
+      "solicitudId": "sol-grp-iti-2-2-mat-ingles-ii-doc-pendiente",
+      "grupoId": "grp-iti-2-2",
+      "materiaId": "mat-ingles-ii",
+      "docenteId": "doc-pendiente",
+      "hour": 15,
+      "day": "Viernes"
+    },
+    {
+      "id": "session-110",
+      "solicitudId": "sol-grp-iti-2-2-mat-fundamentos-de-redes-doc-m-s-i-marina-cristal-flores-flores",
+      "grupoId": "grp-iti-2-2",
+      "materiaId": "mat-fundamentos-de-redes",
+      "docenteId": "doc-m-s-i-marina-cristal-flores-flores",
+      "hour": 18,
+      "day": "Miércoles"
+    },
+    {
+      "id": "session-111",
+      "solicitudId": "sol-grp-iti-2-2-mat-fundamentos-de-redes-doc-m-s-i-marina-cristal-flores-flores",
+      "grupoId": "grp-iti-2-2",
+      "materiaId": "mat-fundamentos-de-redes",
+      "docenteId": "doc-m-s-i-marina-cristal-flores-flores",
+      "hour": 17,
+      "day": "Jueves"
+    },
+    {
+      "id": "session-112",
+      "solicitudId": "sol-grp-iti-2-2-mat-fundamentos-de-redes-doc-m-s-i-marina-cristal-flores-flores",
+      "grupoId": "grp-iti-2-2",
+      "materiaId": "mat-fundamentos-de-redes",
+      "docenteId": "doc-m-s-i-marina-cristal-flores-flores",
+      "hour": 18,
+      "day": "Jueves"
+    },
+    {
+      "id": "session-113",
+      "solicitudId": "sol-grp-iti-2-2-mat-fundamentos-de-redes-doc-m-s-i-marina-cristal-flores-flores",
+      "grupoId": "grp-iti-2-2",
+      "materiaId": "mat-fundamentos-de-redes",
+      "docenteId": "doc-m-s-i-marina-cristal-flores-flores",
+      "hour": 17,
+      "day": "Viernes"
+    },
+    {
+      "id": "session-114",
+      "solicitudId": "sol-grp-iti-2-2-mat-fundamentos-de-redes-doc-m-s-i-marina-cristal-flores-flores",
+      "grupoId": "grp-iti-2-2",
+      "materiaId": "mat-fundamentos-de-redes",
+      "docenteId": "doc-m-s-i-marina-cristal-flores-flores",
+      "hour": 18,
+      "day": "Viernes"
+    },
+    {
+      "id": "session-115",
+      "solicitudId": "sol-grp-iti-5-1-mat-dise-o-de-bases-de-datos-doc-m-c-omar-jasso-luna",
+      "grupoId": "grp-iti-5-1",
+      "materiaId": "mat-dise-o-de-bases-de-datos",
+      "docenteId": "doc-m-c-omar-jasso-luna",
+      "hour": 9,
+      "day": "Lunes"
+    },
+    {
+      "id": "session-116",
+      "solicitudId": "sol-grp-iti-5-1-mat-dise-o-de-bases-de-datos-doc-m-c-omar-jasso-luna",
+      "grupoId": "grp-iti-5-1",
+      "materiaId": "mat-dise-o-de-bases-de-datos",
+      "docenteId": "doc-m-c-omar-jasso-luna",
+      "hour": 9,
+      "day": "Martes"
+    },
+    {
+      "id": "session-117",
+      "solicitudId": "sol-grp-iti-5-1-mat-dise-o-de-bases-de-datos-doc-m-c-omar-jasso-luna",
+      "grupoId": "grp-iti-5-1",
+      "materiaId": "mat-dise-o-de-bases-de-datos",
+      "docenteId": "doc-m-c-omar-jasso-luna",
+      "hour": 8,
+      "day": "Miércoles"
+    },
+    {
+      "id": "session-118",
+      "solicitudId": "sol-grp-iti-5-1-mat-dise-o-de-bases-de-datos-doc-m-c-omar-jasso-luna",
+      "grupoId": "grp-iti-5-1",
+      "materiaId": "mat-dise-o-de-bases-de-datos",
+      "docenteId": "doc-m-c-omar-jasso-luna",
+      "hour": 9,
+      "day": "Miércoles"
+    },
+    {
+      "id": "session-119",
+      "solicitudId": "sol-grp-iti-5-1-mat-dise-o-de-bases-de-datos-doc-m-c-omar-jasso-luna",
+      "grupoId": "grp-iti-5-1",
+      "materiaId": "mat-dise-o-de-bases-de-datos",
+      "docenteId": "doc-m-c-omar-jasso-luna",
+      "hour": 10,
+      "day": "Miércoles"
+    },
+    {
+      "id": "session-120",
+      "solicitudId": "sol-grp-iti-5-1-mat-tecnolog-as-wan-doc-m-a-t-hiram-herrera-rivas",
+      "grupoId": "grp-iti-5-1",
+      "materiaId": "mat-tecnolog-as-wan",
+      "docenteId": "doc-m-a-t-hiram-herrera-rivas",
+      "hour": 13,
+      "day": "Lunes"
+    },
+    {
+      "id": "session-121",
+      "solicitudId": "sol-grp-iti-5-1-mat-tecnolog-as-wan-doc-m-a-t-hiram-herrera-rivas",
+      "grupoId": "grp-iti-5-1",
+      "materiaId": "mat-tecnolog-as-wan",
+      "docenteId": "doc-m-a-t-hiram-herrera-rivas",
+      "hour": 11,
+      "day": "Martes"
+    },
+    {
+      "id": "session-122",
+      "solicitudId": "sol-grp-iti-5-1-mat-tecnolog-as-wan-doc-m-a-t-hiram-herrera-rivas",
+      "grupoId": "grp-iti-5-1",
+      "materiaId": "mat-tecnolog-as-wan",
+      "docenteId": "doc-m-a-t-hiram-herrera-rivas",
+      "hour": 13,
+      "day": "Martes"
+    },
+    {
+      "id": "session-123",
+      "solicitudId": "sol-grp-iti-5-1-mat-tecnolog-as-wan-doc-m-a-t-hiram-herrera-rivas",
+      "grupoId": "grp-iti-5-1",
+      "materiaId": "mat-tecnolog-as-wan",
+      "docenteId": "doc-m-a-t-hiram-herrera-rivas",
+      "hour": 11,
+      "day": "Jueves"
+    },
+    {
+      "id": "session-124",
+      "solicitudId": "sol-grp-iti-5-1-mat-tecnolog-as-wan-doc-m-a-t-hiram-herrera-rivas",
+      "grupoId": "grp-iti-5-1",
+      "materiaId": "mat-tecnolog-as-wan",
+      "docenteId": "doc-m-a-t-hiram-herrera-rivas",
+      "hour": 12,
+      "day": "Jueves"
+    },
+    {
+      "id": "session-125",
+      "solicitudId": "sol-grp-iti-5-1-mat-introducci-n-a-las-bases-de-datos-doc-m-c-maribel-marin-castro",
+      "grupoId": "grp-iti-5-1",
+      "materiaId": "mat-introducci-n-a-las-bases-de-datos",
+      "docenteId": "doc-m-c-maribel-marin-castro",
+      "hour": 14,
+      "day": "Lunes"
+    },
+    {
+      "id": "session-126",
+      "solicitudId": "sol-grp-iti-5-1-mat-introducci-n-a-las-bases-de-datos-doc-m-c-maribel-marin-castro",
+      "grupoId": "grp-iti-5-1",
+      "materiaId": "mat-introducci-n-a-las-bases-de-datos",
+      "docenteId": "doc-m-c-maribel-marin-castro",
+      "hour": 14,
+      "day": "Martes"
+    },
+    {
+      "id": "session-127",
+      "solicitudId": "sol-grp-iti-5-1-mat-introducci-n-a-las-bases-de-datos-doc-m-c-maribel-marin-castro",
+      "grupoId": "grp-iti-5-1",
+      "materiaId": "mat-introducci-n-a-las-bases-de-datos",
+      "docenteId": "doc-m-c-maribel-marin-castro",
+      "hour": 13,
+      "day": "Miércoles"
+    },
+    {
+      "id": "session-128",
+      "solicitudId": "sol-grp-iti-5-1-mat-introducci-n-a-las-bases-de-datos-doc-m-c-maribel-marin-castro",
+      "grupoId": "grp-iti-5-1",
+      "materiaId": "mat-introducci-n-a-las-bases-de-datos",
+      "docenteId": "doc-m-c-maribel-marin-castro",
+      "hour": 14,
+      "day": "Jueves"
+    },
+    {
+      "id": "session-129",
+      "solicitudId": "sol-grp-iti-5-1-mat-introducci-n-a-las-bases-de-datos-doc-m-c-maribel-marin-castro",
+      "grupoId": "grp-iti-5-1",
+      "materiaId": "mat-introducci-n-a-las-bases-de-datos",
+      "docenteId": "doc-m-c-maribel-marin-castro",
+      "hour": 13,
+      "day": "Viernes"
+    },
+    {
+      "id": "session-130",
+      "solicitudId": "sol-grp-iti-5-2-mat-dise-o-de-bases-de-datos-doc-m-c-omar-jasso-luna",
+      "grupoId": "grp-iti-5-2",
+      "materiaId": "mat-dise-o-de-bases-de-datos",
+      "docenteId": "doc-m-c-omar-jasso-luna",
+      "hour": 7,
+      "day": "Lunes"
+    },
+    {
+      "id": "session-131",
+      "solicitudId": "sol-grp-iti-5-2-mat-dise-o-de-bases-de-datos-doc-m-c-omar-jasso-luna",
+      "grupoId": "grp-iti-5-2",
+      "materiaId": "mat-dise-o-de-bases-de-datos",
+      "docenteId": "doc-m-c-omar-jasso-luna",
+      "hour": 7,
+      "day": "Martes"
+    },
+    {
+      "id": "session-132",
+      "solicitudId": "sol-grp-iti-5-2-mat-dise-o-de-bases-de-datos-doc-m-c-omar-jasso-luna",
+      "grupoId": "grp-iti-5-2",
+      "materiaId": "mat-dise-o-de-bases-de-datos",
+      "docenteId": "doc-m-c-omar-jasso-luna",
+      "hour": 7,
+      "day": "Jueves"
+    },
+    {
+      "id": "session-133",
+      "solicitudId": "sol-grp-iti-5-2-mat-dise-o-de-bases-de-datos-doc-m-c-omar-jasso-luna",
+      "grupoId": "grp-iti-5-2",
+      "materiaId": "mat-dise-o-de-bases-de-datos",
+      "docenteId": "doc-m-c-omar-jasso-luna",
+      "hour": 7,
+      "day": "Viernes"
+    },
+    {
+      "id": "session-134",
+      "solicitudId": "sol-grp-iti-5-2-mat-dise-o-de-bases-de-datos-doc-m-c-omar-jasso-luna",
+      "grupoId": "grp-iti-5-2",
+      "materiaId": "mat-dise-o-de-bases-de-datos",
+      "docenteId": "doc-m-c-omar-jasso-luna",
+      "hour": 11,
+      "day": "Lunes"
+    },
+    {
+      "id": "session-135",
+      "solicitudId": "sol-grp-iti-5-2-mat-tecnolog-as-wan-doc-m-a-t-hiram-herrera-rivas",
+      "grupoId": "grp-iti-5-2",
+      "materiaId": "mat-tecnolog-as-wan",
+      "docenteId": "doc-m-a-t-hiram-herrera-rivas",
+      "hour": 8,
+      "day": "Martes"
+    },
+    {
+      "id": "session-136",
+      "solicitudId": "sol-grp-iti-5-2-mat-tecnolog-as-wan-doc-m-a-t-hiram-herrera-rivas",
+      "grupoId": "grp-iti-5-2",
+      "materiaId": "mat-tecnolog-as-wan",
+      "docenteId": "doc-m-a-t-hiram-herrera-rivas",
+      "hour": 8,
+      "day": "Miércoles"
+    },
+    {
+      "id": "session-137",
+      "solicitudId": "sol-grp-iti-5-2-mat-tecnolog-as-wan-doc-m-a-t-hiram-herrera-rivas",
+      "grupoId": "grp-iti-5-2",
+      "materiaId": "mat-tecnolog-as-wan",
+      "docenteId": "doc-m-a-t-hiram-herrera-rivas",
+      "hour": 9,
+      "day": "Miércoles"
+    },
+    {
+      "id": "session-138",
+      "solicitudId": "sol-grp-iti-5-2-mat-tecnolog-as-wan-doc-m-a-t-hiram-herrera-rivas",
+      "grupoId": "grp-iti-5-2",
+      "materiaId": "mat-tecnolog-as-wan",
+      "docenteId": "doc-m-a-t-hiram-herrera-rivas",
+      "hour": 10,
+      "day": "Miércoles"
+    },
+    {
+      "id": "session-139",
+      "solicitudId": "sol-grp-iti-5-2-mat-tecnolog-as-wan-doc-m-a-t-hiram-herrera-rivas",
+      "grupoId": "grp-iti-5-2",
+      "materiaId": "mat-tecnolog-as-wan",
+      "docenteId": "doc-m-a-t-hiram-herrera-rivas",
+      "hour": 8,
+      "day": "Jueves"
+    },
+    {
+      "id": "session-140",
+      "solicitudId": "sol-grp-iti-5-2-mat-dise-o-de-bases-de-datos-doc-m-c-jorge-o-jasso-luna",
+      "grupoId": "grp-iti-5-2",
+      "materiaId": "mat-dise-o-de-bases-de-datos",
+      "docenteId": "doc-m-c-jorge-o-jasso-luna",
+      "hour": 13,
+      "day": "Lunes"
+    },
+    {
+      "id": "session-141",
+      "solicitudId": "sol-grp-iti-5-2-mat-dise-o-de-bases-de-datos-doc-m-c-jorge-o-jasso-luna",
+      "grupoId": "grp-iti-5-2",
+      "materiaId": "mat-dise-o-de-bases-de-datos",
+      "docenteId": "doc-m-c-jorge-o-jasso-luna",
+      "hour": 14,
+      "day": "Lunes"
+    },
+    {
+      "id": "session-142",
+      "solicitudId": "sol-grp-iti-5-2-mat-dise-o-de-bases-de-datos-doc-m-c-jorge-o-jasso-luna",
+      "grupoId": "grp-iti-5-2",
+      "materiaId": "mat-dise-o-de-bases-de-datos",
+      "docenteId": "doc-m-c-jorge-o-jasso-luna",
+      "hour": 13,
+      "day": "Martes"
+    },
+    {
+      "id": "session-143",
+      "solicitudId": "sol-grp-iti-5-2-mat-dise-o-de-bases-de-datos-doc-m-c-jorge-o-jasso-luna",
+      "grupoId": "grp-iti-5-2",
+      "materiaId": "mat-dise-o-de-bases-de-datos",
+      "docenteId": "doc-m-c-jorge-o-jasso-luna",
+      "hour": 14,
+      "day": "Martes"
+    },
+    {
+      "id": "session-144",
+      "solicitudId": "sol-grp-iti-5-2-mat-dise-o-de-bases-de-datos-doc-m-c-jorge-o-jasso-luna",
+      "grupoId": "grp-iti-5-2",
+      "materiaId": "mat-dise-o-de-bases-de-datos",
+      "docenteId": "doc-m-c-jorge-o-jasso-luna",
+      "hour": 14,
+      "day": "Miércoles"
+    },
+    {
+      "id": "session-145",
+      "solicitudId": "sol-grp-iti-5-2-mat-ingles-v-doc-mtro-gerardo-benjam-n-c-spedes-z-iga",
+      "grupoId": "grp-iti-5-2",
+      "materiaId": "mat-ingles-v",
+      "docenteId": "doc-mtro-gerardo-benjam-n-c-spedes-z-iga",
+      "hour": 15,
+      "day": "Lunes"
+    },
+    {
+      "id": "session-146",
+      "solicitudId": "sol-grp-iti-5-2-mat-ingles-v-doc-mtro-gerardo-benjam-n-c-spedes-z-iga",
+      "grupoId": "grp-iti-5-2",
+      "materiaId": "mat-ingles-v",
+      "docenteId": "doc-mtro-gerardo-benjam-n-c-spedes-z-iga",
+      "hour": 17,
+      "day": "Lunes"
+    },
+    {
+      "id": "session-147",
+      "solicitudId": "sol-grp-iti-5-2-mat-ingles-v-doc-mtro-gerardo-benjam-n-c-spedes-z-iga",
+      "grupoId": "grp-iti-5-2",
+      "materiaId": "mat-ingles-v",
+      "docenteId": "doc-mtro-gerardo-benjam-n-c-spedes-z-iga",
+      "hour": 15,
+      "day": "Martes"
+    },
+    {
+      "id": "session-148",
+      "solicitudId": "sol-grp-iti-5-2-mat-ingles-v-doc-mtro-gerardo-benjam-n-c-spedes-z-iga",
+      "grupoId": "grp-iti-5-2",
+      "materiaId": "mat-ingles-v",
+      "docenteId": "doc-mtro-gerardo-benjam-n-c-spedes-z-iga",
+      "hour": 15,
+      "day": "Miércoles"
+    },
+    {
+      "id": "session-149",
+      "solicitudId": "sol-grp-iti-5-2-mat-ingles-v-doc-mtro-gerardo-benjam-n-c-spedes-z-iga",
+      "grupoId": "grp-iti-5-2",
+      "materiaId": "mat-ingles-v",
+      "docenteId": "doc-mtro-gerardo-benjam-n-c-spedes-z-iga",
+      "hour": 16,
+      "day": "Miércoles"
+    },
+    {
+      "id": "session-150",
+      "solicitudId": "sol-grp-iti-5-2-mat-probabilidad-y-estad-stica-doc-m-i-adriana-lizeth-trujillo",
+      "grupoId": "grp-iti-5-2",
+      "materiaId": "mat-probabilidad-y-estad-stica",
+      "docenteId": "doc-m-i-adriana-lizeth-trujillo",
+      "hour": 18,
+      "day": "Miércoles"
+    },
+    {
+      "id": "session-151",
+      "solicitudId": "sol-grp-iti-5-2-mat-probabilidad-y-estad-stica-doc-m-i-adriana-lizeth-trujillo",
+      "grupoId": "grp-iti-5-2",
+      "materiaId": "mat-probabilidad-y-estad-stica",
+      "docenteId": "doc-m-i-adriana-lizeth-trujillo",
+      "hour": 17,
+      "day": "Jueves"
+    },
+    {
+      "id": "session-152",
+      "solicitudId": "sol-grp-iti-5-2-mat-probabilidad-y-estad-stica-doc-m-i-adriana-lizeth-trujillo",
+      "grupoId": "grp-iti-5-2",
+      "materiaId": "mat-probabilidad-y-estad-stica",
+      "docenteId": "doc-m-i-adriana-lizeth-trujillo",
+      "hour": 18,
+      "day": "Jueves"
+    },
+    {
+      "id": "session-153",
+      "solicitudId": "sol-grp-iti-5-2-mat-probabilidad-y-estad-stica-doc-m-i-adriana-lizeth-trujillo",
+      "grupoId": "grp-iti-5-2",
+      "materiaId": "mat-probabilidad-y-estad-stica",
+      "docenteId": "doc-m-i-adriana-lizeth-trujillo",
+      "hour": 17,
+      "day": "Viernes"
+    },
+    {
+      "id": "session-154",
+      "solicitudId": "sol-grp-iti-5-2-mat-probabilidad-y-estad-stica-doc-m-i-adriana-lizeth-trujillo",
+      "grupoId": "grp-iti-5-2",
+      "materiaId": "mat-probabilidad-y-estad-stica",
+      "docenteId": "doc-m-i-adriana-lizeth-trujillo",
+      "hour": 18,
+      "day": "Viernes"
+    },
+    {
+      "id": "session-155",
+      "solicitudId": "sol-grp-iti-5-2-mat-tecnolog-s-wan-doc-m-s-i-marina-cristal-flores-flores",
+      "grupoId": "grp-iti-5-2",
+      "materiaId": "mat-tecnolog-s-wan",
+      "docenteId": "doc-m-s-i-marina-cristal-flores-flores",
+      "hour": 11,
+      "day": "Martes"
+    },
+    {
+      "id": "session-156",
+      "solicitudId": "sol-grp-iti-5-2-mat-tecnolog-s-wan-doc-m-s-i-marina-cristal-flores-flores",
+      "grupoId": "grp-iti-5-2",
+      "materiaId": "mat-tecnolog-s-wan",
+      "docenteId": "doc-m-s-i-marina-cristal-flores-flores",
+      "hour": 11,
+      "day": "Miércoles"
+    },
+    {
+      "id": "session-157",
+      "solicitudId": "sol-grp-iti-5-2-mat-tecnolog-s-wan-doc-m-s-i-marina-cristal-flores-flores",
+      "grupoId": "grp-iti-5-2",
+      "materiaId": "mat-tecnolog-s-wan",
+      "docenteId": "doc-m-s-i-marina-cristal-flores-flores",
+      "hour": 9,
+      "day": "Jueves"
+    },
+    {
+      "id": "session-158",
+      "solicitudId": "sol-grp-iti-5-2-mat-tecnolog-s-wan-doc-m-s-i-marina-cristal-flores-flores",
+      "grupoId": "grp-iti-5-2",
+      "materiaId": "mat-tecnolog-s-wan",
+      "docenteId": "doc-m-s-i-marina-cristal-flores-flores",
+      "hour": 10,
+      "day": "Jueves"
+    },
+    {
+      "id": "session-159",
+      "solicitudId": "sol-grp-iti-5-2-mat-tecnolog-s-wan-doc-m-s-i-marina-cristal-flores-flores",
+      "grupoId": "grp-iti-5-2",
+      "materiaId": "mat-tecnolog-s-wan",
+      "docenteId": "doc-m-s-i-marina-cristal-flores-flores",
+      "hour": 11,
+      "day": "Jueves"
+    },
+    {
+      "id": "session-160",
+      "solicitudId": "sol-grp-iti-8-1-mat-programaci-n-web-doc-m-i-arturo-g-mascorro-cienfuegos",
+      "grupoId": "grp-iti-8-1",
+      "materiaId": "mat-programaci-n-web",
+      "docenteId": "doc-m-i-arturo-g-mascorro-cienfuegos",
+      "hour": 7,
+      "day": "Martes"
+    },
+    {
+      "id": "session-161",
+      "solicitudId": "sol-grp-iti-8-1-mat-programaci-n-web-doc-m-i-arturo-g-mascorro-cienfuegos",
+      "grupoId": "grp-iti-8-1",
+      "materiaId": "mat-programaci-n-web",
+      "docenteId": "doc-m-i-arturo-g-mascorro-cienfuegos",
+      "hour": 7,
+      "day": "Miércoles"
+    },
+    {
+      "id": "session-162",
+      "solicitudId": "sol-grp-iti-8-1-mat-programaci-n-web-doc-m-i-arturo-g-mascorro-cienfuegos",
+      "grupoId": "grp-iti-8-1",
+      "materiaId": "mat-programaci-n-web",
+      "docenteId": "doc-m-i-arturo-g-mascorro-cienfuegos",
+      "hour": 7,
+      "day": "Jueves"
+    },
+    {
+      "id": "session-163",
+      "solicitudId": "sol-grp-iti-8-1-mat-programaci-n-web-doc-m-i-arturo-g-mascorro-cienfuegos",
+      "grupoId": "grp-iti-8-1",
+      "materiaId": "mat-programaci-n-web",
+      "docenteId": "doc-m-i-arturo-g-mascorro-cienfuegos",
+      "hour": 7,
+      "day": "Viernes"
+    },
+    {
+      "id": "session-164",
+      "solicitudId": "sol-grp-iti-8-1-mat-programaci-n-web-doc-m-i-arturo-g-mascorro-cienfuegos",
+      "grupoId": "grp-iti-8-1",
+      "materiaId": "mat-programaci-n-web",
+      "docenteId": "doc-m-i-arturo-g-mascorro-cienfuegos",
+      "hour": 15,
+      "day": "Lunes"
+    },
+    {
+      "id": "session-165",
+      "solicitudId": "sol-grp-iti-8-1-mat-miner-a-de-datos-aplicada-doc-dr-jean-michael-recher",
+      "grupoId": "grp-iti-8-1",
+      "materiaId": "mat-miner-a-de-datos-aplicada",
+      "docenteId": "doc-dr-jean-michael-recher",
+      "hour": 8,
+      "day": "Martes"
+    },
+    {
+      "id": "session-166",
+      "solicitudId": "sol-grp-iti-8-1-mat-miner-a-de-datos-aplicada-doc-dr-jean-michael-recher",
+      "grupoId": "grp-iti-8-1",
+      "materiaId": "mat-miner-a-de-datos-aplicada",
+      "docenteId": "doc-dr-jean-michael-recher",
+      "hour": 9,
+      "day": "Martes"
+    },
+    {
+      "id": "session-167",
+      "solicitudId": "sol-grp-iti-8-1-mat-miner-a-de-datos-aplicada-doc-dr-jean-michael-recher",
+      "grupoId": "grp-iti-8-1",
+      "materiaId": "mat-miner-a-de-datos-aplicada",
+      "docenteId": "doc-dr-jean-michael-recher",
+      "hour": 10,
+      "day": "Martes"
+    },
+    {
+      "id": "session-168",
+      "solicitudId": "sol-grp-iti-8-1-mat-miner-a-de-datos-aplicada-doc-dr-jean-michael-recher",
+      "grupoId": "grp-iti-8-1",
+      "materiaId": "mat-miner-a-de-datos-aplicada",
+      "docenteId": "doc-dr-jean-michael-recher",
+      "hour": 8,
+      "day": "Miércoles"
+    },
+    {
+      "id": "session-169",
+      "solicitudId": "sol-grp-iti-8-1-mat-miner-a-de-datos-aplicada-doc-dr-jean-michael-recher",
+      "grupoId": "grp-iti-8-1",
+      "materiaId": "mat-miner-a-de-datos-aplicada",
+      "docenteId": "doc-dr-jean-michael-recher",
+      "hour": 9,
+      "day": "Miércoles"
+    },
+    {
+      "id": "session-170",
+      "solicitudId": "sol-grp-iti-8-1-mat-ingl-s-viii-doc-lic-jos-alfredo-urbiola-garc-a",
+      "grupoId": "grp-iti-8-1",
+      "materiaId": "mat-ingl-s-viii",
+      "docenteId": "doc-lic-jos-alfredo-urbiola-garc-a",
+      "hour": 12,
+      "day": "Jueves"
+    },
+    {
+      "id": "session-171",
+      "solicitudId": "sol-grp-iti-8-1-mat-ingl-s-viii-doc-lic-jos-alfredo-urbiola-garc-a",
+      "grupoId": "grp-iti-8-1",
+      "materiaId": "mat-ingl-s-viii",
+      "docenteId": "doc-lic-jos-alfredo-urbiola-garc-a",
+      "hour": 13,
+      "day": "Jueves"
+    },
+    {
+      "id": "session-172",
+      "solicitudId": "sol-grp-iti-8-1-mat-ingl-s-viii-doc-lic-jos-alfredo-urbiola-garc-a",
+      "grupoId": "grp-iti-8-1",
+      "materiaId": "mat-ingl-s-viii",
+      "docenteId": "doc-lic-jos-alfredo-urbiola-garc-a",
+      "hour": 12,
+      "day": "Viernes"
+    },
+    {
+      "id": "session-173",
+      "solicitudId": "sol-grp-iti-8-1-mat-ingl-s-viii-doc-lic-jos-alfredo-urbiola-garc-a",
+      "grupoId": "grp-iti-8-1",
+      "materiaId": "mat-ingl-s-viii",
+      "docenteId": "doc-lic-jos-alfredo-urbiola-garc-a",
+      "hour": 13,
+      "day": "Viernes"
+    },
+    {
+      "id": "session-174",
+      "solicitudId": "sol-grp-iti-8-1-mat-ingl-s-viii-doc-lic-jos-alfredo-urbiola-garc-a",
+      "grupoId": "grp-iti-8-1",
+      "materiaId": "mat-ingl-s-viii",
+      "docenteId": "doc-lic-jos-alfredo-urbiola-garc-a",
+      "hour": 16,
+      "day": "Lunes"
+    },
+    {
+      "id": "session-175",
+      "solicitudId": "sol-grp-iti-8-1-mat-seguridad-inform-tica-doc-m-s-i-marina-cristal-flores-flores",
+      "grupoId": "grp-iti-8-1",
+      "materiaId": "mat-seguridad-inform-tica",
+      "docenteId": "doc-m-s-i-marina-cristal-flores-flores",
+      "hour": 17,
+      "day": "Lunes"
+    },
+    {
+      "id": "session-176",
+      "solicitudId": "sol-grp-iti-8-1-mat-seguridad-inform-tica-doc-m-s-i-marina-cristal-flores-flores",
+      "grupoId": "grp-iti-8-1",
+      "materiaId": "mat-seguridad-inform-tica",
+      "docenteId": "doc-m-s-i-marina-cristal-flores-flores",
+      "hour": 18,
+      "day": "Lunes"
+    },
+    {
+      "id": "session-177",
+      "solicitudId": "sol-grp-iti-8-1-mat-seguridad-inform-tica-doc-m-s-i-marina-cristal-flores-flores",
+      "grupoId": "grp-iti-8-1",
+      "materiaId": "mat-seguridad-inform-tica",
+      "docenteId": "doc-m-s-i-marina-cristal-flores-flores",
+      "hour": 15,
+      "day": "Martes"
+    },
+    {
+      "id": "session-178",
+      "solicitudId": "sol-grp-iti-8-1-mat-seguridad-inform-tica-doc-m-s-i-marina-cristal-flores-flores",
+      "grupoId": "grp-iti-8-1",
+      "materiaId": "mat-seguridad-inform-tica",
+      "docenteId": "doc-m-s-i-marina-cristal-flores-flores",
+      "hour": 16,
+      "day": "Martes"
+    },
+    {
+      "id": "session-179",
+      "solicitudId": "sol-grp-iti-8-1-mat-seguridad-inform-tica-doc-m-s-i-marina-cristal-flores-flores",
+      "grupoId": "grp-iti-8-1",
+      "materiaId": "mat-seguridad-inform-tica",
+      "docenteId": "doc-m-s-i-marina-cristal-flores-flores",
+      "hour": 17,
+      "day": "Martes"
+    },
+    {
+      "id": "session-180",
+      "solicitudId": "sol-grp-iti-8-1-mat-dise-o-de-interfaces-doc-ing-hugo-eduardo-trevi-o",
+      "grupoId": "grp-iti-8-1",
+      "materiaId": "mat-dise-o-de-interfaces",
+      "docenteId": "doc-ing-hugo-eduardo-trevi-o",
+      "hour": 15,
+      "day": "Miércoles"
+    },
+    {
+      "id": "session-181",
+      "solicitudId": "sol-grp-iti-8-1-mat-dise-o-de-interfaces-doc-ing-hugo-eduardo-trevi-o",
+      "grupoId": "grp-iti-8-1",
+      "materiaId": "mat-dise-o-de-interfaces",
+      "docenteId": "doc-ing-hugo-eduardo-trevi-o",
+      "hour": 16,
+      "day": "Miércoles"
+    },
+    {
+      "id": "session-182",
+      "solicitudId": "sol-grp-iti-8-1-mat-dise-o-de-interfaces-doc-ing-hugo-eduardo-trevi-o",
+      "grupoId": "grp-iti-8-1",
+      "materiaId": "mat-dise-o-de-interfaces",
+      "docenteId": "doc-ing-hugo-eduardo-trevi-o",
+      "hour": 18,
+      "day": "Miércoles"
+    },
+    {
+      "id": "session-183",
+      "solicitudId": "sol-grp-iti-8-1-mat-dise-o-de-interfaces-doc-ing-hugo-eduardo-trevi-o",
+      "grupoId": "grp-iti-8-1",
+      "materiaId": "mat-dise-o-de-interfaces",
+      "docenteId": "doc-ing-hugo-eduardo-trevi-o",
+      "hour": 15,
+      "day": "Jueves"
+    },
+    {
+      "id": "session-184",
+      "solicitudId": "sol-grp-iti-8-1-mat-dise-o-de-interfaces-doc-ing-hugo-eduardo-trevi-o",
+      "grupoId": "grp-iti-8-1",
+      "materiaId": "mat-dise-o-de-interfaces",
+      "docenteId": "doc-ing-hugo-eduardo-trevi-o",
+      "hour": 16,
+      "day": "Jueves"
+    },
+    {
+      "id": "session-185",
+      "solicitudId": "sol-grp-iti-2-1-sin-ingles-mat-l-gica-computacional-doc-m-c-a-jorge-arturo-hern-ndez-almazan",
+      "grupoId": "grp-iti-2-1-sin-ingles",
+      "materiaId": "mat-l-gica-computacional",
+      "docenteId": "doc-m-c-a-jorge-arturo-hern-ndez-almazan",
+      "hour": 10,
+      "day": "Martes"
+    },
+    {
+      "id": "session-186",
+      "solicitudId": "sol-grp-iti-2-1-sin-ingles-mat-l-gica-computacional-doc-m-c-a-jorge-arturo-hern-ndez-almazan",
+      "grupoId": "grp-iti-2-1-sin-ingles",
+      "materiaId": "mat-l-gica-computacional",
+      "docenteId": "doc-m-c-a-jorge-arturo-hern-ndez-almazan",
+      "hour": 12,
+      "day": "Martes"
+    },
+    {
+      "id": "session-187",
+      "solicitudId": "sol-grp-iti-2-1-sin-ingles-mat-l-gica-computacional-doc-m-c-a-jorge-arturo-hern-ndez-almazan",
+      "grupoId": "grp-iti-2-1-sin-ingles",
+      "materiaId": "mat-l-gica-computacional",
+      "docenteId": "doc-m-c-a-jorge-arturo-hern-ndez-almazan",
+      "hour": 11,
+      "day": "Miércoles"
+    },
+    {
+      "id": "session-188",
+      "solicitudId": "sol-grp-iti-2-1-sin-ingles-mat-l-gica-computacional-doc-m-c-a-jorge-arturo-hern-ndez-almazan",
+      "grupoId": "grp-iti-2-1-sin-ingles",
+      "materiaId": "mat-l-gica-computacional",
+      "docenteId": "doc-m-c-a-jorge-arturo-hern-ndez-almazan",
+      "hour": 12,
+      "day": "Miércoles"
+    },
+    {
+      "id": "session-189",
+      "solicitudId": "sol-grp-iti-2-1-sin-ingles-mat-l-gica-computacional-doc-m-c-a-jorge-arturo-hern-ndez-almazan",
+      "grupoId": "grp-iti-2-1-sin-ingles",
+      "materiaId": "mat-l-gica-computacional",
+      "docenteId": "doc-m-c-a-jorge-arturo-hern-ndez-almazan",
+      "hour": 13,
+      "day": "Miércoles"
+    },
+    {
+      "id": "session-190",
+      "solicitudId": "sol-grp-iti-2-1-sin-ingles-mat-l-gica-computacional-doc-m-c-a-jorge-arturo-hern-ndez-almazan",
+      "grupoId": "grp-iti-2-1-sin-ingles",
+      "materiaId": "mat-l-gica-computacional",
+      "docenteId": "doc-m-c-a-jorge-arturo-hern-ndez-almazan",
+      "hour": 10,
+      "day": "Jueves"
+    },
+    {
+      "id": "session-191",
+      "solicitudId": "sol-grp-iti-2-1-sin-ingles-mat-matem-ticas-discretas-doc-erendira-guiterrez-meza",
+      "grupoId": "grp-iti-2-1-sin-ingles",
+      "materiaId": "mat-matem-ticas-discretas",
+      "docenteId": "doc-erendira-guiterrez-meza",
+      "hour": 11,
+      "day": "Jueves"
+    },
+    {
+      "id": "session-192",
+      "solicitudId": "sol-grp-iti-2-1-sin-ingles-mat-matem-ticas-discretas-doc-erendira-guiterrez-meza",
+      "grupoId": "grp-iti-2-1-sin-ingles",
+      "materiaId": "mat-matem-ticas-discretas",
+      "docenteId": "doc-erendira-guiterrez-meza",
+      "hour": 12,
+      "day": "Jueves"
+    },
+    {
+      "id": "session-193",
+      "solicitudId": "sol-grp-iti-2-1-sin-ingles-mat-matem-ticas-discretas-doc-erendira-guiterrez-meza",
+      "grupoId": "grp-iti-2-1-sin-ingles",
+      "materiaId": "mat-matem-ticas-discretas",
+      "docenteId": "doc-erendira-guiterrez-meza",
+      "hour": 13,
+      "day": "Jueves"
+    },
+    {
+      "id": "session-194",
+      "solicitudId": "sol-grp-iti-2-1-sin-ingles-mat-matem-ticas-discretas-doc-erendira-guiterrez-meza",
+      "grupoId": "grp-iti-2-1-sin-ingles",
+      "materiaId": "mat-matem-ticas-discretas",
+      "docenteId": "doc-erendira-guiterrez-meza",
+      "hour": 11,
+      "day": "Viernes"
+    },
+    {
+      "id": "session-195",
+      "solicitudId": "sol-grp-iti-2-1-sin-ingles-mat-matem-ticas-discretas-doc-erendira-guiterrez-meza",
+      "grupoId": "grp-iti-2-1-sin-ingles",
+      "materiaId": "mat-matem-ticas-discretas",
+      "docenteId": "doc-erendira-guiterrez-meza",
+      "hour": 12,
+      "day": "Viernes"
+    },
+    {
+      "id": "session-196",
+      "solicitudId": "sol-grp-iti-2-1-sin-ingles-mat-matem-ticas-discretas-doc-erendira-guiterrez-meza",
+      "grupoId": "grp-iti-2-1-sin-ingles",
+      "materiaId": "mat-matem-ticas-discretas",
+      "docenteId": "doc-erendira-guiterrez-meza",
+      "hour": 13,
+      "day": "Viernes"
+    },
+    {
+      "id": "session-197",
+      "solicitudId": "sol-grp-iti-2-1-sin-ingles-mat-algoritmos-doc-m-s-i-jos-fidencio-l-pez-luna",
+      "grupoId": "grp-iti-2-1-sin-ingles",
+      "materiaId": "mat-algoritmos",
+      "docenteId": "doc-m-s-i-jos-fidencio-l-pez-luna",
+      "hour": 14,
+      "day": "Lunes"
+    },
+    {
+      "id": "session-198",
+      "solicitudId": "sol-grp-iti-2-1-sin-ingles-mat-algoritmos-doc-m-s-i-jos-fidencio-l-pez-luna",
+      "grupoId": "grp-iti-2-1-sin-ingles",
+      "materiaId": "mat-algoritmos",
+      "docenteId": "doc-m-s-i-jos-fidencio-l-pez-luna",
+      "hour": 14,
+      "day": "Miércoles"
+    },
+    {
+      "id": "session-199",
+      "solicitudId": "sol-grp-iti-2-1-sin-ingles-mat-algoritmos-doc-m-s-i-jos-fidencio-l-pez-luna",
+      "grupoId": "grp-iti-2-1-sin-ingles",
+      "materiaId": "mat-algoritmos",
+      "docenteId": "doc-m-s-i-jos-fidencio-l-pez-luna",
+      "hour": 14,
+      "day": "Jueves"
+    },
+    {
+      "id": "session-200",
+      "solicitudId": "sol-grp-iti-2-1-sin-ingles-mat-algoritmos-doc-m-s-i-jos-fidencio-l-pez-luna",
+      "grupoId": "grp-iti-2-1-sin-ingles",
+      "materiaId": "mat-algoritmos",
+      "docenteId": "doc-m-s-i-jos-fidencio-l-pez-luna",
+      "hour": 14,
+      "day": "Viernes"
+    },
+    {
+      "id": "session-201",
+      "solicitudId": "sol-grp-iti-2-1-sin-ingles-mat-algoritmos-doc-m-s-i-jos-fidencio-l-pez-luna",
+      "grupoId": "grp-iti-2-1-sin-ingles",
+      "materiaId": "mat-algoritmos",
+      "docenteId": "doc-m-s-i-jos-fidencio-l-pez-luna",
+      "hour": 15,
+      "day": "Viernes"
+    },
+    {
+      "id": "session-202",
+      "solicitudId": "sol-grp-iti-2-1-sin-ingles-mat-algoritmos-doc-m-s-i-jos-fidencio-l-pez-luna",
+      "grupoId": "grp-iti-2-1-sin-ingles",
+      "materiaId": "mat-algoritmos",
+      "docenteId": "doc-m-s-i-jos-fidencio-l-pez-luna",
+      "hour": 8,
+      "day": "Miércoles"
+    },
+    {
+      "id": "session-203",
+      "solicitudId": "sol-grp-iti-2-1-sin-ingles-mat-matem-ticas-b-sicas-doc-m-i-arturo-guadalupe-mascorro",
+      "grupoId": "grp-iti-2-1-sin-ingles",
+      "materiaId": "mat-matem-ticas-b-sicas",
+      "docenteId": "doc-m-i-arturo-guadalupe-mascorro",
+      "hour": 16,
+      "day": "Jueves"
+    },
+    {
+      "id": "session-204",
+      "solicitudId": "sol-grp-iti-2-1-sin-ingles-mat-matem-ticas-b-sicas-doc-m-i-arturo-guadalupe-mascorro",
+      "grupoId": "grp-iti-2-1-sin-ingles",
+      "materiaId": "mat-matem-ticas-b-sicas",
+      "docenteId": "doc-m-i-arturo-guadalupe-mascorro",
+      "hour": 17,
+      "day": "Jueves"
+    },
+    {
+      "id": "session-205",
+      "solicitudId": "sol-grp-iti-2-1-sin-ingles-mat-matem-ticas-b-sicas-doc-m-i-arturo-guadalupe-mascorro",
+      "grupoId": "grp-iti-2-1-sin-ingles",
+      "materiaId": "mat-matem-ticas-b-sicas",
+      "docenteId": "doc-m-i-arturo-guadalupe-mascorro",
+      "hour": 18,
+      "day": "Jueves"
+    },
+    {
+      "id": "session-206",
+      "solicitudId": "sol-grp-iti-2-1-sin-ingles-mat-matem-ticas-b-sicas-doc-m-i-arturo-guadalupe-mascorro",
+      "grupoId": "grp-iti-2-1-sin-ingles",
+      "materiaId": "mat-matem-ticas-b-sicas",
+      "docenteId": "doc-m-i-arturo-guadalupe-mascorro",
+      "hour": 16,
+      "day": "Viernes"
+    },
+    {
+      "id": "session-207",
+      "solicitudId": "sol-grp-iti-2-1-sin-ingles-mat-matem-ticas-b-sicas-doc-m-i-arturo-guadalupe-mascorro",
+      "grupoId": "grp-iti-2-1-sin-ingles",
+      "materiaId": "mat-matem-ticas-b-sicas",
+      "docenteId": "doc-m-i-arturo-guadalupe-mascorro",
+      "hour": 17,
+      "day": "Viernes"
+    },
+    {
+      "id": "session-208",
+      "solicitudId": "sol-grp-iti-2-1-sin-ingles-mat-matem-ticas-b-sicas-doc-m-i-arturo-guadalupe-mascorro",
+      "grupoId": "grp-iti-2-1-sin-ingles",
+      "materiaId": "mat-matem-ticas-b-sicas",
+      "docenteId": "doc-m-i-arturo-guadalupe-mascorro",
+      "hour": 18,
+      "day": "Viernes"
+    },
+    {
+      "id": "session-209",
+      "solicitudId": "sol-grp-iti-2-2-mat-matem-ticas-discretas-doc-maribel-a-marin-castro",
+      "grupoId": "grp-iti-2-2",
+      "materiaId": "mat-matem-ticas-discretas",
+      "docenteId": "doc-maribel-a-marin-castro",
+      "hour": 11,
+      "day": "Jueves"
+    },
+    {
+      "id": "session-210",
+      "solicitudId": "sol-grp-iti-2-2-mat-matem-ticas-discretas-doc-maribel-a-marin-castro",
+      "grupoId": "grp-iti-2-2",
+      "materiaId": "mat-matem-ticas-discretas",
+      "docenteId": "doc-maribel-a-marin-castro",
+      "hour": 12,
+      "day": "Jueves"
+    },
+    {
+      "id": "session-211",
+      "solicitudId": "sol-grp-iti-2-2-mat-matem-ticas-discretas-doc-maribel-a-marin-castro",
+      "grupoId": "grp-iti-2-2",
+      "materiaId": "mat-matem-ticas-discretas",
+      "docenteId": "doc-maribel-a-marin-castro",
+      "hour": 13,
+      "day": "Jueves"
+    },
+    {
+      "id": "session-212",
+      "solicitudId": "sol-grp-iti-2-2-mat-matem-ticas-discretas-doc-maribel-a-marin-castro",
+      "grupoId": "grp-iti-2-2",
+      "materiaId": "mat-matem-ticas-discretas",
+      "docenteId": "doc-maribel-a-marin-castro",
+      "hour": 11,
+      "day": "Viernes"
+    },
+    {
+      "id": "session-213",
+      "solicitudId": "sol-grp-iti-2-2-mat-matem-ticas-discretas-doc-maribel-a-marin-castro",
+      "grupoId": "grp-iti-2-2",
+      "materiaId": "mat-matem-ticas-discretas",
+      "docenteId": "doc-maribel-a-marin-castro",
+      "hour": 12,
+      "day": "Viernes"
+    },
+    {
+      "id": "session-214",
+      "solicitudId": "sol-grp-iti-2-2-mat-matem-ticas-discretas-doc-maribel-a-marin-castro",
+      "grupoId": "grp-iti-2-2",
+      "materiaId": "mat-matem-ticas-discretas",
+      "docenteId": "doc-maribel-a-marin-castro",
+      "hour": 15,
+      "day": "Lunes"
+    },
+    {
+      "id": "session-215",
+      "solicitudId": "sol-grp-iti-2-2-mat-matem-ticas-discretas-doc-dr-h-ctor-hugo-avil-s",
+      "grupoId": "grp-iti-2-2",
+      "materiaId": "mat-matem-ticas-discretas",
+      "docenteId": "doc-dr-h-ctor-hugo-avil-s",
+      "hour": 14,
+      "day": "Martes"
+    },
+    {
+      "id": "session-216",
+      "solicitudId": "sol-grp-iti-2-2-mat-matem-ticas-discretas-doc-dr-h-ctor-hugo-avil-s",
+      "grupoId": "grp-iti-2-2",
+      "materiaId": "mat-matem-ticas-discretas",
+      "docenteId": "doc-dr-h-ctor-hugo-avil-s",
+      "hour": 14,
+      "day": "Miércoles"
+    },
+    {
+      "id": "session-217",
+      "solicitudId": "sol-grp-iti-2-2-mat-matem-ticas-discretas-doc-dr-h-ctor-hugo-avil-s",
+      "grupoId": "grp-iti-2-2",
+      "materiaId": "mat-matem-ticas-discretas",
+      "docenteId": "doc-dr-h-ctor-hugo-avil-s",
+      "hour": 16,
+      "day": "Lunes"
+    },
+    {
+      "id": "session-218",
+      "solicitudId": "sol-grp-iti-2-2-mat-matem-ticas-discretas-doc-dr-h-ctor-hugo-avil-s",
+      "grupoId": "grp-iti-2-2",
+      "materiaId": "mat-matem-ticas-discretas",
+      "docenteId": "doc-dr-h-ctor-hugo-avil-s",
+      "hour": 15,
+      "day": "Martes"
+    },
+    {
+      "id": "session-219",
+      "solicitudId": "sol-grp-iti-2-2-mat-matem-ticas-discretas-doc-dr-h-ctor-hugo-avil-s",
+      "grupoId": "grp-iti-2-2",
+      "materiaId": "mat-matem-ticas-discretas",
+      "docenteId": "doc-dr-h-ctor-hugo-avil-s",
+      "hour": 16,
+      "day": "Martes"
+    },
+    {
+      "id": "session-220",
+      "solicitudId": "sol-grp-iti-2-2-mat-matem-ticas-discretas-doc-dr-h-ctor-hugo-avil-s",
+      "grupoId": "grp-iti-2-2",
+      "materiaId": "mat-matem-ticas-discretas",
+      "docenteId": "doc-dr-h-ctor-hugo-avil-s",
+      "hour": 15,
+      "day": "Miércoles"
+    },
+    {
+      "id": "session-221",
+      "solicitudId": "sol-grp-iti-2-2-mat-l-gica-computacional-doc-m-i-adriana-lizeth-trujillo",
+      "grupoId": "grp-iti-2-2",
+      "materiaId": "mat-l-gica-computacional",
+      "docenteId": "doc-m-i-adriana-lizeth-trujillo",
+      "hour": 16,
+      "day": "Miércoles"
+    },
+    {
+      "id": "session-222",
+      "solicitudId": "sol-grp-iti-2-2-mat-l-gica-computacional-doc-m-i-adriana-lizeth-trujillo",
+      "grupoId": "grp-iti-2-2",
+      "materiaId": "mat-l-gica-computacional",
+      "docenteId": "doc-m-i-adriana-lizeth-trujillo",
+      "hour": 16,
+      "day": "Jueves"
+    },
+    {
+      "id": "session-223",
+      "solicitudId": "sol-grp-iti-2-2-mat-l-gica-computacional-doc-m-i-adriana-lizeth-trujillo",
+      "grupoId": "grp-iti-2-2",
+      "materiaId": "mat-l-gica-computacional",
+      "docenteId": "doc-m-i-adriana-lizeth-trujillo",
+      "hour": 16,
+      "day": "Viernes"
+    },
+    {
+      "id": "session-224",
+      "solicitudId": "sol-grp-iti-2-2-mat-l-gica-computacional-doc-m-i-adriana-lizeth-trujillo",
+      "grupoId": "grp-iti-2-2",
+      "materiaId": "mat-l-gica-computacional",
+      "docenteId": "doc-m-i-adriana-lizeth-trujillo",
+      "hour": 9,
+      "day": "Jueves"
+    },
+    {
+      "id": "session-225",
+      "solicitudId": "sol-grp-iti-2-2-mat-l-gica-computacional-doc-m-i-adriana-lizeth-trujillo",
+      "grupoId": "grp-iti-2-2",
+      "materiaId": "mat-l-gica-computacional",
+      "docenteId": "doc-m-i-adriana-lizeth-trujillo",
+      "hour": 9,
+      "day": "Viernes"
+    },
+    {
+      "id": "session-226",
+      "solicitudId": "sol-grp-iti-2-2-mat-l-gica-computacional-doc-m-i-adriana-lizeth-trujillo",
+      "grupoId": "grp-iti-2-2",
+      "materiaId": "mat-l-gica-computacional",
+      "docenteId": "doc-m-i-adriana-lizeth-trujillo",
+      "hour": 10,
+      "day": "Viernes"
+    },
+    {
+      "id": "session-227",
+      "solicitudId": "sol-grp-iti-5-1-mat-estructura-de-datos-doc-dr-said-polanco-martag-n",
+      "grupoId": "grp-iti-5-1",
+      "materiaId": "mat-estructura-de-datos",
+      "docenteId": "doc-dr-said-polanco-martag-n",
+      "hour": 7,
+      "day": "Miércoles"
+    },
+    {
+      "id": "session-228",
+      "solicitudId": "sol-grp-iti-5-1-mat-estructura-de-datos-doc-dr-said-polanco-martag-n",
+      "grupoId": "grp-iti-5-1",
+      "materiaId": "mat-estructura-de-datos",
+      "docenteId": "doc-dr-said-polanco-martag-n",
+      "hour": 7,
+      "day": "Jueves"
+    },
+    {
+      "id": "session-229",
+      "solicitudId": "sol-grp-iti-5-1-mat-estructura-de-datos-doc-dr-said-polanco-martag-n",
+      "grupoId": "grp-iti-5-1",
+      "materiaId": "mat-estructura-de-datos",
+      "docenteId": "doc-dr-said-polanco-martag-n",
+      "hour": 8,
+      "day": "Jueves"
+    },
+    {
+      "id": "session-230",
+      "solicitudId": "sol-grp-iti-5-1-mat-estructura-de-datos-doc-dr-said-polanco-martag-n",
+      "grupoId": "grp-iti-5-1",
+      "materiaId": "mat-estructura-de-datos",
+      "docenteId": "doc-dr-said-polanco-martag-n",
+      "hour": 7,
+      "day": "Viernes"
+    },
+    {
+      "id": "session-231",
+      "solicitudId": "sol-grp-iti-5-1-mat-estructura-de-datos-doc-dr-said-polanco-martag-n",
+      "grupoId": "grp-iti-5-1",
+      "materiaId": "mat-estructura-de-datos",
+      "docenteId": "doc-dr-said-polanco-martag-n",
+      "hour": 8,
+      "day": "Viernes"
+    },
+    {
+      "id": "session-232",
+      "solicitudId": "sol-grp-iti-5-1-mat-estructura-de-datos-doc-dr-said-polanco-martag-n",
+      "grupoId": "grp-iti-5-1",
+      "materiaId": "mat-estructura-de-datos",
+      "docenteId": "doc-dr-said-polanco-martag-n",
+      "hour": 16,
+      "day": "Lunes"
+    },
+    {
+      "id": "session-233",
+      "solicitudId": "sol-grp-iti-5-1-mat-probabilidad-y-estad-stica-doc-m-c-maribel-a-marin-c",
+      "grupoId": "grp-iti-5-1",
+      "materiaId": "mat-probabilidad-y-estad-stica",
+      "docenteId": "doc-m-c-maribel-a-marin-c",
+      "hour": 12,
+      "day": "Martes"
+    },
+    {
+      "id": "session-234",
+      "solicitudId": "sol-grp-iti-5-1-mat-probabilidad-y-estad-stica-doc-m-c-maribel-a-marin-c",
+      "grupoId": "grp-iti-5-1",
+      "materiaId": "mat-probabilidad-y-estad-stica",
+      "docenteId": "doc-m-c-maribel-a-marin-c",
+      "hour": 11,
+      "day": "Miércoles"
+    },
+    {
+      "id": "session-235",
+      "solicitudId": "sol-grp-iti-5-1-mat-probabilidad-y-estad-stica-doc-m-c-maribel-a-marin-c",
+      "grupoId": "grp-iti-5-1",
+      "materiaId": "mat-probabilidad-y-estad-stica",
+      "docenteId": "doc-m-c-maribel-a-marin-c",
+      "hour": 12,
+      "day": "Miércoles"
+    },
+    {
+      "id": "session-236",
+      "solicitudId": "sol-grp-iti-5-1-mat-probabilidad-y-estad-stica-doc-m-c-maribel-a-marin-c",
+      "grupoId": "grp-iti-5-1",
+      "materiaId": "mat-probabilidad-y-estad-stica",
+      "docenteId": "doc-m-c-maribel-a-marin-c",
+      "hour": 10,
+      "day": "Jueves"
+    },
+    {
+      "id": "session-237",
+      "solicitudId": "sol-grp-iti-5-1-mat-probabilidad-y-estad-stica-doc-m-c-maribel-a-marin-c",
+      "grupoId": "grp-iti-5-1",
+      "materiaId": "mat-probabilidad-y-estad-stica",
+      "docenteId": "doc-m-c-maribel-a-marin-c",
+      "hour": 10,
+      "day": "Viernes"
+    },
+    {
+      "id": "session-238",
+      "solicitudId": "sol-grp-iti-5-1-mat-probabilidad-y-estad-stica-doc-m-c-maribel-a-marin-c",
+      "grupoId": "grp-iti-5-1",
+      "materiaId": "mat-probabilidad-y-estad-stica",
+      "docenteId": "doc-m-c-maribel-a-marin-c",
+      "hour": 11,
+      "day": "Viernes"
+    },
+    {
+      "id": "session-239",
+      "solicitudId": "sol-grp-iti-5-1-mat-ing-juan-manuel-ornelas-llerena-doc-algebra-lineal",
+      "grupoId": "grp-iti-5-1",
+      "materiaId": "mat-ing-juan-manuel-ornelas-llerena",
+      "docenteId": "doc-algebra-lineal",
+      "hour": 15,
+      "day": "Martes"
+    },
+    {
+      "id": "session-240",
+      "solicitudId": "sol-grp-iti-5-1-mat-ing-juan-manuel-ornelas-llerena-doc-algebra-lineal",
+      "grupoId": "grp-iti-5-1",
+      "materiaId": "mat-ing-juan-manuel-ornelas-llerena",
+      "docenteId": "doc-algebra-lineal",
+      "hour": 16,
+      "day": "Martes"
+    },
+    {
+      "id": "session-241",
+      "solicitudId": "sol-grp-iti-5-1-mat-ing-juan-manuel-ornelas-llerena-doc-algebra-lineal",
+      "grupoId": "grp-iti-5-1",
+      "materiaId": "mat-ing-juan-manuel-ornelas-llerena",
+      "docenteId": "doc-algebra-lineal",
+      "hour": 15,
+      "day": "Jueves"
+    },
+    {
+      "id": "session-242",
+      "solicitudId": "sol-grp-iti-5-1-mat-ing-juan-manuel-ornelas-llerena-doc-algebra-lineal",
+      "grupoId": "grp-iti-5-1",
+      "materiaId": "mat-ing-juan-manuel-ornelas-llerena",
+      "docenteId": "doc-algebra-lineal",
+      "hour": 16,
+      "day": "Jueves"
+    },
+    {
+      "id": "session-243",
+      "solicitudId": "sol-grp-iti-5-1-mat-ing-juan-manuel-ornelas-llerena-doc-algebra-lineal",
+      "grupoId": "grp-iti-5-1",
+      "materiaId": "mat-ing-juan-manuel-ornelas-llerena",
+      "docenteId": "doc-algebra-lineal",
+      "hour": 14,
+      "day": "Viernes"
+    },
+    {
+      "id": "session-244",
+      "solicitudId": "sol-grp-iti-5-1-mat-ing-juan-manuel-ornelas-llerena-doc-algebra-lineal",
+      "grupoId": "grp-iti-5-1",
+      "materiaId": "mat-ing-juan-manuel-ornelas-llerena",
+      "docenteId": "doc-algebra-lineal",
+      "hour": 15,
+      "day": "Viernes"
+    },
+    {
+      "id": "session-245",
+      "solicitudId": "sol-grp-iti-5-1-mat-ingles-iv-doc-lic-arturo-perales-mel-ndez-y-riestra",
+      "grupoId": "grp-iti-5-1",
+      "materiaId": "mat-ingles-iv",
+      "docenteId": "doc-lic-arturo-perales-mel-ndez-y-riestra",
+      "hour": 17,
+      "day": "Lunes"
+    },
+    {
+      "id": "session-246",
+      "solicitudId": "sol-grp-iti-5-1-mat-ingles-iv-doc-lic-arturo-perales-mel-ndez-y-riestra",
+      "grupoId": "grp-iti-5-1",
+      "materiaId": "mat-ingles-iv",
+      "docenteId": "doc-lic-arturo-perales-mel-ndez-y-riestra",
+      "hour": 18,
+      "day": "Lunes"
+    },
+    {
+      "id": "session-247",
+      "solicitudId": "sol-grp-iti-5-1-mat-ingles-iv-doc-lic-arturo-perales-mel-ndez-y-riestra",
+      "grupoId": "grp-iti-5-1",
+      "materiaId": "mat-ingles-iv",
+      "docenteId": "doc-lic-arturo-perales-mel-ndez-y-riestra",
+      "hour": 17,
+      "day": "Martes"
+    },
+    {
+      "id": "session-248",
+      "solicitudId": "sol-grp-iti-5-1-mat-ingles-iv-doc-lic-arturo-perales-mel-ndez-y-riestra",
+      "grupoId": "grp-iti-5-1",
+      "materiaId": "mat-ingles-iv",
+      "docenteId": "doc-lic-arturo-perales-mel-ndez-y-riestra",
+      "hour": 18,
+      "day": "Martes"
+    },
+    {
+      "id": "session-249",
+      "solicitudId": "sol-grp-iti-5-1-mat-ingles-iv-doc-lic-arturo-perales-mel-ndez-y-riestra",
+      "grupoId": "grp-iti-5-1",
+      "materiaId": "mat-ingles-iv",
+      "docenteId": "doc-lic-arturo-perales-mel-ndez-y-riestra",
+      "hour": 17,
+      "day": "Miércoles"
+    },
+    {
+      "id": "session-250",
+      "solicitudId": "sol-grp-iti-5-1-mat-ingles-iv-doc-lic-arturo-perales-mel-ndez-y-riestra",
+      "grupoId": "grp-iti-5-1",
+      "materiaId": "mat-ingles-iv",
+      "docenteId": "doc-lic-arturo-perales-mel-ndez-y-riestra",
+      "hour": 18,
+      "day": "Miércoles"
+    },
+    {
+      "id": "session-251",
+      "solicitudId": "sol-grp-iti-5-1-mat-switcheo-y-wireless-doc-m-t-i-israel-pulido-picazo",
+      "grupoId": "grp-iti-5-1",
+      "materiaId": "mat-switcheo-y-wireless",
+      "docenteId": "doc-m-t-i-israel-pulido-picazo",
+      "hour": 17,
+      "day": "Jueves"
+    },
+    {
+      "id": "session-252",
+      "solicitudId": "sol-grp-iti-5-1-mat-switcheo-y-wireless-doc-m-t-i-israel-pulido-picazo",
+      "grupoId": "grp-iti-5-1",
+      "materiaId": "mat-switcheo-y-wireless",
+      "docenteId": "doc-m-t-i-israel-pulido-picazo",
+      "hour": 18,
+      "day": "Jueves"
+    },
+    {
+      "id": "session-253",
+      "solicitudId": "sol-grp-iti-5-1-mat-switcheo-y-wireless-doc-m-t-i-israel-pulido-picazo",
+      "grupoId": "grp-iti-5-1",
+      "materiaId": "mat-switcheo-y-wireless",
+      "docenteId": "doc-m-t-i-israel-pulido-picazo",
+      "hour": 17,
+      "day": "Viernes"
+    },
+    {
+      "id": "session-254",
+      "solicitudId": "sol-grp-iti-5-1-mat-switcheo-y-wireless-doc-m-t-i-israel-pulido-picazo",
+      "grupoId": "grp-iti-5-1",
+      "materiaId": "mat-switcheo-y-wireless",
+      "docenteId": "doc-m-t-i-israel-pulido-picazo",
+      "hour": 18,
+      "day": "Viernes"
+    },
+    {
+      "id": "session-255",
+      "solicitudId": "sol-grp-iti-5-1-mat-switcheo-y-wireless-doc-m-t-i-israel-pulido-picazo",
+      "grupoId": "grp-iti-5-1",
+      "materiaId": "mat-switcheo-y-wireless",
+      "docenteId": "doc-m-t-i-israel-pulido-picazo",
+      "hour": 9,
+      "day": "Jueves"
+    },
+    {
+      "id": "session-256",
+      "solicitudId": "sol-grp-iti-5-1-mat-switcheo-y-wireless-doc-m-t-i-israel-pulido-picazo",
+      "grupoId": "grp-iti-5-1",
+      "materiaId": "mat-switcheo-y-wireless",
+      "docenteId": "doc-m-t-i-israel-pulido-picazo",
+      "hour": 9,
+      "day": "Viernes"
+    },
+    {
+      "id": "session-257",
+      "solicitudId": "sol-grp-iti-5-1-mat-introducci-n-a-la-programaci-n-orientada-a-objetos-doc-m-i-luis-roberto-flores-de-la-fuente",
+      "grupoId": "grp-iti-5-1",
+      "materiaId": "mat-introducci-n-a-la-programaci-n-orientada-a-objetos",
+      "docenteId": "doc-m-i-luis-roberto-flores-de-la-fuente",
+      "hour": 12,
+      "day": "Viernes"
+    },
+    {
+      "id": "session-258",
+      "solicitudId": "sol-grp-iti-5-1-mat-introducci-n-a-la-programaci-n-orientada-a-objetos-doc-m-i-luis-roberto-flores-de-la-fuente",
+      "grupoId": "grp-iti-5-1",
+      "materiaId": "mat-introducci-n-a-la-programaci-n-orientada-a-objetos",
+      "docenteId": "doc-m-i-luis-roberto-flores-de-la-fuente",
+      "hour": 16,
+      "day": "Viernes"
+    },
+    {
+      "id": "session-259",
+      "solicitudId": "sol-grp-iti-5-2-mat-estructura-de-datos-doc-dra-karla-e-v-zquez-ortiz",
+      "grupoId": "grp-iti-5-2",
+      "materiaId": "mat-estructura-de-datos",
+      "docenteId": "doc-dra-karla-e-v-zquez-ortiz",
+      "hour": 12,
+      "day": "Jueves"
+    },
+    {
+      "id": "session-260",
+      "solicitudId": "sol-grp-iti-5-2-mat-estructura-de-datos-doc-dra-karla-e-v-zquez-ortiz",
+      "grupoId": "grp-iti-5-2",
+      "materiaId": "mat-estructura-de-datos",
+      "docenteId": "doc-dra-karla-e-v-zquez-ortiz",
+      "hour": 13,
+      "day": "Jueves"
+    },
+    {
+      "id": "session-261",
+      "solicitudId": "sol-grp-iti-5-2-mat-estructura-de-datos-doc-dra-karla-e-v-zquez-ortiz",
+      "grupoId": "grp-iti-5-2",
+      "materiaId": "mat-estructura-de-datos",
+      "docenteId": "doc-dra-karla-e-v-zquez-ortiz",
+      "hour": 8,
+      "day": "Viernes"
+    },
+    {
+      "id": "session-262",
+      "solicitudId": "sol-grp-iti-5-2-mat-estructura-de-datos-doc-dra-karla-e-v-zquez-ortiz",
+      "grupoId": "grp-iti-5-2",
+      "materiaId": "mat-estructura-de-datos",
+      "docenteId": "doc-dra-karla-e-v-zquez-ortiz",
+      "hour": 9,
+      "day": "Viernes"
+    },
+    {
+      "id": "session-263",
+      "solicitudId": "sol-grp-iti-5-2-mat-estructura-de-datos-doc-dra-karla-e-v-zquez-ortiz",
+      "grupoId": "grp-iti-5-2",
+      "materiaId": "mat-estructura-de-datos",
+      "docenteId": "doc-dra-karla-e-v-zquez-ortiz",
+      "hour": 10,
+      "day": "Viernes"
+    },
+    {
+      "id": "session-264",
+      "solicitudId": "sol-grp-iti-5-2-mat-estructura-de-datos-doc-dra-karla-e-v-zquez-ortiz",
+      "grupoId": "grp-iti-5-2",
+      "materiaId": "mat-estructura-de-datos",
+      "docenteId": "doc-dra-karla-e-v-zquez-ortiz",
+      "hour": 11,
+      "day": "Viernes"
+    },
+    {
+      "id": "session-265",
+      "solicitudId": "sol-grp-iti-5-2-mat-probabilidad-y-estad-stica-doc-dr-h-ctor-hugo-avil-s",
+      "grupoId": "grp-iti-5-2",
+      "materiaId": "mat-probabilidad-y-estad-stica",
+      "docenteId": "doc-dr-h-ctor-hugo-avil-s",
+      "hour": 12,
+      "day": "Viernes"
+    },
+    {
+      "id": "session-266",
+      "solicitudId": "sol-grp-iti-5-2-mat-probabilidad-y-estad-stica-doc-dr-h-ctor-hugo-avil-s",
+      "grupoId": "grp-iti-5-2",
+      "materiaId": "mat-probabilidad-y-estad-stica",
+      "docenteId": "doc-dr-h-ctor-hugo-avil-s",
+      "hour": 13,
+      "day": "Viernes"
+    },
+    {
+      "id": "session-267",
+      "solicitudId": "sol-grp-iti-5-2-mat-probabilidad-y-estad-stica-doc-dr-h-ctor-hugo-avil-s",
+      "grupoId": "grp-iti-5-2",
+      "materiaId": "mat-probabilidad-y-estad-stica",
+      "docenteId": "doc-dr-h-ctor-hugo-avil-s",
+      "hour": 14,
+      "day": "Jueves"
+    },
+    {
+      "id": "session-268",
+      "solicitudId": "sol-grp-iti-5-2-mat-probabilidad-y-estad-stica-doc-dr-h-ctor-hugo-avil-s",
+      "grupoId": "grp-iti-5-2",
+      "materiaId": "mat-probabilidad-y-estad-stica",
+      "docenteId": "doc-dr-h-ctor-hugo-avil-s",
+      "hour": 15,
+      "day": "Jueves"
+    },
+    {
+      "id": "session-269",
+      "solicitudId": "sol-grp-iti-5-2-mat-probabilidad-y-estad-stica-doc-dr-h-ctor-hugo-avil-s",
+      "grupoId": "grp-iti-5-2",
+      "materiaId": "mat-probabilidad-y-estad-stica",
+      "docenteId": "doc-dr-h-ctor-hugo-avil-s",
+      "hour": 16,
+      "day": "Jueves"
+    },
+    {
+      "id": "session-270",
+      "solicitudId": "sol-grp-iti-5-2-mat-probabilidad-y-estad-stica-doc-dr-h-ctor-hugo-avil-s",
+      "grupoId": "grp-iti-5-2",
+      "materiaId": "mat-probabilidad-y-estad-stica",
+      "docenteId": "doc-dr-h-ctor-hugo-avil-s",
+      "hour": 14,
+      "day": "Viernes"
+    },
+    {
+      "id": "session-271",
+      "solicitudId": "sol-grp-iti-5-2-mat-estructura-de-datos-doc-dr-alberto-garc-a-robledo",
+      "grupoId": "grp-iti-5-2",
+      "materiaId": "mat-estructura-de-datos",
+      "docenteId": "doc-dr-alberto-garc-a-robledo",
+      "hour": 15,
+      "day": "Viernes"
+    },
+    {
+      "id": "session-272",
+      "solicitudId": "sol-grp-iti-5-2-mat-estructura-de-datos-doc-dr-alberto-garc-a-robledo",
+      "grupoId": "grp-iti-5-2",
+      "materiaId": "mat-estructura-de-datos",
+      "docenteId": "doc-dr-alberto-garc-a-robledo",
+      "hour": 16,
+      "day": "Viernes"
+    },
+    {
+      "id": "session-273",
+      "solicitudId": "sol-grp-iti-8-1-mat-introducci-n-a-la-graficaci-n-por-computadora-doc-marco-aurelio-nu-o-maganda",
+      "grupoId": "grp-iti-8-1",
+      "materiaId": "mat-introducci-n-a-la-graficaci-n-por-computadora",
+      "docenteId": "doc-marco-aurelio-nu-o-maganda",
+      "hour": 14,
+      "day": "Jueves"
+    },
+    {
+      "id": "session-274",
+      "solicitudId": "sol-grp-iti-8-1-mat-introducci-n-a-la-graficaci-n-por-computadora-doc-marco-aurelio-nu-o-maganda",
+      "grupoId": "grp-iti-8-1",
+      "materiaId": "mat-introducci-n-a-la-graficaci-n-por-computadora",
+      "docenteId": "doc-marco-aurelio-nu-o-maganda",
+      "hour": 14,
+      "day": "Viernes"
+    },
+    {
+      "id": "session-275",
+      "solicitudId": "sol-grp-iti-8-1-mat-introducci-n-a-la-graficaci-n-por-computadora-doc-marco-aurelio-nu-o-maganda",
+      "grupoId": "grp-iti-8-1",
+      "materiaId": "mat-introducci-n-a-la-graficaci-n-por-computadora",
+      "docenteId": "doc-marco-aurelio-nu-o-maganda",
+      "hour": 18,
+      "day": "Martes"
+    },
+    {
+      "id": "session-276",
+      "solicitudId": "sol-grp-iti-8-1-mat-introducci-n-a-la-graficaci-n-por-computadora-doc-marco-aurelio-nu-o-maganda",
+      "grupoId": "grp-iti-8-1",
+      "materiaId": "mat-introducci-n-a-la-graficaci-n-por-computadora",
+      "docenteId": "doc-marco-aurelio-nu-o-maganda",
+      "hour": 10,
+      "day": "Miércoles"
+    },
+    {
+      "id": "session-277",
+      "solicitudId": "sol-grp-iti-8-1-mat-introducci-n-a-la-graficaci-n-por-computadora-doc-marco-aurelio-nu-o-maganda",
+      "grupoId": "grp-iti-8-1",
+      "materiaId": "mat-introducci-n-a-la-graficaci-n-por-computadora",
+      "docenteId": "doc-marco-aurelio-nu-o-maganda",
+      "hour": 11,
+      "day": "Miércoles"
+    },
+    {
+      "id": "session-278",
+      "solicitudId": "sol-grp-iti-8-1-mat-introducci-n-a-la-graficaci-n-por-computadora-doc-marco-aurelio-nu-o-maganda",
+      "grupoId": "grp-iti-8-1",
+      "materiaId": "mat-introducci-n-a-la-graficaci-n-por-computadora",
+      "docenteId": "doc-marco-aurelio-nu-o-maganda",
+      "hour": 17,
+      "day": "Miércoles"
+    },
+    {
+      "id": "session-279",
+      "solicitudId": "sol-grp-iti-8-1-mat-ingles-vii-doc-lic-roc-o-doen-bolado-ornelas",
+      "grupoId": "grp-iti-8-1",
+      "materiaId": "mat-ingles-vii",
+      "docenteId": "doc-lic-roc-o-doen-bolado-ornelas",
+      "hour": 15,
+      "day": "Viernes"
+    },
+    {
+      "id": "session-280",
+      "solicitudId": "sol-grp-iti-8-1-mat-ingles-vii-doc-lic-roc-o-doen-bolado-ornelas",
+      "grupoId": "grp-iti-8-1",
+      "materiaId": "mat-ingles-vii",
+      "docenteId": "doc-lic-roc-o-doen-bolado-ornelas",
+      "hour": 16,
+      "day": "Viernes"
+    },
+    {
+      "id": "session-281",
+      "solicitudId": "sol-grp-iti-8-1-mat-ingles-vii-doc-lic-roc-o-doen-bolado-ornelas",
+      "grupoId": "grp-iti-8-1",
+      "materiaId": "mat-ingles-vii",
+      "docenteId": "doc-lic-roc-o-doen-bolado-ornelas",
+      "hour": 8,
+      "day": "Jueves"
+    },
+    {
+      "id": "session-282",
+      "solicitudId": "sol-grp-iti-8-1-mat-ingles-vii-doc-lic-roc-o-doen-bolado-ornelas",
+      "grupoId": "grp-iti-8-1",
+      "materiaId": "mat-ingles-vii",
+      "docenteId": "doc-lic-roc-o-doen-bolado-ornelas",
+      "hour": 9,
+      "day": "Jueves"
+    },
+    {
+      "id": "session-283",
+      "solicitudId": "sol-grp-iti-8-1-mat-ingles-vii-doc-lic-roc-o-doen-bolado-ornelas",
+      "grupoId": "grp-iti-8-1",
+      "materiaId": "mat-ingles-vii",
+      "docenteId": "doc-lic-roc-o-doen-bolado-ornelas",
+      "hour": 10,
+      "day": "Jueves"
+    },
+    {
+      "id": "session-284",
+      "solicitudId": "sol-grp-iti-8-1-mat-ingles-vii-doc-lic-roc-o-doen-bolado-ornelas",
+      "grupoId": "grp-iti-8-1",
+      "materiaId": "mat-ingles-vii",
+      "docenteId": "doc-lic-roc-o-doen-bolado-ornelas",
+      "hour": 11,
+      "day": "Jueves"
+    },
+    {
+      "id": "session-285",
+      "solicitudId": "sol-grp-iti-8-1-mat-programaci-n-orientada-a-objetos-doc-m-i-luis-roberto-flores-de-la-fuente",
+      "grupoId": "grp-iti-8-1",
+      "materiaId": "mat-programaci-n-orientada-a-objetos",
+      "docenteId": "doc-m-i-luis-roberto-flores-de-la-fuente",
+      "hour": 17,
+      "day": "Jueves"
+    },
+    {
+      "id": "session-286",
+      "solicitudId": "sol-grp-iti-8-1-mat-programaci-n-orientada-a-objetos-doc-m-i-luis-roberto-flores-de-la-fuente",
+      "grupoId": "grp-iti-8-1",
+      "materiaId": "mat-programaci-n-orientada-a-objetos",
+      "docenteId": "doc-m-i-luis-roberto-flores-de-la-fuente",
+      "hour": 18,
+      "day": "Jueves"
+    },
+    {
+      "id": "session-287",
+      "solicitudId": "sol-grp-iti-8-1-mat-programaci-n-orientada-a-objetos-doc-m-i-luis-roberto-flores-de-la-fuente",
+      "grupoId": "grp-iti-8-1",
+      "materiaId": "mat-programaci-n-orientada-a-objetos",
+      "docenteId": "doc-m-i-luis-roberto-flores-de-la-fuente",
+      "hour": 17,
+      "day": "Viernes"
+    },
+    {
+      "id": "session-288",
+      "solicitudId": "sol-grp-iti-8-1-mat-programaci-n-orientada-a-objetos-doc-m-i-luis-roberto-flores-de-la-fuente",
+      "grupoId": "grp-iti-8-1",
+      "materiaId": "mat-programaci-n-orientada-a-objetos",
+      "docenteId": "doc-m-i-luis-roberto-flores-de-la-fuente",
+      "hour": 18,
+      "day": "Viernes"
+    },
+    {
+      "id": "session-289",
+      "solicitudId": "sol-grp-iti-8-1-mat-programaci-n-orientada-a-objetos-doc-m-i-luis-roberto-flores-de-la-fuente",
+      "grupoId": "grp-iti-8-1",
+      "materiaId": "mat-programaci-n-orientada-a-objetos",
+      "docenteId": "doc-m-i-luis-roberto-flores-de-la-fuente",
+      "hour": 8,
+      "day": "Viernes"
+    },
+    {
+      "id": "session-290",
+      "solicitudId": "sol-grp-iti-8-1-mat-programaci-n-orientada-a-objetos-doc-m-i-luis-roberto-flores-de-la-fuente",
+      "grupoId": "grp-iti-8-1",
+      "materiaId": "mat-programaci-n-orientada-a-objetos",
+      "docenteId": "doc-m-i-luis-roberto-flores-de-la-fuente",
+      "hour": 9,
+      "day": "Viernes"
+    },
+    {
+      "id": "session-291",
+      "solicitudId": "sol-grp-iti-2-1-sin-ingles-mat-ingles-i-doc-pendiente",
+      "grupoId": "grp-iti-2-1-sin-ingles",
+      "materiaId": "mat-ingles-i",
+      "docenteId": "doc-pendiente",
+      "hour": 9,
+      "day": "Miércoles"
+    },
+    {
+      "id": "session-292",
+      "solicitudId": "sol-grp-iti-2-1-sin-ingles-mat-ingles-i-doc-pendiente",
+      "grupoId": "grp-iti-2-1-sin-ingles",
+      "materiaId": "mat-ingles-i",
+      "docenteId": "doc-pendiente",
+      "hour": 10,
+      "day": "Miércoles"
+    },
+    {
+      "id": "session-293",
+      "solicitudId": "sol-grp-iti-2-1-sin-ingles-mat-ingles-i-doc-pendiente",
+      "grupoId": "grp-iti-2-1-sin-ingles",
+      "materiaId": "mat-ingles-i",
+      "docenteId": "doc-pendiente",
+      "hour": 8,
+      "day": "Jueves"
+    },
+    {
+      "id": "session-294",
+      "solicitudId": "sol-grp-iti-2-1-sin-ingles-mat-ingles-i-doc-pendiente",
+      "grupoId": "grp-iti-2-1-sin-ingles",
+      "materiaId": "mat-ingles-i",
+      "docenteId": "doc-pendiente",
+      "hour": 9,
+      "day": "Jueves"
+    },
+    {
+      "id": "session-295",
+      "solicitudId": "sol-grp-iti-2-1-sin-ingles-mat-ingles-i-doc-pendiente",
+      "grupoId": "grp-iti-2-1-sin-ingles",
+      "materiaId": "mat-ingles-i",
+      "docenteId": "doc-pendiente",
+      "hour": 8,
+      "day": "Viernes"
+    },
+    {
+      "id": "session-296",
+      "solicitudId": "sol-grp-iti-2-1-sin-ingles-mat-ingles-i-doc-pendiente",
+      "grupoId": "grp-iti-2-1-sin-ingles",
+      "materiaId": "mat-ingles-i",
+      "docenteId": "doc-pendiente",
+      "hour": 9,
+      "day": "Viernes"
+    },
+    {
+      "id": "session-297",
+      "solicitudId": "sol-grp-iti-2-1-sin-ingles-mat-ingles-i-doc-pendiente",
+      "grupoId": "grp-iti-2-1-sin-ingles",
+      "materiaId": "mat-ingles-i",
+      "docenteId": "doc-pendiente",
+      "hour": 10,
+      "day": "Viernes"
+    }
+  ],
+  "stats": {
+    "sesiones_asignadas": 298,
+    "sesiones_requeridas": 315,
+    "porcentaje_completitud": 94.6,
+    "grupos_cubiertos": 5,
+    "total_grupos": 5
+  }
+}

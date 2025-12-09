@@ -1422,7 +1422,7 @@ static const char *__pyx_filename;
 
 static const char* const __pyx_f[] = {
   "backtracking.pyx",
-  "cpython/type.pxd",
+  ".venv/Lib/site-packages/Cython/Includes/cpython/type.pxd",
 };
 /* #### Code section: utility_code_proto_before_types ### */
 /* Atomics.proto (used by UnpackUnboundCMethod) */
@@ -1706,6 +1706,70 @@ struct __pyx_t_12backtracking_Session {
 #define __Pyx_CLEAR(r)    do { PyObject* tmp = ((PyObject*)(r)); r = NULL; __Pyx_DECREF(tmp);} while(0)
 #define __Pyx_XCLEAR(r)   do { if((r) != NULL) {PyObject* tmp = ((PyObject*)(r)); r = NULL; __Pyx_DECREF(tmp);}} while(0)
 
+/* PyErrExceptionMatches.proto (used by PyObjectGetAttrStrNoError) */
+#if CYTHON_FAST_THREAD_STATE
+#define __Pyx_PyErr_ExceptionMatches(err) __Pyx_PyErr_ExceptionMatchesInState(__pyx_tstate, err)
+static CYTHON_INLINE int __Pyx_PyErr_ExceptionMatchesInState(PyThreadState* tstate, PyObject* err);
+#else
+#define __Pyx_PyErr_ExceptionMatches(err)  PyErr_ExceptionMatches(err)
+#endif
+
+/* PyThreadStateGet.proto (used by PyErrFetchRestore) */
+#if CYTHON_FAST_THREAD_STATE
+#define __Pyx_PyThreadState_declare  PyThreadState *__pyx_tstate;
+#define __Pyx_PyThreadState_assign  __pyx_tstate = __Pyx_PyThreadState_Current;
+#if PY_VERSION_HEX >= 0x030C00A6
+#define __Pyx_PyErr_Occurred()  (__pyx_tstate->current_exception != NULL)
+#define __Pyx_PyErr_CurrentExceptionType()  (__pyx_tstate->current_exception ? (PyObject*) Py_TYPE(__pyx_tstate->current_exception) : (PyObject*) NULL)
+#else
+#define __Pyx_PyErr_Occurred()  (__pyx_tstate->curexc_type != NULL)
+#define __Pyx_PyErr_CurrentExceptionType()  (__pyx_tstate->curexc_type)
+#endif
+#else
+#define __Pyx_PyThreadState_declare
+#define __Pyx_PyThreadState_assign
+#define __Pyx_PyErr_Occurred()  (PyErr_Occurred() != NULL)
+#define __Pyx_PyErr_CurrentExceptionType()  PyErr_Occurred()
+#endif
+
+/* PyErrFetchRestore.proto (used by PyObjectGetAttrStrNoError) */
+#if CYTHON_FAST_THREAD_STATE
+#define __Pyx_PyErr_Clear() __Pyx_ErrRestore(NULL, NULL, NULL)
+#define __Pyx_ErrRestoreWithState(type, value, tb)  __Pyx_ErrRestoreInState(PyThreadState_GET(), type, value, tb)
+#define __Pyx_ErrFetchWithState(type, value, tb)    __Pyx_ErrFetchInState(PyThreadState_GET(), type, value, tb)
+#define __Pyx_ErrRestore(type, value, tb)  __Pyx_ErrRestoreInState(__pyx_tstate, type, value, tb)
+#define __Pyx_ErrFetch(type, value, tb)    __Pyx_ErrFetchInState(__pyx_tstate, type, value, tb)
+static CYTHON_INLINE void __Pyx_ErrRestoreInState(PyThreadState *tstate, PyObject *type, PyObject *value, PyObject *tb);
+static CYTHON_INLINE void __Pyx_ErrFetchInState(PyThreadState *tstate, PyObject **type, PyObject **value, PyObject **tb);
+#if CYTHON_COMPILING_IN_CPYTHON && PY_VERSION_HEX < 0x030C00A6
+#define __Pyx_PyErr_SetNone(exc) (Py_INCREF(exc), __Pyx_ErrRestore((exc), NULL, NULL))
+#else
+#define __Pyx_PyErr_SetNone(exc) PyErr_SetNone(exc)
+#endif
+#else
+#define __Pyx_PyErr_Clear() PyErr_Clear()
+#define __Pyx_PyErr_SetNone(exc) PyErr_SetNone(exc)
+#define __Pyx_ErrRestoreWithState(type, value, tb)  PyErr_Restore(type, value, tb)
+#define __Pyx_ErrFetchWithState(type, value, tb)  PyErr_Fetch(type, value, tb)
+#define __Pyx_ErrRestoreInState(tstate, type, value, tb)  PyErr_Restore(type, value, tb)
+#define __Pyx_ErrFetchInState(tstate, type, value, tb)  PyErr_Fetch(type, value, tb)
+#define __Pyx_ErrRestore(type, value, tb)  PyErr_Restore(type, value, tb)
+#define __Pyx_ErrFetch(type, value, tb)  PyErr_Fetch(type, value, tb)
+#endif
+
+/* PyObjectGetAttrStr.proto (used by PyObjectGetAttrStrNoError) */
+#if CYTHON_USE_TYPE_SLOTS
+static CYTHON_INLINE PyObject* __Pyx_PyObject_GetAttrStr(PyObject* obj, PyObject* attr_name);
+#else
+#define __Pyx_PyObject_GetAttrStr(o,n) PyObject_GetAttr(o,n)
+#endif
+
+/* PyObjectGetAttrStrNoError.proto (used by GetBuiltinName) */
+static CYTHON_INLINE PyObject* __Pyx_PyObject_GetAttrStrNoError(PyObject* obj, PyObject* attr_name);
+
+/* GetBuiltinName.proto */
+static PyObject *__Pyx_GetBuiltinName(PyObject *name);
+
 /* GetItemInt.proto */
 #define __Pyx_GetItemInt(o, i, type, is_signed, to_py_func, is_list, wraparound, boundscheck, has_gil, unsafe_shared)\
     (__Pyx_fits_Py_ssize_t(i, type, is_signed) ?\
@@ -1834,13 +1898,6 @@ static CYTHON_INLINE PyObject* __Pyx_PyObject_CallNoArg(PyObject *func);
 /* PyObjectCallOneArg.proto (used by PyObjectCallMethod0) */
 static CYTHON_INLINE PyObject* __Pyx_PyObject_CallOneArg(PyObject *func, PyObject *arg);
 
-/* PyObjectGetAttrStr.proto (used by PyObjectGetMethod) */
-#if CYTHON_USE_TYPE_SLOTS
-static CYTHON_INLINE PyObject* __Pyx_PyObject_GetAttrStr(PyObject* obj, PyObject* attr_name);
-#else
-#define __Pyx_PyObject_GetAttrStr(o,n) PyObject_GetAttr(o,n)
-#endif
-
 /* PyObjectGetMethod.proto (used by PyObjectCallMethod0) */
 #if !(CYTHON_VECTORCALL && (__PYX_LIMITED_VERSION_HEX >= 0x030C0000 || (!CYTHON_COMPILING_IN_LIMITED_API && PY_VERSION_HEX >= 0x03090000)))
 static int __Pyx_PyObject_GetMethod(PyObject *obj, PyObject *name, PyObject **method);
@@ -1912,92 +1969,12 @@ static CYTHON_INLINE PyObject* __Pyx_CallUnboundCMethod0(__Pyx_CachedCFunction* 
 #define __Pyx_CallUnboundCMethod0(cfunc, self)  __Pyx__CallUnboundCMethod0(cfunc, self)
 #endif
 
-/* PySequenceContains.proto */
-static CYTHON_INLINE int __Pyx_PySequence_ContainsTF(PyObject* item, PyObject* seq, int eq) {
-    int result = PySequence_Contains(seq, item);
-    return unlikely(result < 0) ? result : (result == (eq == Py_EQ));
-}
-
-/* PyErrExceptionMatches.proto (used by PyObjectGetAttrStrNoError) */
-#if CYTHON_FAST_THREAD_STATE
-#define __Pyx_PyErr_ExceptionMatches(err) __Pyx_PyErr_ExceptionMatchesInState(__pyx_tstate, err)
-static CYTHON_INLINE int __Pyx_PyErr_ExceptionMatchesInState(PyThreadState* tstate, PyObject* err);
-#else
-#define __Pyx_PyErr_ExceptionMatches(err)  PyErr_ExceptionMatches(err)
-#endif
-
-/* PyThreadStateGet.proto (used by PyErrFetchRestore) */
-#if CYTHON_FAST_THREAD_STATE
-#define __Pyx_PyThreadState_declare  PyThreadState *__pyx_tstate;
-#define __Pyx_PyThreadState_assign  __pyx_tstate = __Pyx_PyThreadState_Current;
-#if PY_VERSION_HEX >= 0x030C00A6
-#define __Pyx_PyErr_Occurred()  (__pyx_tstate->current_exception != NULL)
-#define __Pyx_PyErr_CurrentExceptionType()  (__pyx_tstate->current_exception ? (PyObject*) Py_TYPE(__pyx_tstate->current_exception) : (PyObject*) NULL)
-#else
-#define __Pyx_PyErr_Occurred()  (__pyx_tstate->curexc_type != NULL)
-#define __Pyx_PyErr_CurrentExceptionType()  (__pyx_tstate->curexc_type)
-#endif
-#else
-#define __Pyx_PyThreadState_declare
-#define __Pyx_PyThreadState_assign
-#define __Pyx_PyErr_Occurred()  (PyErr_Occurred() != NULL)
-#define __Pyx_PyErr_CurrentExceptionType()  PyErr_Occurred()
-#endif
-
-/* PyErrFetchRestore.proto (used by PyObjectGetAttrStrNoError) */
-#if CYTHON_FAST_THREAD_STATE
-#define __Pyx_PyErr_Clear() __Pyx_ErrRestore(NULL, NULL, NULL)
-#define __Pyx_ErrRestoreWithState(type, value, tb)  __Pyx_ErrRestoreInState(PyThreadState_GET(), type, value, tb)
-#define __Pyx_ErrFetchWithState(type, value, tb)    __Pyx_ErrFetchInState(PyThreadState_GET(), type, value, tb)
-#define __Pyx_ErrRestore(type, value, tb)  __Pyx_ErrRestoreInState(__pyx_tstate, type, value, tb)
-#define __Pyx_ErrFetch(type, value, tb)    __Pyx_ErrFetchInState(__pyx_tstate, type, value, tb)
-static CYTHON_INLINE void __Pyx_ErrRestoreInState(PyThreadState *tstate, PyObject *type, PyObject *value, PyObject *tb);
-static CYTHON_INLINE void __Pyx_ErrFetchInState(PyThreadState *tstate, PyObject **type, PyObject **value, PyObject **tb);
-#if CYTHON_COMPILING_IN_CPYTHON && PY_VERSION_HEX < 0x030C00A6
-#define __Pyx_PyErr_SetNone(exc) (Py_INCREF(exc), __Pyx_ErrRestore((exc), NULL, NULL))
-#else
-#define __Pyx_PyErr_SetNone(exc) PyErr_SetNone(exc)
-#endif
-#else
-#define __Pyx_PyErr_Clear() PyErr_Clear()
-#define __Pyx_PyErr_SetNone(exc) PyErr_SetNone(exc)
-#define __Pyx_ErrRestoreWithState(type, value, tb)  PyErr_Restore(type, value, tb)
-#define __Pyx_ErrFetchWithState(type, value, tb)  PyErr_Fetch(type, value, tb)
-#define __Pyx_ErrRestoreInState(tstate, type, value, tb)  PyErr_Restore(type, value, tb)
-#define __Pyx_ErrFetchInState(tstate, type, value, tb)  PyErr_Fetch(type, value, tb)
-#define __Pyx_ErrRestore(type, value, tb)  PyErr_Restore(type, value, tb)
-#define __Pyx_ErrFetch(type, value, tb)  PyErr_Fetch(type, value, tb)
-#endif
-
-/* PyObjectGetAttrStrNoError.proto (used by HasAttr) */
-static CYTHON_INLINE PyObject* __Pyx_PyObject_GetAttrStrNoError(PyObject* obj, PyObject* attr_name);
-
-/* HasAttr.proto (used by ImportImpl) */
-#if __PYX_LIMITED_VERSION_HEX >= 0x030d0000
-#define __Pyx_HasAttr(o, n)  PyObject_HasAttrWithError(o, n)
-#else
-static CYTHON_INLINE int __Pyx_HasAttr(PyObject *, PyObject *);
-#endif
-
-/* TupleAndListFromArray.proto (used by ImportImpl) */
+/* TupleAndListFromArray.proto (used by fastcall) */
 #if CYTHON_COMPILING_IN_CPYTHON
 static CYTHON_INLINE PyObject* __Pyx_PyList_FromArray(PyObject *const *src, Py_ssize_t n);
 #endif
 #if CYTHON_COMPILING_IN_CPYTHON || CYTHON_METH_FASTCALL
 static CYTHON_INLINE PyObject* __Pyx_PyTuple_FromArray(PyObject *const *src, Py_ssize_t n);
-#endif
-
-/* ImportImpl.export */
-static PyObject *__Pyx__Import(PyObject *name, PyObject *const *imported_names, Py_ssize_t len_imported_names, PyObject *qualname, PyObject *moddict, int level);
-
-/* Import.proto */
-static CYTHON_INLINE PyObject *__Pyx_Import(PyObject *name, PyObject *const *imported_names, Py_ssize_t len_imported_names, PyObject *qualname, int level);
-
-/* PyObjectFastCallMethod.proto */
-#if CYTHON_VECTORCALL && PY_VERSION_HEX >= 0x03090000
-#define __Pyx_PyObject_FastCallMethod(name, args, nargsf) PyObject_VectorcallMethod(name, args, nargsf, NULL)
-#else
-static PyObject *__Pyx_PyObject_FastCallMethod(PyObject *name, PyObject *const *args, size_t nargsf);
 #endif
 
 /* fastcall.proto */
@@ -2105,63 +2082,39 @@ static CYTHON_INLINE int __Pyx_ParseKeywords(
 static void __Pyx_RaiseArgtupleInvalid(const char* func_name, int exact,
     Py_ssize_t num_min, Py_ssize_t num_max, Py_ssize_t num_found);
 
-/* ArgTypeTestFunc.export */
-static int __Pyx__ArgTypeTest(PyObject *obj, PyTypeObject *type, const char *name, int exact);
+/* dict_getitem_default.proto */
+static PyObject* __Pyx_PyDict_GetItemDefault(PyObject* d, PyObject* key, PyObject* default_value);
 
-/* ArgTypeTest.proto */
-#define __Pyx_ArgTypeTest(obj, type, none_allowed, name, exact)\
-    ((likely(__Pyx_IS_TYPE(obj, type) | (none_allowed && (obj == Py_None)))) ? 1 :\
-        __Pyx__ArgTypeTest(obj, type, name, exact))
+/* PyObjectCall2Args.proto (used by CallUnboundCMethod1) */
+static CYTHON_INLINE PyObject* __Pyx_PyObject_Call2Args(PyObject* function, PyObject* arg1, PyObject* arg2);
 
-/* GetBuiltinName.proto (used by GetModuleGlobalName) */
-static PyObject *__Pyx_GetBuiltinName(PyObject *name);
+/* CallUnboundCMethod1.proto */
+CYTHON_UNUSED
+static PyObject* __Pyx__CallUnboundCMethod1(__Pyx_CachedCFunction* cfunc, PyObject* self, PyObject* arg);
+#if CYTHON_COMPILING_IN_CPYTHON
+static CYTHON_INLINE PyObject* __Pyx_CallUnboundCMethod1(__Pyx_CachedCFunction* cfunc, PyObject* self, PyObject* arg);
+#else
+#define __Pyx_CallUnboundCMethod1(cfunc, self, arg)  __Pyx__CallUnboundCMethod1(cfunc, self, arg)
+#endif
 
-/* PyDictVersioning.proto (used by GetModuleGlobalName) */
-#if CYTHON_USE_DICT_VERSIONS && CYTHON_USE_TYPE_SLOTS
-#define __PYX_DICT_VERSION_INIT  ((PY_UINT64_T) -1)
-#define __PYX_GET_DICT_VERSION(dict)  (((PyDictObject*)(dict))->ma_version_tag)
-#define __PYX_UPDATE_DICT_CACHE(dict, value, cache_var, version_var)\
-    (version_var) = __PYX_GET_DICT_VERSION(dict);\
-    (cache_var) = (value);
-#define __PYX_PY_DICT_LOOKUP_IF_MODIFIED(VAR, DICT, LOOKUP) {\
-    static PY_UINT64_T __pyx_dict_version = 0;\
-    static PyObject *__pyx_dict_cached_value = NULL;\
-    if (likely(__PYX_GET_DICT_VERSION(DICT) == __pyx_dict_version)) {\
-        (VAR) = __Pyx_XNewRef(__pyx_dict_cached_value);\
-    } else {\
-        (VAR) = __pyx_dict_cached_value = (LOOKUP);\
-        __pyx_dict_version = __PYX_GET_DICT_VERSION(DICT);\
-    }\
+/* PySequenceContains.proto */
+static CYTHON_INLINE int __Pyx_PySequence_ContainsTF(PyObject* item, PyObject* seq, int eq) {
+    int result = PySequence_Contains(seq, item);
+    return unlikely(result < 0) ? result : (result == (eq == Py_EQ));
 }
-static CYTHON_INLINE PY_UINT64_T __Pyx_get_tp_dict_version(PyObject *obj);
-static CYTHON_INLINE PY_UINT64_T __Pyx_get_object_dict_version(PyObject *obj);
-static CYTHON_INLINE int __Pyx_object_dict_version_matches(PyObject* obj, PY_UINT64_T tp_dict_version, PY_UINT64_T obj_dict_version);
+
+/* HasAttr.proto (used by ImportImpl) */
+#if __PYX_LIMITED_VERSION_HEX >= 0x030d0000
+#define __Pyx_HasAttr(o, n)  PyObject_HasAttrWithError(o, n)
 #else
-#define __PYX_GET_DICT_VERSION(dict)  (0)
-#define __PYX_UPDATE_DICT_CACHE(dict, value, cache_var, version_var)
-#define __PYX_PY_DICT_LOOKUP_IF_MODIFIED(VAR, DICT, LOOKUP)  (VAR) = (LOOKUP);
+static CYTHON_INLINE int __Pyx_HasAttr(PyObject *, PyObject *);
 #endif
 
-/* GetModuleGlobalName.proto */
-#if CYTHON_USE_DICT_VERSIONS
-#define __Pyx_GetModuleGlobalName(var, name)  do {\
-    static PY_UINT64_T __pyx_dict_version = 0;\
-    static PyObject *__pyx_dict_cached_value = NULL;\
-    (var) = (likely(__pyx_dict_version == __PYX_GET_DICT_VERSION(__pyx_mstate_global->__pyx_d))) ?\
-        (likely(__pyx_dict_cached_value) ? __Pyx_NewRef(__pyx_dict_cached_value) : __Pyx_GetBuiltinName(name)) :\
-        __Pyx__GetModuleGlobalName(name, &__pyx_dict_version, &__pyx_dict_cached_value);\
-} while(0)
-#define __Pyx_GetModuleGlobalNameUncached(var, name)  do {\
-    PY_UINT64_T __pyx_dict_version;\
-    PyObject *__pyx_dict_cached_value;\
-    (var) = __Pyx__GetModuleGlobalName(name, &__pyx_dict_version, &__pyx_dict_cached_value);\
-} while(0)
-static PyObject *__Pyx__GetModuleGlobalName(PyObject *name, PY_UINT64_T *dict_version, PyObject **dict_cached_value);
-#else
-#define __Pyx_GetModuleGlobalName(var, name)  (var) = __Pyx__GetModuleGlobalName(name)
-#define __Pyx_GetModuleGlobalNameUncached(var, name)  (var) = __Pyx__GetModuleGlobalName(name)
-static CYTHON_INLINE PyObject *__Pyx__GetModuleGlobalName(PyObject *name);
-#endif
+/* ImportImpl.export */
+static PyObject *__Pyx__Import(PyObject *name, PyObject *const *imported_names, Py_ssize_t len_imported_names, PyObject *qualname, PyObject *moddict, int level);
+
+/* Import.proto */
+static CYTHON_INLINE PyObject *__Pyx_Import(PyObject *name, PyObject *const *imported_names, Py_ssize_t len_imported_names, PyObject *qualname, int level);
 
 /* dict_setdefault.proto (used by FetchCommonType) */
 static CYTHON_INLINE PyObject *__Pyx_PyDict_SetDefault(PyObject *d, PyObject *key, PyObject *default_value);
@@ -2331,6 +2284,61 @@ static int __Pyx_VectorcallBuilder_AddArgStr(const char *key, PyObject *value, P
 #define __Pyx_Object_VectorcallMethod_CallFromBuilder PyObject_VectorcallMethod
 #else
 static PyObject *__Pyx_Object_VectorcallMethod_CallFromBuilder(PyObject *name, PyObject *const *args, size_t nargsf, PyObject *kwnames);
+#endif
+
+/* ArgTypeTestFunc.export */
+static int __Pyx__ArgTypeTest(PyObject *obj, PyTypeObject *type, const char *name, int exact);
+
+/* ArgTypeTest.proto */
+#define __Pyx_ArgTypeTest(obj, type, none_allowed, name, exact)\
+    ((likely(__Pyx_IS_TYPE(obj, type) | (none_allowed && (obj == Py_None)))) ? 1 :\
+        __Pyx__ArgTypeTest(obj, type, name, exact))
+
+/* PyDictVersioning.proto (used by GetModuleGlobalName) */
+#if CYTHON_USE_DICT_VERSIONS && CYTHON_USE_TYPE_SLOTS
+#define __PYX_DICT_VERSION_INIT  ((PY_UINT64_T) -1)
+#define __PYX_GET_DICT_VERSION(dict)  (((PyDictObject*)(dict))->ma_version_tag)
+#define __PYX_UPDATE_DICT_CACHE(dict, value, cache_var, version_var)\
+    (version_var) = __PYX_GET_DICT_VERSION(dict);\
+    (cache_var) = (value);
+#define __PYX_PY_DICT_LOOKUP_IF_MODIFIED(VAR, DICT, LOOKUP) {\
+    static PY_UINT64_T __pyx_dict_version = 0;\
+    static PyObject *__pyx_dict_cached_value = NULL;\
+    if (likely(__PYX_GET_DICT_VERSION(DICT) == __pyx_dict_version)) {\
+        (VAR) = __Pyx_XNewRef(__pyx_dict_cached_value);\
+    } else {\
+        (VAR) = __pyx_dict_cached_value = (LOOKUP);\
+        __pyx_dict_version = __PYX_GET_DICT_VERSION(DICT);\
+    }\
+}
+static CYTHON_INLINE PY_UINT64_T __Pyx_get_tp_dict_version(PyObject *obj);
+static CYTHON_INLINE PY_UINT64_T __Pyx_get_object_dict_version(PyObject *obj);
+static CYTHON_INLINE int __Pyx_object_dict_version_matches(PyObject* obj, PY_UINT64_T tp_dict_version, PY_UINT64_T obj_dict_version);
+#else
+#define __PYX_GET_DICT_VERSION(dict)  (0)
+#define __PYX_UPDATE_DICT_CACHE(dict, value, cache_var, version_var)
+#define __PYX_PY_DICT_LOOKUP_IF_MODIFIED(VAR, DICT, LOOKUP)  (VAR) = (LOOKUP);
+#endif
+
+/* GetModuleGlobalName.proto */
+#if CYTHON_USE_DICT_VERSIONS
+#define __Pyx_GetModuleGlobalName(var, name)  do {\
+    static PY_UINT64_T __pyx_dict_version = 0;\
+    static PyObject *__pyx_dict_cached_value = NULL;\
+    (var) = (likely(__pyx_dict_version == __PYX_GET_DICT_VERSION(__pyx_mstate_global->__pyx_d))) ?\
+        (likely(__pyx_dict_cached_value) ? __Pyx_NewRef(__pyx_dict_cached_value) : __Pyx_GetBuiltinName(name)) :\
+        __Pyx__GetModuleGlobalName(name, &__pyx_dict_version, &__pyx_dict_cached_value);\
+} while(0)
+#define __Pyx_GetModuleGlobalNameUncached(var, name)  do {\
+    PY_UINT64_T __pyx_dict_version;\
+    PyObject *__pyx_dict_cached_value;\
+    (var) = __Pyx__GetModuleGlobalName(name, &__pyx_dict_version, &__pyx_dict_cached_value);\
+} while(0)
+static PyObject *__Pyx__GetModuleGlobalName(PyObject *name, PY_UINT64_T *dict_version, PyObject **dict_cached_value);
+#else
+#define __Pyx_GetModuleGlobalName(var, name)  (var) = __Pyx__GetModuleGlobalName(name)
+#define __Pyx_GetModuleGlobalNameUncached(var, name)  (var) = __Pyx__GetModuleGlobalName(name)
+static CYTHON_INLINE PyObject *__Pyx__GetModuleGlobalName(PyObject *name);
 #endif
 
 /* ObjectGetItem.proto */
@@ -2531,9 +2539,9 @@ static int __Pyx_State_RemoveModule(void*);
 /* Module declarations from "backtracking" */
 static int __pyx_f_12backtracking_is_within_window(int, PyObject *, PyObject *); /*proto*/
 static int __pyx_f_12backtracking_respeta_turno(PyObject *, int); /*proto*/
-static int __pyx_f_12backtracking_check_conflicts(PyObject *, PyObject *, PyObject *, PyObject *, PyObject *, PyObject *); /*proto*/
+static int __pyx_f_12backtracking_check_conflicts(PyObject *, PyObject *, PyObject *, PyObject *, PyObject *); /*proto*/
 static int __pyx_f_12backtracking_backtrack_session(PyObject *, int, int, int, PyObject *, PyObject *, PyObject *, int *); /*proto*/
-static int __pyx_f_12backtracking_try_assign(int, PyObject *, PyObject *, PyObject *, PyObject *, PyObject *); /*proto*/
+static void __pyx_f_12backtracking_try_assign(int, PyObject *, PyObject *, PyObject *, PyObject *, PyObject *, int *, int *); /*proto*/
 /* #### Code section: typeinfo ### */
 /* #### Code section: before_global_var ### */
 #define __Pyx_MODULE_NAME "backtracking"
@@ -2542,9 +2550,11 @@ int __pyx_module_is_main_backtracking = 0;
 
 /* Implementation of "backtracking" */
 /* #### Code section: global_var ### */
+static PyObject *__pyx_builtin_round;
 /* #### Code section: string_decls ### */
 /* #### Code section: decls ### */
 static PyObject *__pyx_lambda_funcdef_lambda(CYTHON_UNUSED PyObject *__pyx_self, PyObject *__pyx_v_x); /* proto */
+static PyObject *__pyx_lambda_funcdef_lambda1(CYTHON_UNUSED PyObject *__pyx_self, PyObject *__pyx_v_x); /* proto */
 static PyObject *__pyx_pf_12backtracking_generar_horario_cython(CYTHON_UNUSED PyObject *__pyx_self, PyObject *__pyx_v_data_json); /* proto */
 /* #### Code section: late_includes ### */
 /* #### Code section: module_state ### */
@@ -2567,12 +2577,15 @@ typedef struct {
   PyObject *__pyx_empty_bytes;
   PyObject *__pyx_empty_unicode;
   PyTypeObject *__pyx_ptype_7cpython_4type_type;
+  __Pyx_CachedCFunction __pyx_umethod_PyDict_Type_get;
   __Pyx_CachedCFunction __pyx_umethod_PyDict_Type_items;
   __Pyx_CachedCFunction __pyx_umethod_PyDict_Type_pop;
   __Pyx_CachedCFunction __pyx_umethod_PyDict_Type_values;
   __Pyx_CachedCFunction __pyx_umethod_PyList_Type_pop;
-  PyObject *__pyx_codeobj_tab[2];
-  PyObject *__pyx_string_tab[69];
+  PyObject *__pyx_tuple[1];
+  PyObject *__pyx_codeobj_tab[3];
+  PyObject *__pyx_string_tab[79];
+  PyObject *__pyx_number_tab[4];
 /* #### Code section: module_state_contents ### */
 /* CommonTypesMetaclass.module_state_decls */
 PyTypeObject *__pyx_CommonTypesMetaclassType;
@@ -2621,30 +2634,30 @@ static __pyx_mstatetype * const __pyx_mstate_global = &__pyx_mstate_global_stati
 #define __pyx_kp_u_session __pyx_string_tab[5]
 #define __pyx_n_u_Pyx_PyDict_NextRef __pyx_string_tab[6]
 #define __pyx_n_u_asyncio_coroutines __pyx_string_tab[7]
-#define __pyx_n_u_aulaId __pyx_string_tab[8]
-#define __pyx_n_u_backtracking __pyx_string_tab[9]
-#define __pyx_n_u_class_getitem __pyx_string_tab[10]
-#define __pyx_n_u_cline_in_traceback __pyx_string_tab[11]
-#define __pyx_n_u_d __pyx_string_tab[12]
-#define __pyx_n_u_data __pyx_string_tab[13]
-#define __pyx_n_u_data_json __pyx_string_tab[14]
-#define __pyx_n_u_day __pyx_string_tab[15]
-#define __pyx_n_u_day_idx __pyx_string_tab[16]
-#define __pyx_n_u_days __pyx_string_tab[17]
-#define __pyx_n_u_days_names __pyx_string_tab[18]
-#define __pyx_n_u_desde __pyx_string_tab[19]
-#define __pyx_n_u_dias __pyx_string_tab[20]
-#define __pyx_n_u_docenteId __pyx_string_tab[21]
-#define __pyx_n_u_docentes __pyx_string_tab[22]
-#define __pyx_n_u_docentes_map __pyx_string_tab[23]
-#define __pyx_n_u_dumps __pyx_string_tab[24]
-#define __pyx_n_u_exito __pyx_string_tab[25]
-#define __pyx_n_u_func __pyx_string_tab[26]
-#define __pyx_n_u_g __pyx_string_tab[27]
-#define __pyx_n_u_generar_horario_cython __pyx_string_tab[28]
-#define __pyx_n_u_generar_horario_cython_locals_la __pyx_string_tab[29]
-#define __pyx_n_u_grupoId __pyx_string_tab[30]
-#define __pyx_n_u_grupos __pyx_string_tab[31]
+#define __pyx_n_u_backtracking __pyx_string_tab[8]
+#define __pyx_n_u_class_getitem __pyx_string_tab[9]
+#define __pyx_n_u_cline_in_traceback __pyx_string_tab[10]
+#define __pyx_n_u_d __pyx_string_tab[11]
+#define __pyx_n_u_data __pyx_string_tab[12]
+#define __pyx_n_u_data_json __pyx_string_tab[13]
+#define __pyx_n_u_day __pyx_string_tab[14]
+#define __pyx_n_u_day_idx __pyx_string_tab[15]
+#define __pyx_n_u_days __pyx_string_tab[16]
+#define __pyx_n_u_days_names __pyx_string_tab[17]
+#define __pyx_n_u_desde __pyx_string_tab[18]
+#define __pyx_n_u_dias __pyx_string_tab[19]
+#define __pyx_n_u_docenteId __pyx_string_tab[20]
+#define __pyx_n_u_docentes __pyx_string_tab[21]
+#define __pyx_n_u_docentes_map __pyx_string_tab[22]
+#define __pyx_n_u_dumps __pyx_string_tab[23]
+#define __pyx_n_u_func __pyx_string_tab[24]
+#define __pyx_n_u_g __pyx_string_tab[25]
+#define __pyx_n_u_generar_horario_cython __pyx_string_tab[26]
+#define __pyx_n_u_generar_horario_cython_locals_la __pyx_string_tab[27]
+#define __pyx_n_u_get __pyx_string_tab[28]
+#define __pyx_n_u_grupoId __pyx_string_tab[29]
+#define __pyx_n_u_grupos __pyx_string_tab[30]
+#define __pyx_n_u_grupos_cubiertos __pyx_string_tab[31]
 #define __pyx_n_u_grupos_map __pyx_string_tab[32]
 #define __pyx_n_u_hasta __pyx_string_tab[33]
 #define __pyx_n_u_horario __pyx_string_tab[34]
@@ -2664,24 +2677,38 @@ static __pyx_mstatetype * const __pyx_mstate_global = &__pyx_mstate_global_stati
 #define __pyx_n_u_module __pyx_string_tab[48]
 #define __pyx_n_u_name __pyx_string_tab[49]
 #define __pyx_n_u_pop __pyx_string_tab[50]
-#define __pyx_n_u_qualname __pyx_string_tab[51]
-#define __pyx_n_u_random __pyx_string_tab[52]
-#define __pyx_n_u_resultado __pyx_string_tab[53]
-#define __pyx_n_u_reverse __pyx_string_tab[54]
-#define __pyx_n_u_sesion __pyx_string_tab[55]
-#define __pyx_n_u_set_name __pyx_string_tab[56]
-#define __pyx_n_u_setdefault __pyx_string_tab[57]
-#define __pyx_n_u_shuffle __pyx_string_tab[58]
-#define __pyx_n_u_solicitudId __pyx_string_tab[59]
-#define __pyx_n_u_solicitudes __pyx_string_tab[60]
-#define __pyx_n_u_sort __pyx_string_tab[61]
-#define __pyx_n_u_success __pyx_string_tab[62]
-#define __pyx_n_u_test __pyx_string_tab[63]
-#define __pyx_n_u_turno __pyx_string_tab[64]
-#define __pyx_n_u_values __pyx_string_tab[65]
-#define __pyx_n_u_x __pyx_string_tab[66]
-#define __pyx_kp_b_iso88591_1AQ __pyx_string_tab[67]
-#define __pyx_kp_b_iso88591_T_q_D_Qa_t1A_4q_uAT_xq_Qaq_r_U __pyx_string_tab[68]
+#define __pyx_n_u_porcentaje __pyx_string_tab[51]
+#define __pyx_n_u_porcentaje_completitud __pyx_string_tab[52]
+#define __pyx_n_u_priority __pyx_string_tab[53]
+#define __pyx_n_u_qualname __pyx_string_tab[54]
+#define __pyx_n_u_random __pyx_string_tab[55]
+#define __pyx_n_u_resultado __pyx_string_tab[56]
+#define __pyx_n_u_round __pyx_string_tab[57]
+#define __pyx_n_u_sesion __pyx_string_tab[58]
+#define __pyx_n_u_sesiones_asignadas __pyx_string_tab[59]
+#define __pyx_n_u_sesiones_requeridas __pyx_string_tab[60]
+#define __pyx_n_u_set_name __pyx_string_tab[61]
+#define __pyx_n_u_setdefault __pyx_string_tab[62]
+#define __pyx_n_u_solicitudId __pyx_string_tab[63]
+#define __pyx_n_u_solicitudes __pyx_string_tab[64]
+#define __pyx_n_u_sort __pyx_string_tab[65]
+#define __pyx_n_u_stats __pyx_string_tab[66]
+#define __pyx_n_u_success __pyx_string_tab[67]
+#define __pyx_n_u_test __pyx_string_tab[68]
+#define __pyx_n_u_total_assigned __pyx_string_tab[69]
+#define __pyx_n_u_total_grupos __pyx_string_tab[70]
+#define __pyx_n_u_total_required __pyx_string_tab[71]
+#define __pyx_n_u_try_assign_locals_lambda __pyx_string_tab[72]
+#define __pyx_n_u_turno __pyx_string_tab[73]
+#define __pyx_n_u_values __pyx_string_tab[74]
+#define __pyx_n_u_x __pyx_string_tab[75]
+#define __pyx_kp_b_iso88591_1AQ __pyx_string_tab[76]
+#define __pyx_kp_b_iso88591_4q_A __pyx_string_tab[77]
+#define __pyx_kp_b_iso88591_T_q_D_Qa_t1A_4q_uAT_Qaq_r_U_1AQ __pyx_string_tab[78]
+#define __pyx_int_1 __pyx_number_tab[0]
+#define __pyx_int_2 __pyx_number_tab[1]
+#define __pyx_int_3 __pyx_number_tab[2]
+#define __pyx_int_999 __pyx_number_tab[3]
 /* #### Code section: module_state_clear ### */
 #if CYTHON_USE_MODULE_STATE
 static CYTHON_SMALL_CODE int __pyx_m_clear(PyObject *m) {
@@ -2697,8 +2724,10 @@ static CYTHON_SMALL_CODE int __pyx_m_clear(PyObject *m) {
   __Pyx_State_RemoveModule(NULL);
   #endif
   Py_CLEAR(clear_module_state->__pyx_ptype_7cpython_4type_type);
-  for (int i=0; i<2; ++i) { Py_CLEAR(clear_module_state->__pyx_codeobj_tab[i]); }
-  for (int i=0; i<69; ++i) { Py_CLEAR(clear_module_state->__pyx_string_tab[i]); }
+  for (int i=0; i<1; ++i) { Py_CLEAR(clear_module_state->__pyx_tuple[i]); }
+  for (int i=0; i<3; ++i) { Py_CLEAR(clear_module_state->__pyx_codeobj_tab[i]); }
+  for (int i=0; i<79; ++i) { Py_CLEAR(clear_module_state->__pyx_string_tab[i]); }
+  for (int i=0; i<4; ++i) { Py_CLEAR(clear_module_state->__pyx_number_tab[i]); }
 /* #### Code section: module_state_clear_contents ### */
 /* CommonTypesMetaclass.module_state_clear */
 Py_CLEAR(clear_module_state->__pyx_CommonTypesMetaclassType);
@@ -2722,8 +2751,10 @@ static CYTHON_SMALL_CODE int __pyx_m_traverse(PyObject *m, visitproc visit, void
   __Pyx_VISIT_CONST(traverse_module_state->__pyx_empty_bytes);
   __Pyx_VISIT_CONST(traverse_module_state->__pyx_empty_unicode);
   Py_VISIT(traverse_module_state->__pyx_ptype_7cpython_4type_type);
-  for (int i=0; i<2; ++i) { __Pyx_VISIT_CONST(traverse_module_state->__pyx_codeobj_tab[i]); }
-  for (int i=0; i<69; ++i) { __Pyx_VISIT_CONST(traverse_module_state->__pyx_string_tab[i]); }
+  for (int i=0; i<1; ++i) { __Pyx_VISIT_CONST(traverse_module_state->__pyx_tuple[i]); }
+  for (int i=0; i<3; ++i) { __Pyx_VISIT_CONST(traverse_module_state->__pyx_codeobj_tab[i]); }
+  for (int i=0; i<79; ++i) { __Pyx_VISIT_CONST(traverse_module_state->__pyx_string_tab[i]); }
+  for (int i=0; i<4; ++i) { __Pyx_VISIT_CONST(traverse_module_state->__pyx_number_tab[i]); }
 /* #### Code section: module_state_traverse_contents ### */
 /* CommonTypesMetaclass.module_state_traverse */
 Py_VISIT(traverse_module_state->__pyx_CommonTypesMetaclassType);
@@ -2741,8 +2772,8 @@ return 0;
  *     int hour
  * 
  * cdef bint is_within_window(int hour, str desde, str hasta):             # <<<<<<<<<<<<<<
- *     cdef int dH = int(desde.split(':')[0])
- *     cdef int hH = int(hasta.split(':')[0])
+ *     """
+ *     Verifica si una hora est dentro de una ventana de tiempo.
 */
 
 static int __pyx_f_12backtracking_is_within_window(int __pyx_v_hour, PyObject *__pyx_v_desde, PyObject *__pyx_v_hasta) {
@@ -2760,66 +2791,66 @@ static int __pyx_f_12backtracking_is_within_window(int __pyx_v_hour, PyObject *_
   int __pyx_clineno = 0;
   __Pyx_RefNannySetupContext("is_within_window", 0);
 
-  /* "backtracking.pyx":24
- * 
- * cdef bint is_within_window(int hour, str desde, str hasta):
+  /* "backtracking.pyx":28
+ *     FLEXIBILIZADO: Permite margen de 1 hora para mejorar asignacin.
+ *     """
  *     cdef int dH = int(desde.split(':')[0])             # <<<<<<<<<<<<<<
  *     cdef int hH = int(hasta.split(':')[0])
- *     return hour >= dH and hour < hH
+ *     # Permitir 1 hora antes o despus para flexibilidad
 */
   if (unlikely(__pyx_v_desde == Py_None)) {
     PyErr_Format(PyExc_AttributeError, "'NoneType' object has no attribute '%.30s'", "split");
-    __PYX_ERR(0, 24, __pyx_L1_error)
+    __PYX_ERR(0, 28, __pyx_L1_error)
   }
-  __pyx_t_1 = PyUnicode_Split(__pyx_v_desde, __pyx_mstate_global->__pyx_kp_u_, -1); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 24, __pyx_L1_error)
+  __pyx_t_1 = PyUnicode_Split(__pyx_v_desde, __pyx_mstate_global->__pyx_kp_u_, -1); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 28, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_1);
-  __pyx_t_2 = __Pyx_GetItemInt_List(__pyx_t_1, 0, long, 1, __Pyx_PyLong_From_long, 1, 0, 1, 1, __Pyx_ReferenceSharing_OwnStrongReference); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 24, __pyx_L1_error)
+  __pyx_t_2 = __Pyx_GetItemInt_List(__pyx_t_1, 0, long, 1, __Pyx_PyLong_From_long, 1, 0, 1, 1, __Pyx_ReferenceSharing_OwnStrongReference); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 28, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_2);
   __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
-  __pyx_t_1 = __Pyx_PyNumber_Int(__pyx_t_2); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 24, __pyx_L1_error)
+  __pyx_t_1 = __Pyx_PyNumber_Int(__pyx_t_2); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 28, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_1);
   __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
-  __pyx_t_3 = __Pyx_PyLong_As_int(__pyx_t_1); if (unlikely((__pyx_t_3 == (int)-1) && PyErr_Occurred())) __PYX_ERR(0, 24, __pyx_L1_error)
+  __pyx_t_3 = __Pyx_PyLong_As_int(__pyx_t_1); if (unlikely((__pyx_t_3 == (int)-1) && PyErr_Occurred())) __PYX_ERR(0, 28, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
   __pyx_v_dH = __pyx_t_3;
 
-  /* "backtracking.pyx":25
- * cdef bint is_within_window(int hour, str desde, str hasta):
+  /* "backtracking.pyx":29
+ *     """
  *     cdef int dH = int(desde.split(':')[0])
  *     cdef int hH = int(hasta.split(':')[0])             # <<<<<<<<<<<<<<
- *     return hour >= dH and hour < hH
- * 
+ *     # Permitir 1 hora antes o despus para flexibilidad
+ *     return hour >= (dH - 1) and hour <= hH
 */
   if (unlikely(__pyx_v_hasta == Py_None)) {
     PyErr_Format(PyExc_AttributeError, "'NoneType' object has no attribute '%.30s'", "split");
-    __PYX_ERR(0, 25, __pyx_L1_error)
+    __PYX_ERR(0, 29, __pyx_L1_error)
   }
-  __pyx_t_1 = PyUnicode_Split(__pyx_v_hasta, __pyx_mstate_global->__pyx_kp_u_, -1); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 25, __pyx_L1_error)
+  __pyx_t_1 = PyUnicode_Split(__pyx_v_hasta, __pyx_mstate_global->__pyx_kp_u_, -1); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 29, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_1);
-  __pyx_t_2 = __Pyx_GetItemInt_List(__pyx_t_1, 0, long, 1, __Pyx_PyLong_From_long, 1, 0, 1, 1, __Pyx_ReferenceSharing_OwnStrongReference); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 25, __pyx_L1_error)
+  __pyx_t_2 = __Pyx_GetItemInt_List(__pyx_t_1, 0, long, 1, __Pyx_PyLong_From_long, 1, 0, 1, 1, __Pyx_ReferenceSharing_OwnStrongReference); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 29, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_2);
   __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
-  __pyx_t_1 = __Pyx_PyNumber_Int(__pyx_t_2); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 25, __pyx_L1_error)
+  __pyx_t_1 = __Pyx_PyNumber_Int(__pyx_t_2); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 29, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_1);
   __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
-  __pyx_t_3 = __Pyx_PyLong_As_int(__pyx_t_1); if (unlikely((__pyx_t_3 == (int)-1) && PyErr_Occurred())) __PYX_ERR(0, 25, __pyx_L1_error)
+  __pyx_t_3 = __Pyx_PyLong_As_int(__pyx_t_1); if (unlikely((__pyx_t_3 == (int)-1) && PyErr_Occurred())) __PYX_ERR(0, 29, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
   __pyx_v_hH = __pyx_t_3;
 
-  /* "backtracking.pyx":26
- *     cdef int dH = int(desde.split(':')[0])
+  /* "backtracking.pyx":31
  *     cdef int hH = int(hasta.split(':')[0])
- *     return hour >= dH and hour < hH             # <<<<<<<<<<<<<<
+ *     # Permitir 1 hora antes o despus para flexibilidad
+ *     return hour >= (dH - 1) and hour <= hH             # <<<<<<<<<<<<<<
  * 
  * cdef bint respeta_turno(dict grupo, int hour):
 */
-  __pyx_t_5 = (__pyx_v_hour >= __pyx_v_dH);
+  __pyx_t_5 = (__pyx_v_hour >= (__pyx_v_dH - 1));
   if (__pyx_t_5) {
   } else {
     __pyx_t_4 = __pyx_t_5;
     goto __pyx_L3_bool_binop_done;
   }
-  __pyx_t_5 = (__pyx_v_hour < __pyx_v_hH);
+  __pyx_t_5 = (__pyx_v_hour <= __pyx_v_hH);
   __pyx_t_4 = __pyx_t_5;
   __pyx_L3_bool_binop_done:;
   __pyx_r = __pyx_t_4;
@@ -2829,8 +2860,8 @@ static int __pyx_f_12backtracking_is_within_window(int __pyx_v_hour, PyObject *_
  *     int hour
  * 
  * cdef bint is_within_window(int hour, str desde, str hasta):             # <<<<<<<<<<<<<<
- *     cdef int dH = int(desde.split(':')[0])
- *     cdef int hH = int(hasta.split(':')[0])
+ *     """
+ *     Verifica si una hora est dentro de una ventana de tiempo.
 */
 
   /* function exit code */
@@ -2844,12 +2875,12 @@ static int __pyx_f_12backtracking_is_within_window(int __pyx_v_hour, PyObject *_
   return __pyx_r;
 }
 
-/* "backtracking.pyx":28
- *     return hour >= dH and hour < hH
+/* "backtracking.pyx":33
+ *     return hour >= (dH - 1) and hour <= hH
  * 
  * cdef bint respeta_turno(dict grupo, int hour):             # <<<<<<<<<<<<<<
- *     if grupo['turno'] == 'matutino':
- *         return hour < 15
+ *     """
+ *     Verifica que la hora respete el turno del grupo.
 */
 
 static int __pyx_f_12backtracking_respeta_turno(PyObject *__pyx_v_grupo, int __pyx_v_hour) {
@@ -2862,58 +2893,58 @@ static int __pyx_f_12backtracking_respeta_turno(PyObject *__pyx_v_grupo, int __p
   int __pyx_clineno = 0;
   __Pyx_RefNannySetupContext("respeta_turno", 0);
 
-  /* "backtracking.pyx":29
- * 
- * cdef bint respeta_turno(dict grupo, int hour):
+  /* "backtracking.pyx":38
+ *     FLEXIBILIZADO: Turnos ms flexibles con solapamiento.
+ *     """
  *     if grupo['turno'] == 'matutino':             # <<<<<<<<<<<<<<
- *         return hour < 15
- *     return hour >= 12
+ *         return hour < 19  # Matutino hasta las 7 PM
+ *     return hour >= 8  # Vespertino desde las 8 AM
 */
   if (unlikely(__pyx_v_grupo == Py_None)) {
     PyErr_SetString(PyExc_TypeError, "'NoneType' object is not subscriptable");
-    __PYX_ERR(0, 29, __pyx_L1_error)
+    __PYX_ERR(0, 38, __pyx_L1_error)
   }
-  __pyx_t_1 = __Pyx_PyDict_GetItem(__pyx_v_grupo, __pyx_mstate_global->__pyx_n_u_turno); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 29, __pyx_L1_error)
+  __pyx_t_1 = __Pyx_PyDict_GetItem(__pyx_v_grupo, __pyx_mstate_global->__pyx_n_u_turno); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 38, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_1);
-  __pyx_t_2 = (__Pyx_PyUnicode_Equals(__pyx_t_1, __pyx_mstate_global->__pyx_n_u_matutino, Py_EQ)); if (unlikely((__pyx_t_2 < 0))) __PYX_ERR(0, 29, __pyx_L1_error)
+  __pyx_t_2 = (__Pyx_PyUnicode_Equals(__pyx_t_1, __pyx_mstate_global->__pyx_n_u_matutino, Py_EQ)); if (unlikely((__pyx_t_2 < 0))) __PYX_ERR(0, 38, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
   if (__pyx_t_2) {
 
-    /* "backtracking.pyx":30
- * cdef bint respeta_turno(dict grupo, int hour):
+    /* "backtracking.pyx":39
+ *     """
  *     if grupo['turno'] == 'matutino':
- *         return hour < 15             # <<<<<<<<<<<<<<
- *     return hour >= 12
+ *         return hour < 19  # Matutino hasta las 7 PM             # <<<<<<<<<<<<<<
+ *     return hour >= 8  # Vespertino desde las 8 AM
  * 
 */
-    __pyx_r = (__pyx_v_hour < 15);
+    __pyx_r = (__pyx_v_hour < 19);
     goto __pyx_L0;
 
-    /* "backtracking.pyx":29
- * 
- * cdef bint respeta_turno(dict grupo, int hour):
+    /* "backtracking.pyx":38
+ *     FLEXIBILIZADO: Turnos ms flexibles con solapamiento.
+ *     """
  *     if grupo['turno'] == 'matutino':             # <<<<<<<<<<<<<<
- *         return hour < 15
- *     return hour >= 12
+ *         return hour < 19  # Matutino hasta las 7 PM
+ *     return hour >= 8  # Vespertino desde las 8 AM
 */
   }
 
-  /* "backtracking.pyx":31
+  /* "backtracking.pyx":40
  *     if grupo['turno'] == 'matutino':
- *         return hour < 15
- *     return hour >= 12             # <<<<<<<<<<<<<<
+ *         return hour < 19  # Matutino hasta las 7 PM
+ *     return hour >= 8  # Vespertino desde las 8 AM             # <<<<<<<<<<<<<<
  * 
- * cdef bint check_conflicts(list horario_actual, list parcial, dict slot, str docente_id, str grupo_id, str aula_id):
+ * cdef bint check_conflicts(list horario_actual, list parcial, dict slot, str docente_id, str grupo_id):
 */
-  __pyx_r = (__pyx_v_hour >= 12);
+  __pyx_r = (__pyx_v_hour >= 8);
   goto __pyx_L0;
 
-  /* "backtracking.pyx":28
- *     return hour >= dH and hour < hH
+  /* "backtracking.pyx":33
+ *     return hour >= (dH - 1) and hour <= hH
  * 
  * cdef bint respeta_turno(dict grupo, int hour):             # <<<<<<<<<<<<<<
- *     if grupo['turno'] == 'matutino':
- *         return hour < 15
+ *     """
+ *     Verifica que la hora respete el turno del grupo.
 */
 
   /* function exit code */
@@ -2926,15 +2957,15 @@ static int __pyx_f_12backtracking_respeta_turno(PyObject *__pyx_v_grupo, int __p
   return __pyx_r;
 }
 
-/* "backtracking.pyx":33
- *     return hour >= 12
+/* "backtracking.pyx":42
+ *     return hour >= 8  # Vespertino desde las 8 AM
  * 
- * cdef bint check_conflicts(list horario_actual, list parcial, dict slot, str docente_id, str grupo_id, str aula_id):             # <<<<<<<<<<<<<<
+ * cdef bint check_conflicts(list horario_actual, list parcial, dict slot, str docente_id, str grupo_id):             # <<<<<<<<<<<<<<
  *     """
- *     Valida que no haya conflictos:
+ *     Valida que no haya conflictos crticos:
 */
 
-static int __pyx_f_12backtracking_check_conflicts(PyObject *__pyx_v_horario_actual, PyObject *__pyx_v_parcial, PyObject *__pyx_v_slot, PyObject *__pyx_v_docente_id, PyObject *__pyx_v_grupo_id, PyObject *__pyx_v_aula_id) {
+static int __pyx_f_12backtracking_check_conflicts(PyObject *__pyx_v_horario_actual, PyObject *__pyx_v_parcial, PyObject *__pyx_v_slot, PyObject *__pyx_v_docente_id, PyObject *__pyx_v_grupo_id) {
   PyObject *__pyx_v_conflictos = 0;
   int __pyx_v_same_time_count_grupo;
   PyObject *__pyx_v_h = NULL;
@@ -2952,19 +2983,19 @@ static int __pyx_f_12backtracking_check_conflicts(PyObject *__pyx_v_horario_actu
   int __pyx_clineno = 0;
   __Pyx_RefNannySetupContext("check_conflicts", 0);
 
-  /* "backtracking.pyx":40
- *     - Un aula no puede estar ocupada por dos clases al mismo tiempo
+  /* "backtracking.pyx":50
+ *     FLEXIBILIZADO: Permite ms clases del mismo docente por da a un grupo
  *     """
  *     cdef list conflictos = horario_actual + parcial             # <<<<<<<<<<<<<<
  *     cdef int same_time_count_grupo = 0
  * 
 */
-  __pyx_t_1 = PyNumber_Add(__pyx_v_horario_actual, __pyx_v_parcial); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 40, __pyx_L1_error)
+  __pyx_t_1 = PyNumber_Add(__pyx_v_horario_actual, __pyx_v_parcial); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 50, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_1);
   __pyx_v_conflictos = ((PyObject*)__pyx_t_1);
   __pyx_t_1 = 0;
 
-  /* "backtracking.pyx":41
+  /* "backtracking.pyx":51
  *     """
  *     cdef list conflictos = horario_actual + parcial
  *     cdef int same_time_count_grupo = 0             # <<<<<<<<<<<<<<
@@ -2973,7 +3004,7 @@ static int __pyx_f_12backtracking_check_conflicts(PyObject *__pyx_v_horario_actu
 */
   __pyx_v_same_time_count_grupo = 0;
 
-  /* "backtracking.pyx":43
+  /* "backtracking.pyx":53
  *     cdef int same_time_count_grupo = 0
  * 
  *     for h in conflictos:             # <<<<<<<<<<<<<<
@@ -2986,73 +3017,73 @@ static int __pyx_f_12backtracking_check_conflicts(PyObject *__pyx_v_horario_actu
     {
       Py_ssize_t __pyx_temp = __Pyx_PyList_GET_SIZE(__pyx_t_1);
       #if !CYTHON_ASSUME_SAFE_SIZE
-      if (unlikely((__pyx_temp < 0))) __PYX_ERR(0, 43, __pyx_L1_error)
+      if (unlikely((__pyx_temp < 0))) __PYX_ERR(0, 53, __pyx_L1_error)
       #endif
       if (__pyx_t_2 >= __pyx_temp) break;
     }
     __pyx_t_3 = __Pyx_PyList_GetItemRefFast(__pyx_t_1, __pyx_t_2, __Pyx_ReferenceSharing_OwnStrongReference);
     ++__pyx_t_2;
-    if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 43, __pyx_L1_error)
+    if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 53, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_3);
     __Pyx_XDECREF_SET(__pyx_v_h, __pyx_t_3);
     __pyx_t_3 = 0;
 
-    /* "backtracking.pyx":44
+    /* "backtracking.pyx":54
  * 
  *     for h in conflictos:
  *         if h['day_idx'] == slot['day_idx'] and h['hour'] == slot['hour']:             # <<<<<<<<<<<<<<
  *             # Conflicto de docente: no puede dar dos clases al mismo tiempo
  *             if h['docenteId'] == docente_id:
 */
-    __pyx_t_3 = __Pyx_PyObject_Dict_GetItem(__pyx_v_h, __pyx_mstate_global->__pyx_n_u_day_idx); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 44, __pyx_L1_error)
+    __pyx_t_3 = __Pyx_PyObject_Dict_GetItem(__pyx_v_h, __pyx_mstate_global->__pyx_n_u_day_idx); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 54, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_3);
     if (unlikely(__pyx_v_slot == Py_None)) {
       PyErr_SetString(PyExc_TypeError, "'NoneType' object is not subscriptable");
-      __PYX_ERR(0, 44, __pyx_L1_error)
+      __PYX_ERR(0, 54, __pyx_L1_error)
     }
-    __pyx_t_5 = __Pyx_PyDict_GetItem(__pyx_v_slot, __pyx_mstate_global->__pyx_n_u_day_idx); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 44, __pyx_L1_error)
+    __pyx_t_5 = __Pyx_PyDict_GetItem(__pyx_v_slot, __pyx_mstate_global->__pyx_n_u_day_idx); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 54, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_5);
-    __pyx_t_6 = PyObject_RichCompare(__pyx_t_3, __pyx_t_5, Py_EQ); __Pyx_XGOTREF(__pyx_t_6); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 44, __pyx_L1_error)
+    __pyx_t_6 = PyObject_RichCompare(__pyx_t_3, __pyx_t_5, Py_EQ); __Pyx_XGOTREF(__pyx_t_6); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 54, __pyx_L1_error)
     __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
     __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
-    __pyx_t_7 = __Pyx_PyObject_IsTrue(__pyx_t_6); if (unlikely((__pyx_t_7 < 0))) __PYX_ERR(0, 44, __pyx_L1_error)
+    __pyx_t_7 = __Pyx_PyObject_IsTrue(__pyx_t_6); if (unlikely((__pyx_t_7 < 0))) __PYX_ERR(0, 54, __pyx_L1_error)
     __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
     if (__pyx_t_7) {
     } else {
       __pyx_t_4 = __pyx_t_7;
       goto __pyx_L6_bool_binop_done;
     }
-    __pyx_t_6 = __Pyx_PyObject_Dict_GetItem(__pyx_v_h, __pyx_mstate_global->__pyx_n_u_hour); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 44, __pyx_L1_error)
+    __pyx_t_6 = __Pyx_PyObject_Dict_GetItem(__pyx_v_h, __pyx_mstate_global->__pyx_n_u_hour); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 54, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_6);
     if (unlikely(__pyx_v_slot == Py_None)) {
       PyErr_SetString(PyExc_TypeError, "'NoneType' object is not subscriptable");
-      __PYX_ERR(0, 44, __pyx_L1_error)
+      __PYX_ERR(0, 54, __pyx_L1_error)
     }
-    __pyx_t_5 = __Pyx_PyDict_GetItem(__pyx_v_slot, __pyx_mstate_global->__pyx_n_u_hour); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 44, __pyx_L1_error)
+    __pyx_t_5 = __Pyx_PyDict_GetItem(__pyx_v_slot, __pyx_mstate_global->__pyx_n_u_hour); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 54, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_5);
-    __pyx_t_3 = PyObject_RichCompare(__pyx_t_6, __pyx_t_5, Py_EQ); __Pyx_XGOTREF(__pyx_t_3); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 44, __pyx_L1_error)
+    __pyx_t_3 = PyObject_RichCompare(__pyx_t_6, __pyx_t_5, Py_EQ); __Pyx_XGOTREF(__pyx_t_3); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 54, __pyx_L1_error)
     __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
     __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
-    __pyx_t_7 = __Pyx_PyObject_IsTrue(__pyx_t_3); if (unlikely((__pyx_t_7 < 0))) __PYX_ERR(0, 44, __pyx_L1_error)
+    __pyx_t_7 = __Pyx_PyObject_IsTrue(__pyx_t_3); if (unlikely((__pyx_t_7 < 0))) __PYX_ERR(0, 54, __pyx_L1_error)
     __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
     __pyx_t_4 = __pyx_t_7;
     __pyx_L6_bool_binop_done:;
     if (__pyx_t_4) {
 
-      /* "backtracking.pyx":46
+      /* "backtracking.pyx":56
  *         if h['day_idx'] == slot['day_idx'] and h['hour'] == slot['hour']:
  *             # Conflicto de docente: no puede dar dos clases al mismo tiempo
  *             if h['docenteId'] == docente_id:             # <<<<<<<<<<<<<<
  *                 return True
  *             # Conflicto de grupo: no puede tener dos clases al mismo tiempo
 */
-      __pyx_t_3 = __Pyx_PyObject_Dict_GetItem(__pyx_v_h, __pyx_mstate_global->__pyx_n_u_docenteId); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 46, __pyx_L1_error)
+      __pyx_t_3 = __Pyx_PyObject_Dict_GetItem(__pyx_v_h, __pyx_mstate_global->__pyx_n_u_docenteId); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 56, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_3);
-      __pyx_t_4 = (__Pyx_PyUnicode_Equals(__pyx_t_3, __pyx_v_docente_id, Py_EQ)); if (unlikely((__pyx_t_4 < 0))) __PYX_ERR(0, 46, __pyx_L1_error)
+      __pyx_t_4 = (__Pyx_PyUnicode_Equals(__pyx_t_3, __pyx_v_docente_id, Py_EQ)); if (unlikely((__pyx_t_4 < 0))) __PYX_ERR(0, 56, __pyx_L1_error)
       __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
       if (__pyx_t_4) {
 
-        /* "backtracking.pyx":47
+        /* "backtracking.pyx":57
  *             # Conflicto de docente: no puede dar dos clases al mismo tiempo
  *             if h['docenteId'] == docente_id:
  *                 return True             # <<<<<<<<<<<<<<
@@ -3063,7 +3094,7 @@ static int __pyx_f_12backtracking_check_conflicts(PyObject *__pyx_v_horario_actu
         __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
         goto __pyx_L0;
 
-        /* "backtracking.pyx":46
+        /* "backtracking.pyx":56
  *         if h['day_idx'] == slot['day_idx'] and h['hour'] == slot['hour']:
  *             # Conflicto de docente: no puede dar dos clases al mismo tiempo
  *             if h['docenteId'] == docente_id:             # <<<<<<<<<<<<<<
@@ -3072,73 +3103,40 @@ static int __pyx_f_12backtracking_check_conflicts(PyObject *__pyx_v_horario_actu
 */
       }
 
-      /* "backtracking.pyx":49
+      /* "backtracking.pyx":59
  *                 return True
  *             # Conflicto de grupo: no puede tener dos clases al mismo tiempo
  *             if h['grupoId'] == grupo_id:             # <<<<<<<<<<<<<<
  *                 return True
- *             # Conflicto de aula: no puede estar ocupada al mismo tiempo
+ * 
 */
-      __pyx_t_3 = __Pyx_PyObject_Dict_GetItem(__pyx_v_h, __pyx_mstate_global->__pyx_n_u_grupoId); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 49, __pyx_L1_error)
+      __pyx_t_3 = __Pyx_PyObject_Dict_GetItem(__pyx_v_h, __pyx_mstate_global->__pyx_n_u_grupoId); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 59, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_3);
-      __pyx_t_4 = (__Pyx_PyUnicode_Equals(__pyx_t_3, __pyx_v_grupo_id, Py_EQ)); if (unlikely((__pyx_t_4 < 0))) __PYX_ERR(0, 49, __pyx_L1_error)
+      __pyx_t_4 = (__Pyx_PyUnicode_Equals(__pyx_t_3, __pyx_v_grupo_id, Py_EQ)); if (unlikely((__pyx_t_4 < 0))) __PYX_ERR(0, 59, __pyx_L1_error)
       __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
       if (__pyx_t_4) {
 
-        /* "backtracking.pyx":50
+        /* "backtracking.pyx":60
  *             # Conflicto de grupo: no puede tener dos clases al mismo tiempo
  *             if h['grupoId'] == grupo_id:
  *                 return True             # <<<<<<<<<<<<<<
- *             # Conflicto de aula: no puede estar ocupada al mismo tiempo
- *             if h['aulaId'] == aula_id:
+ * 
+ *     # FLEXIBILIZADO: Ahora permite hasta 6 clases del mismo docente por da al mismo grupo
 */
         __pyx_r = 1;
         __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
         goto __pyx_L0;
 
-        /* "backtracking.pyx":49
+        /* "backtracking.pyx":59
  *                 return True
  *             # Conflicto de grupo: no puede tener dos clases al mismo tiempo
  *             if h['grupoId'] == grupo_id:             # <<<<<<<<<<<<<<
  *                 return True
- *             # Conflicto de aula: no puede estar ocupada al mismo tiempo
-*/
-      }
-
-      /* "backtracking.pyx":52
- *                 return True
- *             # Conflicto de aula: no puede estar ocupada al mismo tiempo
- *             if h['aulaId'] == aula_id:             # <<<<<<<<<<<<<<
- *                 return True
- * 
-*/
-      __pyx_t_3 = __Pyx_PyObject_Dict_GetItem(__pyx_v_h, __pyx_mstate_global->__pyx_n_u_aulaId); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 52, __pyx_L1_error)
-      __Pyx_GOTREF(__pyx_t_3);
-      __pyx_t_4 = (__Pyx_PyUnicode_Equals(__pyx_t_3, __pyx_v_aula_id, Py_EQ)); if (unlikely((__pyx_t_4 < 0))) __PYX_ERR(0, 52, __pyx_L1_error)
-      __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
-      if (__pyx_t_4) {
-
-        /* "backtracking.pyx":53
- *             # Conflicto de aula: no puede estar ocupada al mismo tiempo
- *             if h['aulaId'] == aula_id:
- *                 return True             # <<<<<<<<<<<<<<
- * 
- *     # Validar que un grupo no tenga ms de una clase del mismo docente en el mismo da
-*/
-        __pyx_r = 1;
-        __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
-        goto __pyx_L0;
-
-        /* "backtracking.pyx":52
- *                 return True
- *             # Conflicto de aula: no puede estar ocupada al mismo tiempo
- *             if h['aulaId'] == aula_id:             # <<<<<<<<<<<<<<
- *                 return True
  * 
 */
       }
 
-      /* "backtracking.pyx":44
+      /* "backtracking.pyx":54
  * 
  *     for h in conflictos:
  *         if h['day_idx'] == slot['day_idx'] and h['hour'] == slot['hour']:             # <<<<<<<<<<<<<<
@@ -3147,7 +3145,7 @@ static int __pyx_f_12backtracking_check_conflicts(PyObject *__pyx_v_horario_actu
 */
     }
 
-    /* "backtracking.pyx":43
+    /* "backtracking.pyx":53
  *     cdef int same_time_count_grupo = 0
  * 
  *     for h in conflictos:             # <<<<<<<<<<<<<<
@@ -3157,9 +3155,9 @@ static int __pyx_f_12backtracking_check_conflicts(PyObject *__pyx_v_horario_actu
   }
   __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
 
-  /* "backtracking.pyx":57
- *     # Validar que un grupo no tenga ms de una clase del mismo docente en el mismo da
- *     # (evita que un profesor d ms de 2 clases seguidas al mismo grupo)
+  /* "backtracking.pyx":64
+ *     # FLEXIBILIZADO: Ahora permite hasta 6 clases del mismo docente por da al mismo grupo
+ *     # (antes era 4, necesario para horarios muy saturados)
  *     for h in conflictos:             # <<<<<<<<<<<<<<
  *         if h['day_idx'] == slot['day_idx'] and h['grupoId'] == grupo_id and h['docenteId'] == docente_id:
  *             same_time_count_grupo += 1
@@ -3170,81 +3168,81 @@ static int __pyx_f_12backtracking_check_conflicts(PyObject *__pyx_v_horario_actu
     {
       Py_ssize_t __pyx_temp = __Pyx_PyList_GET_SIZE(__pyx_t_1);
       #if !CYTHON_ASSUME_SAFE_SIZE
-      if (unlikely((__pyx_temp < 0))) __PYX_ERR(0, 57, __pyx_L1_error)
+      if (unlikely((__pyx_temp < 0))) __PYX_ERR(0, 64, __pyx_L1_error)
       #endif
       if (__pyx_t_2 >= __pyx_temp) break;
     }
     __pyx_t_3 = __Pyx_PyList_GetItemRefFast(__pyx_t_1, __pyx_t_2, __Pyx_ReferenceSharing_OwnStrongReference);
     ++__pyx_t_2;
-    if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 57, __pyx_L1_error)
+    if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 64, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_3);
     __Pyx_XDECREF_SET(__pyx_v_h, __pyx_t_3);
     __pyx_t_3 = 0;
 
-    /* "backtracking.pyx":58
- *     # (evita que un profesor d ms de 2 clases seguidas al mismo grupo)
+    /* "backtracking.pyx":65
+ *     # (antes era 4, necesario para horarios muy saturados)
  *     for h in conflictos:
  *         if h['day_idx'] == slot['day_idx'] and h['grupoId'] == grupo_id and h['docenteId'] == docente_id:             # <<<<<<<<<<<<<<
  *             same_time_count_grupo += 1
- *             if same_time_count_grupo >= 2:  # Mximo 2 clases por da del mismo docente al mismo grupo
+ *             if same_time_count_grupo >= 6:
 */
-    __pyx_t_3 = __Pyx_PyObject_Dict_GetItem(__pyx_v_h, __pyx_mstate_global->__pyx_n_u_day_idx); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 58, __pyx_L1_error)
+    __pyx_t_3 = __Pyx_PyObject_Dict_GetItem(__pyx_v_h, __pyx_mstate_global->__pyx_n_u_day_idx); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 65, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_3);
     if (unlikely(__pyx_v_slot == Py_None)) {
       PyErr_SetString(PyExc_TypeError, "'NoneType' object is not subscriptable");
-      __PYX_ERR(0, 58, __pyx_L1_error)
+      __PYX_ERR(0, 65, __pyx_L1_error)
     }
-    __pyx_t_5 = __Pyx_PyDict_GetItem(__pyx_v_slot, __pyx_mstate_global->__pyx_n_u_day_idx); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 58, __pyx_L1_error)
+    __pyx_t_5 = __Pyx_PyDict_GetItem(__pyx_v_slot, __pyx_mstate_global->__pyx_n_u_day_idx); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 65, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_5);
-    __pyx_t_6 = PyObject_RichCompare(__pyx_t_3, __pyx_t_5, Py_EQ); __Pyx_XGOTREF(__pyx_t_6); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 58, __pyx_L1_error)
+    __pyx_t_6 = PyObject_RichCompare(__pyx_t_3, __pyx_t_5, Py_EQ); __Pyx_XGOTREF(__pyx_t_6); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 65, __pyx_L1_error)
     __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
     __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
-    __pyx_t_7 = __Pyx_PyObject_IsTrue(__pyx_t_6); if (unlikely((__pyx_t_7 < 0))) __PYX_ERR(0, 58, __pyx_L1_error)
+    __pyx_t_7 = __Pyx_PyObject_IsTrue(__pyx_t_6); if (unlikely((__pyx_t_7 < 0))) __PYX_ERR(0, 65, __pyx_L1_error)
     __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
     if (__pyx_t_7) {
     } else {
       __pyx_t_4 = __pyx_t_7;
-      goto __pyx_L15_bool_binop_done;
+      goto __pyx_L14_bool_binop_done;
     }
-    __pyx_t_6 = __Pyx_PyObject_Dict_GetItem(__pyx_v_h, __pyx_mstate_global->__pyx_n_u_grupoId); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 58, __pyx_L1_error)
+    __pyx_t_6 = __Pyx_PyObject_Dict_GetItem(__pyx_v_h, __pyx_mstate_global->__pyx_n_u_grupoId); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 65, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_6);
-    __pyx_t_7 = (__Pyx_PyUnicode_Equals(__pyx_t_6, __pyx_v_grupo_id, Py_EQ)); if (unlikely((__pyx_t_7 < 0))) __PYX_ERR(0, 58, __pyx_L1_error)
+    __pyx_t_7 = (__Pyx_PyUnicode_Equals(__pyx_t_6, __pyx_v_grupo_id, Py_EQ)); if (unlikely((__pyx_t_7 < 0))) __PYX_ERR(0, 65, __pyx_L1_error)
     __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
     if (__pyx_t_7) {
     } else {
       __pyx_t_4 = __pyx_t_7;
-      goto __pyx_L15_bool_binop_done;
+      goto __pyx_L14_bool_binop_done;
     }
-    __pyx_t_6 = __Pyx_PyObject_Dict_GetItem(__pyx_v_h, __pyx_mstate_global->__pyx_n_u_docenteId); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 58, __pyx_L1_error)
+    __pyx_t_6 = __Pyx_PyObject_Dict_GetItem(__pyx_v_h, __pyx_mstate_global->__pyx_n_u_docenteId); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 65, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_6);
-    __pyx_t_7 = (__Pyx_PyUnicode_Equals(__pyx_t_6, __pyx_v_docente_id, Py_EQ)); if (unlikely((__pyx_t_7 < 0))) __PYX_ERR(0, 58, __pyx_L1_error)
+    __pyx_t_7 = (__Pyx_PyUnicode_Equals(__pyx_t_6, __pyx_v_docente_id, Py_EQ)); if (unlikely((__pyx_t_7 < 0))) __PYX_ERR(0, 65, __pyx_L1_error)
     __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
     __pyx_t_4 = __pyx_t_7;
-    __pyx_L15_bool_binop_done:;
+    __pyx_L14_bool_binop_done:;
     if (__pyx_t_4) {
 
-      /* "backtracking.pyx":59
+      /* "backtracking.pyx":66
  *     for h in conflictos:
  *         if h['day_idx'] == slot['day_idx'] and h['grupoId'] == grupo_id and h['docenteId'] == docente_id:
  *             same_time_count_grupo += 1             # <<<<<<<<<<<<<<
- *             if same_time_count_grupo >= 2:  # Mximo 2 clases por da del mismo docente al mismo grupo
+ *             if same_time_count_grupo >= 6:
  *                 return True
 */
       __pyx_v_same_time_count_grupo = (__pyx_v_same_time_count_grupo + 1);
 
-      /* "backtracking.pyx":60
+      /* "backtracking.pyx":67
  *         if h['day_idx'] == slot['day_idx'] and h['grupoId'] == grupo_id and h['docenteId'] == docente_id:
  *             same_time_count_grupo += 1
- *             if same_time_count_grupo >= 2:  # Mximo 2 clases por da del mismo docente al mismo grupo             # <<<<<<<<<<<<<<
+ *             if same_time_count_grupo >= 6:             # <<<<<<<<<<<<<<
  *                 return True
  * 
 */
-      __pyx_t_4 = (__pyx_v_same_time_count_grupo >= 2);
+      __pyx_t_4 = (__pyx_v_same_time_count_grupo >= 6);
       if (__pyx_t_4) {
 
-        /* "backtracking.pyx":61
+        /* "backtracking.pyx":68
  *             same_time_count_grupo += 1
- *             if same_time_count_grupo >= 2:  # Mximo 2 clases por da del mismo docente al mismo grupo
+ *             if same_time_count_grupo >= 6:
  *                 return True             # <<<<<<<<<<<<<<
  * 
  *     return False
@@ -3253,27 +3251,27 @@ static int __pyx_f_12backtracking_check_conflicts(PyObject *__pyx_v_horario_actu
         __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
         goto __pyx_L0;
 
-        /* "backtracking.pyx":60
+        /* "backtracking.pyx":67
  *         if h['day_idx'] == slot['day_idx'] and h['grupoId'] == grupo_id and h['docenteId'] == docente_id:
  *             same_time_count_grupo += 1
- *             if same_time_count_grupo >= 2:  # Mximo 2 clases por da del mismo docente al mismo grupo             # <<<<<<<<<<<<<<
+ *             if same_time_count_grupo >= 6:             # <<<<<<<<<<<<<<
  *                 return True
  * 
 */
       }
 
-      /* "backtracking.pyx":58
- *     # (evita que un profesor d ms de 2 clases seguidas al mismo grupo)
+      /* "backtracking.pyx":65
+ *     # (antes era 4, necesario para horarios muy saturados)
  *     for h in conflictos:
  *         if h['day_idx'] == slot['day_idx'] and h['grupoId'] == grupo_id and h['docenteId'] == docente_id:             # <<<<<<<<<<<<<<
  *             same_time_count_grupo += 1
- *             if same_time_count_grupo >= 2:  # Mximo 2 clases por da del mismo docente al mismo grupo
+ *             if same_time_count_grupo >= 6:
 */
     }
 
-    /* "backtracking.pyx":57
- *     # Validar que un grupo no tenga ms de una clase del mismo docente en el mismo da
- *     # (evita que un profesor d ms de 2 clases seguidas al mismo grupo)
+    /* "backtracking.pyx":64
+ *     # FLEXIBILIZADO: Ahora permite hasta 6 clases del mismo docente por da al mismo grupo
+ *     # (antes era 4, necesario para horarios muy saturados)
  *     for h in conflictos:             # <<<<<<<<<<<<<<
  *         if h['day_idx'] == slot['day_idx'] and h['grupoId'] == grupo_id and h['docenteId'] == docente_id:
  *             same_time_count_grupo += 1
@@ -3281,22 +3279,22 @@ static int __pyx_f_12backtracking_check_conflicts(PyObject *__pyx_v_horario_actu
   }
   __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
 
-  /* "backtracking.pyx":63
+  /* "backtracking.pyx":70
  *                 return True
  * 
  *     return False             # <<<<<<<<<<<<<<
  * 
- * cdef bint backtrack_session(list candidatos, int start_idx, int sesiones, int horas_requeridas,
+ * cdef int backtrack_session(list candidatos, int start_idx, int sesiones, int horas_requeridas,
 */
   __pyx_r = 0;
   goto __pyx_L0;
 
-  /* "backtracking.pyx":33
- *     return hour >= 12
+  /* "backtracking.pyx":42
+ *     return hour >= 8  # Vespertino desde las 8 AM
  * 
- * cdef bint check_conflicts(list horario_actual, list parcial, dict slot, str docente_id, str grupo_id, str aula_id):             # <<<<<<<<<<<<<<
+ * cdef bint check_conflicts(list horario_actual, list parcial, dict slot, str docente_id, str grupo_id):             # <<<<<<<<<<<<<<
  *     """
- *     Valida que no haya conflictos:
+ *     Valida que no haya conflictos crticos:
 */
 
   /* function exit code */
@@ -3314,18 +3312,19 @@ static int __pyx_f_12backtracking_check_conflicts(PyObject *__pyx_v_horario_actu
   return __pyx_r;
 }
 
-/* "backtracking.pyx":65
+/* "backtracking.pyx":72
  *     return False
  * 
- * cdef bint backtrack_session(list candidatos, int start_idx, int sesiones, int horas_requeridas,             # <<<<<<<<<<<<<<
- *                             list horario_actual, list parcial, dict sol, int* result_count):
- *     if sesiones == horas_requeridas:
+ * cdef int backtrack_session(list candidatos, int start_idx, int sesiones, int horas_requeridas,             # <<<<<<<<<<<<<<
+ *                             list horario_actual, list parcial, dict sol, int* max_achieved):
+ *     """
 */
 
-static int __pyx_f_12backtracking_backtrack_session(PyObject *__pyx_v_candidatos, int __pyx_v_start_idx, int __pyx_v_sesiones, int __pyx_v_horas_requeridas, PyObject *__pyx_v_horario_actual, PyObject *__pyx_v_parcial, PyObject *__pyx_v_sol, int *__pyx_v_result_count) {
+static int __pyx_f_12backtracking_backtrack_session(PyObject *__pyx_v_candidatos, int __pyx_v_start_idx, int __pyx_v_sesiones, int __pyx_v_horas_requeridas, PyObject *__pyx_v_horario_actual, PyObject *__pyx_v_parcial, PyObject *__pyx_v_sol, int *__pyx_v_max_achieved) {
   int __pyx_v_i;
   PyObject *__pyx_v_slot = 0;
   int __pyx_v_has_conflict;
+  int __pyx_v_resultado;
   PyObject *__pyx_v_session = NULL;
   int __pyx_r;
   __Pyx_RefNannyDeclarations
@@ -3336,72 +3335,93 @@ static int __pyx_f_12backtracking_backtrack_session(PyObject *__pyx_v_candidatos
   int __pyx_t_5;
   PyObject *__pyx_t_6 = NULL;
   PyObject *__pyx_t_7 = NULL;
-  PyObject *__pyx_t_8 = NULL;
+  Py_ssize_t __pyx_t_8;
   Py_ssize_t __pyx_t_9;
-  Py_ssize_t __pyx_t_10;
+  PyObject *__pyx_t_10 = NULL;
+  int __pyx_t_11;
+  int __pyx_t_12;
   int __pyx_lineno = 0;
   const char *__pyx_filename = NULL;
   int __pyx_clineno = 0;
   __Pyx_RefNannySetupContext("backtrack_session", 0);
 
-  /* "backtracking.pyx":67
- * cdef bint backtrack_session(list candidatos, int start_idx, int sesiones, int horas_requeridas,
- *                             list horario_actual, list parcial, dict sol, int* result_count):
+  /* "backtracking.pyx":78
+ *     """
+ *     # Si logramos asignar todas las horas, xito total
  *     if sesiones == horas_requeridas:             # <<<<<<<<<<<<<<
  *         horario_actual.extend(parcial)
- *         result_count[0] = len(parcial)
+ *         return len(parcial)
 */
   __pyx_t_1 = (__pyx_v_sesiones == __pyx_v_horas_requeridas);
   if (__pyx_t_1) {
 
-    /* "backtracking.pyx":68
- *                             list horario_actual, list parcial, dict sol, int* result_count):
+    /* "backtracking.pyx":79
+ *     # Si logramos asignar todas las horas, xito total
  *     if sesiones == horas_requeridas:
  *         horario_actual.extend(parcial)             # <<<<<<<<<<<<<<
- *         result_count[0] = len(parcial)
- *         return True
+ *         return len(parcial)
+ * 
 */
     if (unlikely(__pyx_v_horario_actual == Py_None)) {
       PyErr_Format(PyExc_AttributeError, "'NoneType' object has no attribute '%.30s'", "extend");
-      __PYX_ERR(0, 68, __pyx_L1_error)
+      __PYX_ERR(0, 79, __pyx_L1_error)
     }
-    __pyx_t_2 = __Pyx_PyList_Extend(__pyx_v_horario_actual, __pyx_v_parcial); if (unlikely(__pyx_t_2 == ((int)-1))) __PYX_ERR(0, 68, __pyx_L1_error)
+    __pyx_t_2 = __Pyx_PyList_Extend(__pyx_v_horario_actual, __pyx_v_parcial); if (unlikely(__pyx_t_2 == ((int)-1))) __PYX_ERR(0, 79, __pyx_L1_error)
 
-    /* "backtracking.pyx":69
+    /* "backtracking.pyx":80
  *     if sesiones == horas_requeridas:
  *         horario_actual.extend(parcial)
- *         result_count[0] = len(parcial)             # <<<<<<<<<<<<<<
- *         return True
+ *         return len(parcial)             # <<<<<<<<<<<<<<
  * 
+ *     # Actualizar el mximo de sesiones alcanzado
 */
     if (unlikely(__pyx_v_parcial == Py_None)) {
       PyErr_SetString(PyExc_TypeError, "object of type 'NoneType' has no len()");
-      __PYX_ERR(0, 69, __pyx_L1_error)
+      __PYX_ERR(0, 80, __pyx_L1_error)
     }
-    __pyx_t_3 = __Pyx_PyList_GET_SIZE(__pyx_v_parcial); if (unlikely(__pyx_t_3 == ((Py_ssize_t)-1))) __PYX_ERR(0, 69, __pyx_L1_error)
-    (__pyx_v_result_count[0]) = __pyx_t_3;
-
-    /* "backtracking.pyx":70
- *         horario_actual.extend(parcial)
- *         result_count[0] = len(parcial)
- *         return True             # <<<<<<<<<<<<<<
- * 
- *     cdef int i
-*/
-    __pyx_r = 1;
+    __pyx_t_3 = __Pyx_PyList_GET_SIZE(__pyx_v_parcial); if (unlikely(__pyx_t_3 == ((Py_ssize_t)-1))) __PYX_ERR(0, 80, __pyx_L1_error)
+    __pyx_r = __pyx_t_3;
     goto __pyx_L0;
 
-    /* "backtracking.pyx":67
- * cdef bint backtrack_session(list candidatos, int start_idx, int sesiones, int horas_requeridas,
- *                             list horario_actual, list parcial, dict sol, int* result_count):
+    /* "backtracking.pyx":78
+ *     """
+ *     # Si logramos asignar todas las horas, xito total
  *     if sesiones == horas_requeridas:             # <<<<<<<<<<<<<<
  *         horario_actual.extend(parcial)
- *         result_count[0] = len(parcial)
+ *         return len(parcial)
 */
   }
 
-  /* "backtracking.pyx":76
- *     cdef bint has_conflict
+  /* "backtracking.pyx":83
+ * 
+ *     # Actualizar el mximo de sesiones alcanzado
+ *     if sesiones > max_achieved[0]:             # <<<<<<<<<<<<<<
+ *         max_achieved[0] = sesiones
+ * 
+*/
+  __pyx_t_1 = (__pyx_v_sesiones > (__pyx_v_max_achieved[0]));
+  if (__pyx_t_1) {
+
+    /* "backtracking.pyx":84
+ *     # Actualizar el mximo de sesiones alcanzado
+ *     if sesiones > max_achieved[0]:
+ *         max_achieved[0] = sesiones             # <<<<<<<<<<<<<<
+ * 
+ *     cdef int i
+*/
+    (__pyx_v_max_achieved[0]) = __pyx_v_sesiones;
+
+    /* "backtracking.pyx":83
+ * 
+ *     # Actualizar el mximo de sesiones alcanzado
+ *     if sesiones > max_achieved[0]:             # <<<<<<<<<<<<<<
+ *         max_achieved[0] = sesiones
+ * 
+*/
+  }
+
+  /* "backtracking.pyx":91
+ *     cdef int resultado
  * 
  *     for i in range(start_idx, len(candidatos)):             # <<<<<<<<<<<<<<
  *         slot = candidatos[i]
@@ -3409,14 +3429,14 @@ static int __pyx_f_12backtracking_backtrack_session(PyObject *__pyx_v_candidatos
 */
   if (unlikely(__pyx_v_candidatos == Py_None)) {
     PyErr_SetString(PyExc_TypeError, "object of type 'NoneType' has no len()");
-    __PYX_ERR(0, 76, __pyx_L1_error)
+    __PYX_ERR(0, 91, __pyx_L1_error)
   }
-  __pyx_t_3 = __Pyx_PyList_GET_SIZE(__pyx_v_candidatos); if (unlikely(__pyx_t_3 == ((Py_ssize_t)-1))) __PYX_ERR(0, 76, __pyx_L1_error)
+  __pyx_t_3 = __Pyx_PyList_GET_SIZE(__pyx_v_candidatos); if (unlikely(__pyx_t_3 == ((Py_ssize_t)-1))) __PYX_ERR(0, 91, __pyx_L1_error)
   __pyx_t_4 = __pyx_t_3;
   for (__pyx_t_5 = __pyx_v_start_idx; __pyx_t_5 < __pyx_t_4; __pyx_t_5+=1) {
     __pyx_v_i = __pyx_t_5;
 
-    /* "backtracking.pyx":77
+    /* "backtracking.pyx":92
  * 
  *     for i in range(start_idx, len(candidatos)):
  *         slot = candidatos[i]             # <<<<<<<<<<<<<<
@@ -3425,58 +3445,50 @@ static int __pyx_f_12backtracking_backtrack_session(PyObject *__pyx_v_candidatos
 */
     if (unlikely(__pyx_v_candidatos == Py_None)) {
       PyErr_SetString(PyExc_TypeError, "'NoneType' object is not subscriptable");
-      __PYX_ERR(0, 77, __pyx_L1_error)
+      __PYX_ERR(0, 92, __pyx_L1_error)
     }
-    __pyx_t_6 = __Pyx_GetItemInt_List(__pyx_v_candidatos, __pyx_v_i, int, 1, __Pyx_PyLong_From_int, 1, 1, 1, 1, __Pyx_ReferenceSharing_FunctionArgument); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 77, __pyx_L1_error)
+    __pyx_t_6 = __Pyx_GetItemInt_List(__pyx_v_candidatos, __pyx_v_i, int, 1, __Pyx_PyLong_From_int, 1, 1, 1, 1, __Pyx_ReferenceSharing_FunctionArgument); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 92, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_6);
-    if (!(likely(PyDict_CheckExact(__pyx_t_6))||((__pyx_t_6) == Py_None) || __Pyx_RaiseUnexpectedTypeError("dict", __pyx_t_6))) __PYX_ERR(0, 77, __pyx_L1_error)
+    if (!(likely(PyDict_CheckExact(__pyx_t_6))||((__pyx_t_6) == Py_None) || __Pyx_RaiseUnexpectedTypeError("dict", __pyx_t_6))) __PYX_ERR(0, 92, __pyx_L1_error)
     __Pyx_XDECREF_SET(__pyx_v_slot, ((PyObject*)__pyx_t_6));
     __pyx_t_6 = 0;
 
-    /* "backtracking.pyx":80
+    /* "backtracking.pyx":95
  * 
  *         has_conflict = check_conflicts(horario_actual, parcial, slot,
- *                                        sol['docenteId'], sol['grupoId'], sol['aulaId'])             # <<<<<<<<<<<<<<
+ *                                        sol['docenteId'], sol['grupoId'])             # <<<<<<<<<<<<<<
  * 
  *         if has_conflict:
 */
     if (unlikely(__pyx_v_sol == Py_None)) {
       PyErr_SetString(PyExc_TypeError, "'NoneType' object is not subscriptable");
-      __PYX_ERR(0, 80, __pyx_L1_error)
+      __PYX_ERR(0, 95, __pyx_L1_error)
     }
-    __pyx_t_6 = __Pyx_PyDict_GetItem(__pyx_v_sol, __pyx_mstate_global->__pyx_n_u_docenteId); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 80, __pyx_L1_error)
+    __pyx_t_6 = __Pyx_PyDict_GetItem(__pyx_v_sol, __pyx_mstate_global->__pyx_n_u_docenteId); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 95, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_6);
-    if (!(likely(PyUnicode_CheckExact(__pyx_t_6))||((__pyx_t_6) == Py_None) || __Pyx_RaiseUnexpectedTypeError("str", __pyx_t_6))) __PYX_ERR(0, 80, __pyx_L1_error)
+    if (!(likely(PyUnicode_CheckExact(__pyx_t_6))||((__pyx_t_6) == Py_None) || __Pyx_RaiseUnexpectedTypeError("str", __pyx_t_6))) __PYX_ERR(0, 95, __pyx_L1_error)
     if (unlikely(__pyx_v_sol == Py_None)) {
       PyErr_SetString(PyExc_TypeError, "'NoneType' object is not subscriptable");
-      __PYX_ERR(0, 80, __pyx_L1_error)
+      __PYX_ERR(0, 95, __pyx_L1_error)
     }
-    __pyx_t_7 = __Pyx_PyDict_GetItem(__pyx_v_sol, __pyx_mstate_global->__pyx_n_u_grupoId); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 80, __pyx_L1_error)
+    __pyx_t_7 = __Pyx_PyDict_GetItem(__pyx_v_sol, __pyx_mstate_global->__pyx_n_u_grupoId); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 95, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_7);
-    if (!(likely(PyUnicode_CheckExact(__pyx_t_7))||((__pyx_t_7) == Py_None) || __Pyx_RaiseUnexpectedTypeError("str", __pyx_t_7))) __PYX_ERR(0, 80, __pyx_L1_error)
-    if (unlikely(__pyx_v_sol == Py_None)) {
-      PyErr_SetString(PyExc_TypeError, "'NoneType' object is not subscriptable");
-      __PYX_ERR(0, 80, __pyx_L1_error)
-    }
-    __pyx_t_8 = __Pyx_PyDict_GetItem(__pyx_v_sol, __pyx_mstate_global->__pyx_n_u_aulaId); if (unlikely(!__pyx_t_8)) __PYX_ERR(0, 80, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_8);
-    if (!(likely(PyUnicode_CheckExact(__pyx_t_8))||((__pyx_t_8) == Py_None) || __Pyx_RaiseUnexpectedTypeError("str", __pyx_t_8))) __PYX_ERR(0, 80, __pyx_L1_error)
+    if (!(likely(PyUnicode_CheckExact(__pyx_t_7))||((__pyx_t_7) == Py_None) || __Pyx_RaiseUnexpectedTypeError("str", __pyx_t_7))) __PYX_ERR(0, 95, __pyx_L1_error)
 
-    /* "backtracking.pyx":79
+    /* "backtracking.pyx":94
  *         slot = candidatos[i]
  * 
  *         has_conflict = check_conflicts(horario_actual, parcial, slot,             # <<<<<<<<<<<<<<
- *                                        sol['docenteId'], sol['grupoId'], sol['aulaId'])
+ *                                        sol['docenteId'], sol['grupoId'])
  * 
 */
-    __pyx_t_1 = __pyx_f_12backtracking_check_conflicts(__pyx_v_horario_actual, __pyx_v_parcial, __pyx_v_slot, ((PyObject*)__pyx_t_6), ((PyObject*)__pyx_t_7), ((PyObject*)__pyx_t_8)); if (unlikely(__pyx_t_1 == ((int)-1) && PyErr_Occurred())) __PYX_ERR(0, 79, __pyx_L1_error)
+    __pyx_t_1 = __pyx_f_12backtracking_check_conflicts(__pyx_v_horario_actual, __pyx_v_parcial, __pyx_v_slot, ((PyObject*)__pyx_t_6), ((PyObject*)__pyx_t_7)); if (unlikely(__pyx_t_1 == ((int)-1) && PyErr_Occurred())) __PYX_ERR(0, 94, __pyx_L1_error)
     __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
     __Pyx_DECREF(__pyx_t_7); __pyx_t_7 = 0;
-    __Pyx_DECREF(__pyx_t_8); __pyx_t_8 = 0;
     __pyx_v_has_conflict = __pyx_t_1;
 
-    /* "backtracking.pyx":82
- *                                        sol['docenteId'], sol['grupoId'], sol['aulaId'])
+    /* "backtracking.pyx":97
+ *                                        sol['docenteId'], sol['grupoId'])
  * 
  *         if has_conflict:             # <<<<<<<<<<<<<<
  *             continue
@@ -3484,17 +3496,17 @@ static int __pyx_f_12backtracking_backtrack_session(PyObject *__pyx_v_candidatos
 */
     if (__pyx_v_has_conflict) {
 
-      /* "backtracking.pyx":83
+      /* "backtracking.pyx":98
  * 
  *         if has_conflict:
  *             continue             # <<<<<<<<<<<<<<
  * 
  *         session = {
 */
-      goto __pyx_L4_continue;
+      goto __pyx_L5_continue;
 
-      /* "backtracking.pyx":82
- *                                        sol['docenteId'], sol['grupoId'], sol['aulaId'])
+      /* "backtracking.pyx":97
+ *                                        sol['docenteId'], sol['grupoId'])
  * 
  *         if has_conflict:             # <<<<<<<<<<<<<<
  *             continue
@@ -3502,34 +3514,34 @@ static int __pyx_f_12backtracking_backtrack_session(PyObject *__pyx_v_candidatos
 */
     }
 
-    /* "backtracking.pyx":86
+    /* "backtracking.pyx":101
  * 
  *         session = {
  *             'id': f"session-{len(horario_actual) + len(parcial)}",             # <<<<<<<<<<<<<<
  *             'solicitudId': sol['id'],
  *             'grupoId': sol['grupoId'],
 */
-    __pyx_t_8 = __Pyx_PyDict_NewPresized(8); if (unlikely(!__pyx_t_8)) __PYX_ERR(0, 86, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_8);
+    __pyx_t_7 = __Pyx_PyDict_NewPresized(7); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 101, __pyx_L1_error)
+    __Pyx_GOTREF(__pyx_t_7);
     if (unlikely(__pyx_v_horario_actual == Py_None)) {
       PyErr_SetString(PyExc_TypeError, "object of type 'NoneType' has no len()");
-      __PYX_ERR(0, 86, __pyx_L1_error)
+      __PYX_ERR(0, 101, __pyx_L1_error)
     }
-    __pyx_t_9 = __Pyx_PyList_GET_SIZE(__pyx_v_horario_actual); if (unlikely(__pyx_t_9 == ((Py_ssize_t)-1))) __PYX_ERR(0, 86, __pyx_L1_error)
+    __pyx_t_8 = __Pyx_PyList_GET_SIZE(__pyx_v_horario_actual); if (unlikely(__pyx_t_8 == ((Py_ssize_t)-1))) __PYX_ERR(0, 101, __pyx_L1_error)
     if (unlikely(__pyx_v_parcial == Py_None)) {
       PyErr_SetString(PyExc_TypeError, "object of type 'NoneType' has no len()");
-      __PYX_ERR(0, 86, __pyx_L1_error)
+      __PYX_ERR(0, 101, __pyx_L1_error)
     }
-    __pyx_t_10 = __Pyx_PyList_GET_SIZE(__pyx_v_parcial); if (unlikely(__pyx_t_10 == ((Py_ssize_t)-1))) __PYX_ERR(0, 86, __pyx_L1_error)
-    __pyx_t_7 = __Pyx_PyUnicode_From_Py_ssize_t((__pyx_t_9 + __pyx_t_10), 0, ' ', 'd'); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 86, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_7);
-    __pyx_t_6 = __Pyx_PyUnicode_Concat(__pyx_mstate_global->__pyx_kp_u_session, __pyx_t_7); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 86, __pyx_L1_error)
+    __pyx_t_9 = __Pyx_PyList_GET_SIZE(__pyx_v_parcial); if (unlikely(__pyx_t_9 == ((Py_ssize_t)-1))) __PYX_ERR(0, 101, __pyx_L1_error)
+    __pyx_t_6 = __Pyx_PyUnicode_From_Py_ssize_t((__pyx_t_8 + __pyx_t_9), 0, ' ', 'd'); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 101, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_6);
-    __Pyx_DECREF(__pyx_t_7); __pyx_t_7 = 0;
-    if (PyDict_SetItem(__pyx_t_8, __pyx_mstate_global->__pyx_n_u_id, __pyx_t_6) < (0)) __PYX_ERR(0, 86, __pyx_L1_error)
+    __pyx_t_10 = __Pyx_PyUnicode_Concat(__pyx_mstate_global->__pyx_kp_u_session, __pyx_t_6); if (unlikely(!__pyx_t_10)) __PYX_ERR(0, 101, __pyx_L1_error)
+    __Pyx_GOTREF(__pyx_t_10);
     __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
+    if (PyDict_SetItem(__pyx_t_7, __pyx_mstate_global->__pyx_n_u_id, __pyx_t_10) < (0)) __PYX_ERR(0, 101, __pyx_L1_error)
+    __Pyx_DECREF(__pyx_t_10); __pyx_t_10 = 0;
 
-    /* "backtracking.pyx":87
+    /* "backtracking.pyx":102
  *         session = {
  *             'id': f"session-{len(horario_actual) + len(parcial)}",
  *             'solicitudId': sol['id'],             # <<<<<<<<<<<<<<
@@ -3538,14 +3550,14 @@ static int __pyx_f_12backtracking_backtrack_session(PyObject *__pyx_v_candidatos
 */
     if (unlikely(__pyx_v_sol == Py_None)) {
       PyErr_SetString(PyExc_TypeError, "'NoneType' object is not subscriptable");
-      __PYX_ERR(0, 87, __pyx_L1_error)
+      __PYX_ERR(0, 102, __pyx_L1_error)
     }
-    __pyx_t_6 = __Pyx_PyDict_GetItem(__pyx_v_sol, __pyx_mstate_global->__pyx_n_u_id); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 87, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_6);
-    if (PyDict_SetItem(__pyx_t_8, __pyx_mstate_global->__pyx_n_u_solicitudId, __pyx_t_6) < (0)) __PYX_ERR(0, 86, __pyx_L1_error)
-    __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
+    __pyx_t_10 = __Pyx_PyDict_GetItem(__pyx_v_sol, __pyx_mstate_global->__pyx_n_u_id); if (unlikely(!__pyx_t_10)) __PYX_ERR(0, 102, __pyx_L1_error)
+    __Pyx_GOTREF(__pyx_t_10);
+    if (PyDict_SetItem(__pyx_t_7, __pyx_mstate_global->__pyx_n_u_solicitudId, __pyx_t_10) < (0)) __PYX_ERR(0, 101, __pyx_L1_error)
+    __Pyx_DECREF(__pyx_t_10); __pyx_t_10 = 0;
 
-    /* "backtracking.pyx":88
+    /* "backtracking.pyx":103
  *             'id': f"session-{len(horario_actual) + len(parcial)}",
  *             'solicitudId': sol['id'],
  *             'grupoId': sol['grupoId'],             # <<<<<<<<<<<<<<
@@ -3554,79 +3566,63 @@ static int __pyx_f_12backtracking_backtrack_session(PyObject *__pyx_v_candidatos
 */
     if (unlikely(__pyx_v_sol == Py_None)) {
       PyErr_SetString(PyExc_TypeError, "'NoneType' object is not subscriptable");
-      __PYX_ERR(0, 88, __pyx_L1_error)
+      __PYX_ERR(0, 103, __pyx_L1_error)
     }
-    __pyx_t_6 = __Pyx_PyDict_GetItem(__pyx_v_sol, __pyx_mstate_global->__pyx_n_u_grupoId); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 88, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_6);
-    if (PyDict_SetItem(__pyx_t_8, __pyx_mstate_global->__pyx_n_u_grupoId, __pyx_t_6) < (0)) __PYX_ERR(0, 86, __pyx_L1_error)
-    __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
+    __pyx_t_10 = __Pyx_PyDict_GetItem(__pyx_v_sol, __pyx_mstate_global->__pyx_n_u_grupoId); if (unlikely(!__pyx_t_10)) __PYX_ERR(0, 103, __pyx_L1_error)
+    __Pyx_GOTREF(__pyx_t_10);
+    if (PyDict_SetItem(__pyx_t_7, __pyx_mstate_global->__pyx_n_u_grupoId, __pyx_t_10) < (0)) __PYX_ERR(0, 101, __pyx_L1_error)
+    __Pyx_DECREF(__pyx_t_10); __pyx_t_10 = 0;
 
-    /* "backtracking.pyx":89
+    /* "backtracking.pyx":104
  *             'solicitudId': sol['id'],
  *             'grupoId': sol['grupoId'],
  *             'materiaId': sol['materiaId'],             # <<<<<<<<<<<<<<
  *             'docenteId': sol['docenteId'],
- *             'aulaId': sol['aulaId'],
-*/
-    if (unlikely(__pyx_v_sol == Py_None)) {
-      PyErr_SetString(PyExc_TypeError, "'NoneType' object is not subscriptable");
-      __PYX_ERR(0, 89, __pyx_L1_error)
-    }
-    __pyx_t_6 = __Pyx_PyDict_GetItem(__pyx_v_sol, __pyx_mstate_global->__pyx_n_u_materiaId); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 89, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_6);
-    if (PyDict_SetItem(__pyx_t_8, __pyx_mstate_global->__pyx_n_u_materiaId, __pyx_t_6) < (0)) __PYX_ERR(0, 86, __pyx_L1_error)
-    __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
-
-    /* "backtracking.pyx":90
- *             'grupoId': sol['grupoId'],
- *             'materiaId': sol['materiaId'],
- *             'docenteId': sol['docenteId'],             # <<<<<<<<<<<<<<
- *             'aulaId': sol['aulaId'],
  *             'day_idx': slot['day_idx'],
 */
     if (unlikely(__pyx_v_sol == Py_None)) {
       PyErr_SetString(PyExc_TypeError, "'NoneType' object is not subscriptable");
-      __PYX_ERR(0, 90, __pyx_L1_error)
+      __PYX_ERR(0, 104, __pyx_L1_error)
     }
-    __pyx_t_6 = __Pyx_PyDict_GetItem(__pyx_v_sol, __pyx_mstate_global->__pyx_n_u_docenteId); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 90, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_6);
-    if (PyDict_SetItem(__pyx_t_8, __pyx_mstate_global->__pyx_n_u_docenteId, __pyx_t_6) < (0)) __PYX_ERR(0, 86, __pyx_L1_error)
-    __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
+    __pyx_t_10 = __Pyx_PyDict_GetItem(__pyx_v_sol, __pyx_mstate_global->__pyx_n_u_materiaId); if (unlikely(!__pyx_t_10)) __PYX_ERR(0, 104, __pyx_L1_error)
+    __Pyx_GOTREF(__pyx_t_10);
+    if (PyDict_SetItem(__pyx_t_7, __pyx_mstate_global->__pyx_n_u_materiaId, __pyx_t_10) < (0)) __PYX_ERR(0, 101, __pyx_L1_error)
+    __Pyx_DECREF(__pyx_t_10); __pyx_t_10 = 0;
 
-    /* "backtracking.pyx":91
+    /* "backtracking.pyx":105
+ *             'grupoId': sol['grupoId'],
  *             'materiaId': sol['materiaId'],
- *             'docenteId': sol['docenteId'],
- *             'aulaId': sol['aulaId'],             # <<<<<<<<<<<<<<
+ *             'docenteId': sol['docenteId'],             # <<<<<<<<<<<<<<
  *             'day_idx': slot['day_idx'],
  *             'hour': slot['hour']
 */
     if (unlikely(__pyx_v_sol == Py_None)) {
       PyErr_SetString(PyExc_TypeError, "'NoneType' object is not subscriptable");
-      __PYX_ERR(0, 91, __pyx_L1_error)
+      __PYX_ERR(0, 105, __pyx_L1_error)
     }
-    __pyx_t_6 = __Pyx_PyDict_GetItem(__pyx_v_sol, __pyx_mstate_global->__pyx_n_u_aulaId); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 91, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_6);
-    if (PyDict_SetItem(__pyx_t_8, __pyx_mstate_global->__pyx_n_u_aulaId, __pyx_t_6) < (0)) __PYX_ERR(0, 86, __pyx_L1_error)
-    __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
+    __pyx_t_10 = __Pyx_PyDict_GetItem(__pyx_v_sol, __pyx_mstate_global->__pyx_n_u_docenteId); if (unlikely(!__pyx_t_10)) __PYX_ERR(0, 105, __pyx_L1_error)
+    __Pyx_GOTREF(__pyx_t_10);
+    if (PyDict_SetItem(__pyx_t_7, __pyx_mstate_global->__pyx_n_u_docenteId, __pyx_t_10) < (0)) __PYX_ERR(0, 101, __pyx_L1_error)
+    __Pyx_DECREF(__pyx_t_10); __pyx_t_10 = 0;
 
-    /* "backtracking.pyx":92
+    /* "backtracking.pyx":106
+ *             'materiaId': sol['materiaId'],
  *             'docenteId': sol['docenteId'],
- *             'aulaId': sol['aulaId'],
  *             'day_idx': slot['day_idx'],             # <<<<<<<<<<<<<<
  *             'hour': slot['hour']
  *         }
 */
     if (unlikely(__pyx_v_slot == Py_None)) {
       PyErr_SetString(PyExc_TypeError, "'NoneType' object is not subscriptable");
-      __PYX_ERR(0, 92, __pyx_L1_error)
+      __PYX_ERR(0, 106, __pyx_L1_error)
     }
-    __pyx_t_6 = __Pyx_PyDict_GetItem(__pyx_v_slot, __pyx_mstate_global->__pyx_n_u_day_idx); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 92, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_6);
-    if (PyDict_SetItem(__pyx_t_8, __pyx_mstate_global->__pyx_n_u_day_idx, __pyx_t_6) < (0)) __PYX_ERR(0, 86, __pyx_L1_error)
-    __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
+    __pyx_t_10 = __Pyx_PyDict_GetItem(__pyx_v_slot, __pyx_mstate_global->__pyx_n_u_day_idx); if (unlikely(!__pyx_t_10)) __PYX_ERR(0, 106, __pyx_L1_error)
+    __Pyx_GOTREF(__pyx_t_10);
+    if (PyDict_SetItem(__pyx_t_7, __pyx_mstate_global->__pyx_n_u_day_idx, __pyx_t_10) < (0)) __PYX_ERR(0, 101, __pyx_L1_error)
+    __Pyx_DECREF(__pyx_t_10); __pyx_t_10 = 0;
 
-    /* "backtracking.pyx":93
- *             'aulaId': sol['aulaId'],
+    /* "backtracking.pyx":107
+ *             'docenteId': sol['docenteId'],
  *             'day_idx': slot['day_idx'],
  *             'hour': slot['hour']             # <<<<<<<<<<<<<<
  *         }
@@ -3634,97 +3630,170 @@ static int __pyx_f_12backtracking_backtrack_session(PyObject *__pyx_v_candidatos
 */
     if (unlikely(__pyx_v_slot == Py_None)) {
       PyErr_SetString(PyExc_TypeError, "'NoneType' object is not subscriptable");
-      __PYX_ERR(0, 93, __pyx_L1_error)
+      __PYX_ERR(0, 107, __pyx_L1_error)
     }
-    __pyx_t_6 = __Pyx_PyDict_GetItem(__pyx_v_slot, __pyx_mstate_global->__pyx_n_u_hour); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 93, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_6);
-    if (PyDict_SetItem(__pyx_t_8, __pyx_mstate_global->__pyx_n_u_hour, __pyx_t_6) < (0)) __PYX_ERR(0, 86, __pyx_L1_error)
-    __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
-    __Pyx_XDECREF_SET(__pyx_v_session, ((PyObject*)__pyx_t_8));
-    __pyx_t_8 = 0;
+    __pyx_t_10 = __Pyx_PyDict_GetItem(__pyx_v_slot, __pyx_mstate_global->__pyx_n_u_hour); if (unlikely(!__pyx_t_10)) __PYX_ERR(0, 107, __pyx_L1_error)
+    __Pyx_GOTREF(__pyx_t_10);
+    if (PyDict_SetItem(__pyx_t_7, __pyx_mstate_global->__pyx_n_u_hour, __pyx_t_10) < (0)) __PYX_ERR(0, 101, __pyx_L1_error)
+    __Pyx_DECREF(__pyx_t_10); __pyx_t_10 = 0;
+    __Pyx_XDECREF_SET(__pyx_v_session, ((PyObject*)__pyx_t_7));
+    __pyx_t_7 = 0;
 
-    /* "backtracking.pyx":96
+    /* "backtracking.pyx":110
  *         }
  * 
  *         parcial.append(session)             # <<<<<<<<<<<<<<
  * 
- *         if backtrack_session(candidatos, i + 1, sesiones + 1, horas_requeridas,
+ *         resultado = backtrack_session(candidatos, i + 1, sesiones + 1, horas_requeridas,
 */
     if (unlikely(__pyx_v_parcial == Py_None)) {
       PyErr_Format(PyExc_AttributeError, "'NoneType' object has no attribute '%.30s'", "append");
-      __PYX_ERR(0, 96, __pyx_L1_error)
+      __PYX_ERR(0, 110, __pyx_L1_error)
     }
-    __pyx_t_2 = __Pyx_PyList_Append(__pyx_v_parcial, __pyx_v_session); if (unlikely(__pyx_t_2 == ((int)-1))) __PYX_ERR(0, 96, __pyx_L1_error)
+    __pyx_t_2 = __Pyx_PyList_Append(__pyx_v_parcial, __pyx_v_session); if (unlikely(__pyx_t_2 == ((int)-1))) __PYX_ERR(0, 110, __pyx_L1_error)
 
-    /* "backtracking.pyx":98
+    /* "backtracking.pyx":112
  *         parcial.append(session)
  * 
- *         if backtrack_session(candidatos, i + 1, sesiones + 1, horas_requeridas,             # <<<<<<<<<<<<<<
- *                            horario_actual, parcial, sol, result_count):
- *             return True
+ *         resultado = backtrack_session(candidatos, i + 1, sesiones + 1, horas_requeridas,             # <<<<<<<<<<<<<<
+ *                                       horario_actual, parcial, sol, max_achieved)
+ * 
 */
-    __pyx_t_1 = __pyx_f_12backtracking_backtrack_session(__pyx_v_candidatos, (__pyx_v_i + 1), (__pyx_v_sesiones + 1), __pyx_v_horas_requeridas, __pyx_v_horario_actual, __pyx_v_parcial, __pyx_v_sol, __pyx_v_result_count); if (unlikely(__pyx_t_1 == ((int)-1) && PyErr_Occurred())) __PYX_ERR(0, 98, __pyx_L1_error)
+    __pyx_t_11 = __pyx_f_12backtracking_backtrack_session(__pyx_v_candidatos, (__pyx_v_i + 1), (__pyx_v_sesiones + 1), __pyx_v_horas_requeridas, __pyx_v_horario_actual, __pyx_v_parcial, __pyx_v_sol, __pyx_v_max_achieved); if (unlikely(__pyx_t_11 == ((int)-1) && PyErr_Occurred())) __PYX_ERR(0, 112, __pyx_L1_error)
+    __pyx_v_resultado = __pyx_t_11;
+
+    /* "backtracking.pyx":115
+ *                                       horario_actual, parcial, sol, max_achieved)
+ * 
+ *         if resultado > 0:             # <<<<<<<<<<<<<<
+ *             return resultado
+ * 
+*/
+    __pyx_t_1 = (__pyx_v_resultado > 0);
     if (__pyx_t_1) {
 
-      /* "backtracking.pyx":100
- *         if backtrack_session(candidatos, i + 1, sesiones + 1, horas_requeridas,
- *                            horario_actual, parcial, sol, result_count):
- *             return True             # <<<<<<<<<<<<<<
+      /* "backtracking.pyx":116
+ * 
+ *         if resultado > 0:
+ *             return resultado             # <<<<<<<<<<<<<<
  * 
  *         parcial.pop()
 */
-      __pyx_r = 1;
+      __pyx_r = __pyx_v_resultado;
       goto __pyx_L0;
 
-      /* "backtracking.pyx":98
- *         parcial.append(session)
+      /* "backtracking.pyx":115
+ *                                       horario_actual, parcial, sol, max_achieved)
  * 
- *         if backtrack_session(candidatos, i + 1, sesiones + 1, horas_requeridas,             # <<<<<<<<<<<<<<
- *                            horario_actual, parcial, sol, result_count):
- *             return True
+ *         if resultado > 0:             # <<<<<<<<<<<<<<
+ *             return resultado
+ * 
 */
     }
 
-    /* "backtracking.pyx":102
- *             return True
+    /* "backtracking.pyx":118
+ *             return resultado
  * 
  *         parcial.pop()             # <<<<<<<<<<<<<<
  * 
- *     return False
+ *     # Si no pudimos completar todas las horas pero logramos al menos 30%, aceptar solucin parcial
 */
     if (unlikely(__pyx_v_parcial == Py_None)) {
       PyErr_Format(PyExc_AttributeError, "'NoneType' object has no attribute '%.30s'", "pop");
-      __PYX_ERR(0, 102, __pyx_L1_error)
+      __PYX_ERR(0, 118, __pyx_L1_error)
     }
-    __pyx_t_8 = __Pyx_PyList_Pop(__pyx_v_parcial); if (unlikely(!__pyx_t_8)) __PYX_ERR(0, 102, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_8);
-    __Pyx_DECREF(__pyx_t_8); __pyx_t_8 = 0;
-    __pyx_L4_continue:;
+    __pyx_t_7 = __Pyx_PyList_Pop(__pyx_v_parcial); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 118, __pyx_L1_error)
+    __Pyx_GOTREF(__pyx_t_7);
+    __Pyx_DECREF(__pyx_t_7); __pyx_t_7 = 0;
+    __pyx_L5_continue:;
   }
 
-  /* "backtracking.pyx":104
- *         parcial.pop()
+  /* "backtracking.pyx":121
  * 
- *     return False             # <<<<<<<<<<<<<<
+ *     # Si no pudimos completar todas las horas pero logramos al menos 30%, aceptar solucin parcial
+ *     if sesiones >= int(horas_requeridas * 0.3) and sesiones > 0:             # <<<<<<<<<<<<<<
+ *         horario_actual.extend(parcial)
+ *         return len(parcial)
+*/
+  __pyx_t_7 = __Pyx_PyLong_From_int(__pyx_v_sesiones); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 121, __pyx_L1_error)
+  __Pyx_GOTREF(__pyx_t_7);
+  __pyx_t_10 = PyLong_FromDouble((__pyx_v_horas_requeridas * 0.3)); if (unlikely(!__pyx_t_10)) __PYX_ERR(0, 121, __pyx_L1_error)
+  __Pyx_GOTREF(__pyx_t_10);
+  __pyx_t_6 = PyObject_RichCompare(__pyx_t_7, __pyx_t_10, Py_GE); __Pyx_XGOTREF(__pyx_t_6); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 121, __pyx_L1_error)
+  __Pyx_DECREF(__pyx_t_7); __pyx_t_7 = 0;
+  __Pyx_DECREF(__pyx_t_10); __pyx_t_10 = 0;
+  __pyx_t_12 = __Pyx_PyObject_IsTrue(__pyx_t_6); if (unlikely((__pyx_t_12 < 0))) __PYX_ERR(0, 121, __pyx_L1_error)
+  __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
+  if (__pyx_t_12) {
+  } else {
+    __pyx_t_1 = __pyx_t_12;
+    goto __pyx_L10_bool_binop_done;
+  }
+  __pyx_t_12 = (__pyx_v_sesiones > 0);
+  __pyx_t_1 = __pyx_t_12;
+  __pyx_L10_bool_binop_done:;
+  if (__pyx_t_1) {
+
+    /* "backtracking.pyx":122
+ *     # Si no pudimos completar todas las horas pero logramos al menos 30%, aceptar solucin parcial
+ *     if sesiones >= int(horas_requeridas * 0.3) and sesiones > 0:
+ *         horario_actual.extend(parcial)             # <<<<<<<<<<<<<<
+ *         return len(parcial)
  * 
- * cdef bint try_assign(int index, list solicitudes, list horario_actual,
+*/
+    if (unlikely(__pyx_v_horario_actual == Py_None)) {
+      PyErr_Format(PyExc_AttributeError, "'NoneType' object has no attribute '%.30s'", "extend");
+      __PYX_ERR(0, 122, __pyx_L1_error)
+    }
+    __pyx_t_2 = __Pyx_PyList_Extend(__pyx_v_horario_actual, __pyx_v_parcial); if (unlikely(__pyx_t_2 == ((int)-1))) __PYX_ERR(0, 122, __pyx_L1_error)
+
+    /* "backtracking.pyx":123
+ *     if sesiones >= int(horas_requeridas * 0.3) and sesiones > 0:
+ *         horario_actual.extend(parcial)
+ *         return len(parcial)             # <<<<<<<<<<<<<<
+ * 
+ *     return 0
+*/
+    if (unlikely(__pyx_v_parcial == Py_None)) {
+      PyErr_SetString(PyExc_TypeError, "object of type 'NoneType' has no len()");
+      __PYX_ERR(0, 123, __pyx_L1_error)
+    }
+    __pyx_t_3 = __Pyx_PyList_GET_SIZE(__pyx_v_parcial); if (unlikely(__pyx_t_3 == ((Py_ssize_t)-1))) __PYX_ERR(0, 123, __pyx_L1_error)
+    __pyx_r = __pyx_t_3;
+    goto __pyx_L0;
+
+    /* "backtracking.pyx":121
+ * 
+ *     # Si no pudimos completar todas las horas pero logramos al menos 30%, aceptar solucin parcial
+ *     if sesiones >= int(horas_requeridas * 0.3) and sesiones > 0:             # <<<<<<<<<<<<<<
+ *         horario_actual.extend(parcial)
+ *         return len(parcial)
+*/
+  }
+
+  /* "backtracking.pyx":125
+ *         return len(parcial)
+ * 
+ *     return 0             # <<<<<<<<<<<<<<
+ * 
+ * cdef void try_assign(int index, list solicitudes, list horario_actual,
 */
   __pyx_r = 0;
   goto __pyx_L0;
 
-  /* "backtracking.pyx":65
+  /* "backtracking.pyx":72
  *     return False
  * 
- * cdef bint backtrack_session(list candidatos, int start_idx, int sesiones, int horas_requeridas,             # <<<<<<<<<<<<<<
- *                             list horario_actual, list parcial, dict sol, int* result_count):
- *     if sesiones == horas_requeridas:
+ * cdef int backtrack_session(list candidatos, int start_idx, int sesiones, int horas_requeridas,             # <<<<<<<<<<<<<<
+ *                             list horario_actual, list parcial, dict sol, int* max_achieved):
+ *     """
 */
 
   /* function exit code */
   __pyx_L1_error:;
   __Pyx_XDECREF(__pyx_t_6);
   __Pyx_XDECREF(__pyx_t_7);
-  __Pyx_XDECREF(__pyx_t_8);
+  __Pyx_XDECREF(__pyx_t_10);
   __Pyx_AddTraceback("backtracking.backtrack_session", __pyx_clineno, __pyx_lineno, __pyx_filename);
   __pyx_r = -1;
   __pyx_L0:;
@@ -3734,15 +3803,139 @@ static int __pyx_f_12backtracking_backtrack_session(PyObject *__pyx_v_candidatos
   return __pyx_r;
 }
 
-/* "backtracking.pyx":106
- *     return False
+/* "backtracking.pyx":173
+ *     import random
+ *     # Ordenar por prioridad primero, luego aleatorizar dentro de cada prioridad
+ *     candidatos.sort(key=lambda x: x.get('priority', 999))             # <<<<<<<<<<<<<<
  * 
- * cdef bint try_assign(int index, list solicitudes, list horario_actual,             # <<<<<<<<<<<<<<
- *                      dict docentes_map, dict grupos_map, list days_names):
- *     if index >= len(solicitudes):
+ *     cdef list parcial = []
 */
 
-static int __pyx_f_12backtracking_try_assign(int __pyx_v_index, PyObject *__pyx_v_solicitudes, PyObject *__pyx_v_horario_actual, PyObject *__pyx_v_docentes_map, PyObject *__pyx_v_grupos_map, PyObject *__pyx_v_days_names) {
+/* Python wrapper */
+static PyObject *__pyx_pw_12backtracking_10try_assign_lambda(PyObject *__pyx_self, 
+#if CYTHON_METH_FASTCALL
+PyObject *const *__pyx_args, Py_ssize_t __pyx_nargs, PyObject *__pyx_kwds
+#else
+PyObject *__pyx_args, PyObject *__pyx_kwds
+#endif
+); /*proto*/
+static PyMethodDef __pyx_mdef_12backtracking_10try_assign_lambda = {"lambda", (PyCFunction)(void(*)(void))(__Pyx_PyCFunction_FastCallWithKeywords)__pyx_pw_12backtracking_10try_assign_lambda, __Pyx_METH_FASTCALL|METH_KEYWORDS, 0};
+static PyObject *__pyx_pw_12backtracking_10try_assign_lambda(PyObject *__pyx_self, 
+#if CYTHON_METH_FASTCALL
+PyObject *const *__pyx_args, Py_ssize_t __pyx_nargs, PyObject *__pyx_kwds
+#else
+PyObject *__pyx_args, PyObject *__pyx_kwds
+#endif
+) {
+  PyObject *__pyx_v_x = 0;
+  #if !CYTHON_METH_FASTCALL
+  CYTHON_UNUSED Py_ssize_t __pyx_nargs;
+  #endif
+  CYTHON_UNUSED PyObject *const *__pyx_kwvalues;
+  PyObject* values[1] = {0};
+  int __pyx_lineno = 0;
+  const char *__pyx_filename = NULL;
+  int __pyx_clineno = 0;
+  PyObject *__pyx_r = 0;
+  __Pyx_RefNannyDeclarations
+  __Pyx_RefNannySetupContext("lambda (wrapper)", 0);
+  #if !CYTHON_METH_FASTCALL
+  #if CYTHON_ASSUME_SAFE_SIZE
+  __pyx_nargs = PyTuple_GET_SIZE(__pyx_args);
+  #else
+  __pyx_nargs = PyTuple_Size(__pyx_args); if (unlikely(__pyx_nargs < 0)) return NULL;
+  #endif
+  #endif
+  __pyx_kwvalues = __Pyx_KwValues_FASTCALL(__pyx_args, __pyx_nargs);
+  {
+    PyObject ** const __pyx_pyargnames[] = {&__pyx_mstate_global->__pyx_n_u_x,0};
+    const Py_ssize_t __pyx_kwds_len = (__pyx_kwds) ? __Pyx_NumKwargs_FASTCALL(__pyx_kwds) : 0;
+    if (unlikely(__pyx_kwds_len) < 0) __PYX_ERR(0, 173, __pyx_L3_error)
+    if (__pyx_kwds_len > 0) {
+      switch (__pyx_nargs) {
+        case  1:
+        values[0] = __Pyx_ArgRef_FASTCALL(__pyx_args, 0);
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 173, __pyx_L3_error)
+        CYTHON_FALLTHROUGH;
+        case  0: break;
+        default: goto __pyx_L5_argtuple_error;
+      }
+      const Py_ssize_t kwd_pos_args = __pyx_nargs;
+      if (__Pyx_ParseKeywords(__pyx_kwds, __pyx_kwvalues, __pyx_pyargnames, 0, values, kwd_pos_args, __pyx_kwds_len, "lambda", 0) < (0)) __PYX_ERR(0, 173, __pyx_L3_error)
+      for (Py_ssize_t i = __pyx_nargs; i < 1; i++) {
+        if (unlikely(!values[i])) { __Pyx_RaiseArgtupleInvalid("lambda", 1, 1, 1, i); __PYX_ERR(0, 173, __pyx_L3_error) }
+      }
+    } else if (unlikely(__pyx_nargs != 1)) {
+      goto __pyx_L5_argtuple_error;
+    } else {
+      values[0] = __Pyx_ArgRef_FASTCALL(__pyx_args, 0);
+      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 173, __pyx_L3_error)
+    }
+    __pyx_v_x = values[0];
+  }
+  goto __pyx_L6_skip;
+  __pyx_L5_argtuple_error:;
+  __Pyx_RaiseArgtupleInvalid("lambda", 1, 1, 1, __pyx_nargs); __PYX_ERR(0, 173, __pyx_L3_error)
+  __pyx_L6_skip:;
+  goto __pyx_L4_argument_unpacking_done;
+  __pyx_L3_error:;
+  for (Py_ssize_t __pyx_temp=0; __pyx_temp < (Py_ssize_t)(sizeof(values)/sizeof(values[0])); ++__pyx_temp) {
+    Py_XDECREF(values[__pyx_temp]);
+  }
+  __Pyx_AddTraceback("backtracking.try_assign.lambda", __pyx_clineno, __pyx_lineno, __pyx_filename);
+  __Pyx_RefNannyFinishContext();
+  return NULL;
+  __pyx_L4_argument_unpacking_done:;
+  __pyx_r = __pyx_lambda_funcdef_lambda(__pyx_self, __pyx_v_x);
+
+  /* function exit code */
+  for (Py_ssize_t __pyx_temp=0; __pyx_temp < (Py_ssize_t)(sizeof(values)/sizeof(values[0])); ++__pyx_temp) {
+    Py_XDECREF(values[__pyx_temp]);
+  }
+  __Pyx_RefNannyFinishContext();
+  return __pyx_r;
+}
+
+static PyObject *__pyx_lambda_funcdef_lambda(CYTHON_UNUSED PyObject *__pyx_self, PyObject *__pyx_v_x) {
+  PyObject *__pyx_r = NULL;
+  __Pyx_RefNannyDeclarations
+  PyObject *__pyx_t_1 = NULL;
+  PyObject *__pyx_t_2 = NULL;
+  int __pyx_lineno = 0;
+  const char *__pyx_filename = NULL;
+  int __pyx_clineno = 0;
+  __Pyx_RefNannySetupContext("lambda", 0);
+  __Pyx_XDECREF(__pyx_r);
+  __pyx_t_1 = __Pyx_PyObject_GetAttrStr(__pyx_v_x, __pyx_mstate_global->__pyx_n_u_get); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 173, __pyx_L1_error)
+  __Pyx_GOTREF(__pyx_t_1);
+  __pyx_t_2 = __Pyx_PyObject_Call(__pyx_t_1, __pyx_mstate_global->__pyx_tuple[0], NULL); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 173, __pyx_L1_error)
+  __Pyx_GOTREF(__pyx_t_2);
+  __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
+  __pyx_r = __pyx_t_2;
+  __pyx_t_2 = 0;
+  goto __pyx_L0;
+
+  /* function exit code */
+  __pyx_L1_error:;
+  __Pyx_XDECREF(__pyx_t_1);
+  __Pyx_XDECREF(__pyx_t_2);
+  __Pyx_AddTraceback("backtracking.try_assign.lambda", __pyx_clineno, __pyx_lineno, __pyx_filename);
+  __pyx_r = NULL;
+  __pyx_L0:;
+  __Pyx_XGIVEREF(__pyx_r);
+  __Pyx_RefNannyFinishContext();
+  return __pyx_r;
+}
+
+/* "backtracking.pyx":127
+ *     return 0
+ * 
+ * cdef void try_assign(int index, list solicitudes, list horario_actual,             # <<<<<<<<<<<<<<
+ *                      dict docentes_map, dict grupos_map, list days_names, int* total_assigned, int* total_required):
+ *     """
+*/
+
+static void __pyx_f_12backtracking_try_assign(int __pyx_v_index, PyObject *__pyx_v_solicitudes, PyObject *__pyx_v_horario_actual, PyObject *__pyx_v_docentes_map, PyObject *__pyx_v_grupos_map, PyObject *__pyx_v_days_names, int *__pyx_v_total_assigned, int *__pyx_v_total_required) {
   PyObject *__pyx_v_sol = 0;
   PyObject *__pyx_v_docente = 0;
   PyObject *__pyx_v_grupo = 0;
@@ -3750,526 +3943,673 @@ static int __pyx_f_12backtracking_try_assign(int __pyx_v_index, PyObject *__pyx_
   int __pyx_v_day_idx;
   int __pyx_v_hour;
   PyObject *__pyx_v_day_name = 0;
-  PyObject *__pyx_v_random = NULL;
+  CYTHON_UNUSED PyObject *__pyx_v_random = NULL;
   PyObject *__pyx_v_parcial = 0;
-  int __pyx_v_result_count[1];
-  int __pyx_r;
+  int __pyx_v_max_achieved[1];
+  int __pyx_v_sesiones_asignadas;
   __Pyx_RefNannyDeclarations
   Py_ssize_t __pyx_t_1;
   int __pyx_t_2;
   PyObject *__pyx_t_3 = NULL;
   PyObject *__pyx_t_4 = NULL;
-  Py_ssize_t __pyx_t_5;
-  int __pyx_t_6;
-  int __pyx_t_7;
+  int __pyx_t_5;
+  long __pyx_t_6;
+  PyObject *__pyx_t_7 = NULL;
   int __pyx_t_8;
-  int __pyx_t_9;
-  PyObject *__pyx_t_10 = NULL;
-  size_t __pyx_t_11;
+  Py_ssize_t __pyx_t_9;
+  int __pyx_t_10;
+  int __pyx_t_11;
+  PyObject *__pyx_t_12 = NULL;
+  size_t __pyx_t_13;
+  PyObject *__pyx_t_14 = NULL;
   int __pyx_lineno = 0;
   const char *__pyx_filename = NULL;
   int __pyx_clineno = 0;
   __Pyx_RefNannySetupContext("try_assign", 0);
 
-  /* "backtracking.pyx":108
- * cdef bint try_assign(int index, list solicitudes, list horario_actual,
- *                      dict docentes_map, dict grupos_map, list days_names):
+  /* "backtracking.pyx":133
+ *     NO se detiene si falla una solicitud, contina con las dems.
+ *     """
  *     if index >= len(solicitudes):             # <<<<<<<<<<<<<<
- *         return True
+ *         return
  * 
 */
   if (unlikely(__pyx_v_solicitudes == Py_None)) {
     PyErr_SetString(PyExc_TypeError, "object of type 'NoneType' has no len()");
-    __PYX_ERR(0, 108, __pyx_L1_error)
+    __PYX_ERR(0, 133, __pyx_L1_error)
   }
-  __pyx_t_1 = __Pyx_PyList_GET_SIZE(__pyx_v_solicitudes); if (unlikely(__pyx_t_1 == ((Py_ssize_t)-1))) __PYX_ERR(0, 108, __pyx_L1_error)
+  __pyx_t_1 = __Pyx_PyList_GET_SIZE(__pyx_v_solicitudes); if (unlikely(__pyx_t_1 == ((Py_ssize_t)-1))) __PYX_ERR(0, 133, __pyx_L1_error)
   __pyx_t_2 = (__pyx_v_index >= __pyx_t_1);
   if (__pyx_t_2) {
 
-    /* "backtracking.pyx":109
- *                      dict docentes_map, dict grupos_map, list days_names):
+    /* "backtracking.pyx":134
+ *     """
  *     if index >= len(solicitudes):
- *         return True             # <<<<<<<<<<<<<<
+ *         return             # <<<<<<<<<<<<<<
  * 
  *     cdef dict sol = solicitudes[index]
 */
-    __pyx_r = 1;
     goto __pyx_L0;
 
-    /* "backtracking.pyx":108
- * cdef bint try_assign(int index, list solicitudes, list horario_actual,
- *                      dict docentes_map, dict grupos_map, list days_names):
+    /* "backtracking.pyx":133
+ *     NO se detiene si falla una solicitud, contina con las dems.
+ *     """
  *     if index >= len(solicitudes):             # <<<<<<<<<<<<<<
- *         return True
+ *         return
  * 
 */
   }
 
-  /* "backtracking.pyx":111
- *         return True
+  /* "backtracking.pyx":136
+ *         return
  * 
  *     cdef dict sol = solicitudes[index]             # <<<<<<<<<<<<<<
- *     cdef dict docente = docentes_map[sol['docenteId']]
- *     cdef dict grupo = grupos_map[sol['grupoId']]
+ *     cdef dict docente = docentes_map.get(sol['docenteId'])
+ *     cdef dict grupo = grupos_map.get(sol['grupoId'])
 */
   if (unlikely(__pyx_v_solicitudes == Py_None)) {
     PyErr_SetString(PyExc_TypeError, "'NoneType' object is not subscriptable");
-    __PYX_ERR(0, 111, __pyx_L1_error)
+    __PYX_ERR(0, 136, __pyx_L1_error)
   }
-  __pyx_t_3 = __Pyx_GetItemInt_List(__pyx_v_solicitudes, __pyx_v_index, int, 1, __Pyx_PyLong_From_int, 1, 1, 1, 1, __Pyx_ReferenceSharing_FunctionArgument); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 111, __pyx_L1_error)
+  __pyx_t_3 = __Pyx_GetItemInt_List(__pyx_v_solicitudes, __pyx_v_index, int, 1, __Pyx_PyLong_From_int, 1, 1, 1, 1, __Pyx_ReferenceSharing_FunctionArgument); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 136, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_3);
-  if (!(likely(PyDict_CheckExact(__pyx_t_3))||((__pyx_t_3) == Py_None) || __Pyx_RaiseUnexpectedTypeError("dict", __pyx_t_3))) __PYX_ERR(0, 111, __pyx_L1_error)
+  if (!(likely(PyDict_CheckExact(__pyx_t_3))||((__pyx_t_3) == Py_None) || __Pyx_RaiseUnexpectedTypeError("dict", __pyx_t_3))) __PYX_ERR(0, 136, __pyx_L1_error)
   __pyx_v_sol = ((PyObject*)__pyx_t_3);
   __pyx_t_3 = 0;
 
-  /* "backtracking.pyx":112
+  /* "backtracking.pyx":137
  * 
  *     cdef dict sol = solicitudes[index]
- *     cdef dict docente = docentes_map[sol['docenteId']]             # <<<<<<<<<<<<<<
- *     cdef dict grupo = grupos_map[sol['grupoId']]
+ *     cdef dict docente = docentes_map.get(sol['docenteId'])             # <<<<<<<<<<<<<<
+ *     cdef dict grupo = grupos_map.get(sol['grupoId'])
  * 
 */
   if (unlikely(__pyx_v_docentes_map == Py_None)) {
-    PyErr_SetString(PyExc_TypeError, "'NoneType' object is not subscriptable");
-    __PYX_ERR(0, 112, __pyx_L1_error)
+    PyErr_Format(PyExc_AttributeError, "'NoneType' object has no attribute '%.30s'", "get");
+    __PYX_ERR(0, 137, __pyx_L1_error)
   }
   if (unlikely(__pyx_v_sol == Py_None)) {
     PyErr_SetString(PyExc_TypeError, "'NoneType' object is not subscriptable");
-    __PYX_ERR(0, 112, __pyx_L1_error)
+    __PYX_ERR(0, 137, __pyx_L1_error)
   }
-  __pyx_t_3 = __Pyx_PyDict_GetItem(__pyx_v_sol, __pyx_mstate_global->__pyx_n_u_docenteId); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 112, __pyx_L1_error)
+  __pyx_t_3 = __Pyx_PyDict_GetItem(__pyx_v_sol, __pyx_mstate_global->__pyx_n_u_docenteId); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 137, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_3);
-  __pyx_t_4 = __Pyx_PyDict_GetItem(__pyx_v_docentes_map, __pyx_t_3); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 112, __pyx_L1_error)
+  __pyx_t_4 = __Pyx_PyDict_GetItemDefault(__pyx_v_docentes_map, __pyx_t_3, Py_None); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 137, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_4);
   __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
-  if (!(likely(PyDict_CheckExact(__pyx_t_4))||((__pyx_t_4) == Py_None) || __Pyx_RaiseUnexpectedTypeError("dict", __pyx_t_4))) __PYX_ERR(0, 112, __pyx_L1_error)
+  if (!(likely(PyDict_CheckExact(__pyx_t_4))||((__pyx_t_4) == Py_None) || __Pyx_RaiseUnexpectedTypeError("dict", __pyx_t_4))) __PYX_ERR(0, 137, __pyx_L1_error)
   __pyx_v_docente = ((PyObject*)__pyx_t_4);
   __pyx_t_4 = 0;
 
-  /* "backtracking.pyx":113
+  /* "backtracking.pyx":138
  *     cdef dict sol = solicitudes[index]
- *     cdef dict docente = docentes_map[sol['docenteId']]
- *     cdef dict grupo = grupos_map[sol['grupoId']]             # <<<<<<<<<<<<<<
+ *     cdef dict docente = docentes_map.get(sol['docenteId'])
+ *     cdef dict grupo = grupos_map.get(sol['grupoId'])             # <<<<<<<<<<<<<<
  * 
- *     cdef list candidatos = []
+ *     # Si no existe el docente o grupo, saltar esta solicitud
 */
   if (unlikely(__pyx_v_grupos_map == Py_None)) {
-    PyErr_SetString(PyExc_TypeError, "'NoneType' object is not subscriptable");
-    __PYX_ERR(0, 113, __pyx_L1_error)
+    PyErr_Format(PyExc_AttributeError, "'NoneType' object has no attribute '%.30s'", "get");
+    __PYX_ERR(0, 138, __pyx_L1_error)
   }
   if (unlikely(__pyx_v_sol == Py_None)) {
     PyErr_SetString(PyExc_TypeError, "'NoneType' object is not subscriptable");
-    __PYX_ERR(0, 113, __pyx_L1_error)
+    __PYX_ERR(0, 138, __pyx_L1_error)
   }
-  __pyx_t_4 = __Pyx_PyDict_GetItem(__pyx_v_sol, __pyx_mstate_global->__pyx_n_u_grupoId); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 113, __pyx_L1_error)
+  __pyx_t_4 = __Pyx_PyDict_GetItem(__pyx_v_sol, __pyx_mstate_global->__pyx_n_u_grupoId); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 138, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_4);
-  __pyx_t_3 = __Pyx_PyDict_GetItem(__pyx_v_grupos_map, __pyx_t_4); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 113, __pyx_L1_error)
+  __pyx_t_3 = __Pyx_PyDict_GetItemDefault(__pyx_v_grupos_map, __pyx_t_4, Py_None); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 138, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_3);
   __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
-  if (!(likely(PyDict_CheckExact(__pyx_t_3))||((__pyx_t_3) == Py_None) || __Pyx_RaiseUnexpectedTypeError("dict", __pyx_t_3))) __PYX_ERR(0, 113, __pyx_L1_error)
+  if (!(likely(PyDict_CheckExact(__pyx_t_3))||((__pyx_t_3) == Py_None) || __Pyx_RaiseUnexpectedTypeError("dict", __pyx_t_3))) __PYX_ERR(0, 138, __pyx_L1_error)
   __pyx_v_grupo = ((PyObject*)__pyx_t_3);
   __pyx_t_3 = 0;
 
-  /* "backtracking.pyx":115
- *     cdef dict grupo = grupos_map[sol['grupoId']]
+  /* "backtracking.pyx":141
+ * 
+ *     # Si no existe el docente o grupo, saltar esta solicitud
+ *     if docente is None or grupo is None:             # <<<<<<<<<<<<<<
+ *         total_required[0] += sol['horas']
+ *         try_assign(index + 1, solicitudes, horario_actual, docentes_map, grupos_map, days_names, total_assigned, total_required)
+*/
+  __pyx_t_5 = (__pyx_v_docente == ((PyObject*)Py_None));
+  if (!__pyx_t_5) {
+  } else {
+    __pyx_t_2 = __pyx_t_5;
+    goto __pyx_L5_bool_binop_done;
+  }
+  __pyx_t_5 = (__pyx_v_grupo == ((PyObject*)Py_None));
+  __pyx_t_2 = __pyx_t_5;
+  __pyx_L5_bool_binop_done:;
+  if (__pyx_t_2) {
+
+    /* "backtracking.pyx":142
+ *     # Si no existe el docente o grupo, saltar esta solicitud
+ *     if docente is None or grupo is None:
+ *         total_required[0] += sol['horas']             # <<<<<<<<<<<<<<
+ *         try_assign(index + 1, solicitudes, horario_actual, docentes_map, grupos_map, days_names, total_assigned, total_required)
+ *         return
+*/
+    __pyx_t_6 = 0;
+    __pyx_t_3 = __Pyx_PyLong_From_int((__pyx_v_total_required[__pyx_t_6])); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 142, __pyx_L1_error)
+    __Pyx_GOTREF(__pyx_t_3);
+    if (unlikely(__pyx_v_sol == Py_None)) {
+      PyErr_SetString(PyExc_TypeError, "'NoneType' object is not subscriptable");
+      __PYX_ERR(0, 142, __pyx_L1_error)
+    }
+    __pyx_t_4 = __Pyx_PyDict_GetItem(__pyx_v_sol, __pyx_mstate_global->__pyx_n_u_horas); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 142, __pyx_L1_error)
+    __Pyx_GOTREF(__pyx_t_4);
+    __pyx_t_7 = PyNumber_InPlaceAdd(__pyx_t_3, __pyx_t_4); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 142, __pyx_L1_error)
+    __Pyx_GOTREF(__pyx_t_7);
+    __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
+    __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
+    __pyx_t_8 = __Pyx_PyLong_As_int(__pyx_t_7); if (unlikely((__pyx_t_8 == (int)-1) && PyErr_Occurred())) __PYX_ERR(0, 142, __pyx_L1_error)
+    __Pyx_DECREF(__pyx_t_7); __pyx_t_7 = 0;
+    (__pyx_v_total_required[__pyx_t_6]) = __pyx_t_8;
+
+    /* "backtracking.pyx":143
+ *     if docente is None or grupo is None:
+ *         total_required[0] += sol['horas']
+ *         try_assign(index + 1, solicitudes, horario_actual, docentes_map, grupos_map, days_names, total_assigned, total_required)             # <<<<<<<<<<<<<<
+ *         return
+ * 
+*/
+    __pyx_f_12backtracking_try_assign((__pyx_v_index + 1), __pyx_v_solicitudes, __pyx_v_horario_actual, __pyx_v_docentes_map, __pyx_v_grupos_map, __pyx_v_days_names, __pyx_v_total_assigned, __pyx_v_total_required); if (unlikely(PyErr_Occurred())) __PYX_ERR(0, 143, __pyx_L1_error)
+
+    /* "backtracking.pyx":144
+ *         total_required[0] += sol['horas']
+ *         try_assign(index + 1, solicitudes, horario_actual, docentes_map, grupos_map, days_names, total_assigned, total_required)
+ *         return             # <<<<<<<<<<<<<<
+ * 
+ *     cdef list candidatos = []
+*/
+    goto __pyx_L0;
+
+    /* "backtracking.pyx":141
+ * 
+ *     # Si no existe el docente o grupo, saltar esta solicitud
+ *     if docente is None or grupo is None:             # <<<<<<<<<<<<<<
+ *         total_required[0] += sol['horas']
+ *         try_assign(index + 1, solicitudes, horario_actual, docentes_map, grupos_map, days_names, total_assigned, total_required)
+*/
+  }
+
+  /* "backtracking.pyx":146
+ *         return
  * 
  *     cdef list candidatos = []             # <<<<<<<<<<<<<<
  *     cdef int day_idx, hour
  *     cdef str day_name
 */
-  __pyx_t_3 = PyList_New(0); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 115, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_t_3);
-  __pyx_v_candidatos = ((PyObject*)__pyx_t_3);
-  __pyx_t_3 = 0;
+  __pyx_t_7 = PyList_New(0); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 146, __pyx_L1_error)
+  __Pyx_GOTREF(__pyx_t_7);
+  __pyx_v_candidatos = ((PyObject*)__pyx_t_7);
+  __pyx_t_7 = 0;
 
-  /* "backtracking.pyx":119
- *     cdef str day_name
+  /* "backtracking.pyx":151
  * 
+ *     # FLEXIBILIZADO: Ampliar el rango de horas disponibles y hacer ms permisivo
  *     for day_idx in range(len(days_names)):             # <<<<<<<<<<<<<<
  *         day_name = days_names[day_idx]
  * 
 */
   if (unlikely(__pyx_v_days_names == Py_None)) {
     PyErr_SetString(PyExc_TypeError, "object of type 'NoneType' has no len()");
-    __PYX_ERR(0, 119, __pyx_L1_error)
+    __PYX_ERR(0, 151, __pyx_L1_error)
   }
-  __pyx_t_1 = __Pyx_PyList_GET_SIZE(__pyx_v_days_names); if (unlikely(__pyx_t_1 == ((Py_ssize_t)-1))) __PYX_ERR(0, 119, __pyx_L1_error)
-  __pyx_t_5 = __pyx_t_1;
-  for (__pyx_t_6 = 0; __pyx_t_6 < __pyx_t_5; __pyx_t_6+=1) {
-    __pyx_v_day_idx = __pyx_t_6;
+  __pyx_t_1 = __Pyx_PyList_GET_SIZE(__pyx_v_days_names); if (unlikely(__pyx_t_1 == ((Py_ssize_t)-1))) __PYX_ERR(0, 151, __pyx_L1_error)
+  __pyx_t_9 = __pyx_t_1;
+  for (__pyx_t_8 = 0; __pyx_t_8 < __pyx_t_9; __pyx_t_8+=1) {
+    __pyx_v_day_idx = __pyx_t_8;
 
-    /* "backtracking.pyx":120
- * 
+    /* "backtracking.pyx":152
+ *     # FLEXIBILIZADO: Ampliar el rango de horas disponibles y hacer ms permisivo
  *     for day_idx in range(len(days_names)):
  *         day_name = days_names[day_idx]             # <<<<<<<<<<<<<<
  * 
- *         if day_name not in sol['dias']:
+ *         # Ms permisivo: aceptar si est en das preferidos O disponibles del docente
 */
     if (unlikely(__pyx_v_days_names == Py_None)) {
       PyErr_SetString(PyExc_TypeError, "'NoneType' object is not subscriptable");
-      __PYX_ERR(0, 120, __pyx_L1_error)
+      __PYX_ERR(0, 152, __pyx_L1_error)
     }
-    __pyx_t_3 = __Pyx_GetItemInt_List(__pyx_v_days_names, __pyx_v_day_idx, int, 1, __Pyx_PyLong_From_int, 1, 1, 1, 1, __Pyx_ReferenceSharing_FunctionArgument); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 120, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_3);
-    if (!(likely(PyUnicode_CheckExact(__pyx_t_3))||((__pyx_t_3) == Py_None) || __Pyx_RaiseUnexpectedTypeError("str", __pyx_t_3))) __PYX_ERR(0, 120, __pyx_L1_error)
-    __Pyx_XDECREF_SET(__pyx_v_day_name, ((PyObject*)__pyx_t_3));
-    __pyx_t_3 = 0;
+    __pyx_t_7 = __Pyx_GetItemInt_List(__pyx_v_days_names, __pyx_v_day_idx, int, 1, __Pyx_PyLong_From_int, 1, 1, 1, 1, __Pyx_ReferenceSharing_FunctionArgument); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 152, __pyx_L1_error)
+    __Pyx_GOTREF(__pyx_t_7);
+    if (!(likely(PyUnicode_CheckExact(__pyx_t_7))||((__pyx_t_7) == Py_None) || __Pyx_RaiseUnexpectedTypeError("str", __pyx_t_7))) __PYX_ERR(0, 152, __pyx_L1_error)
+    __Pyx_XDECREF_SET(__pyx_v_day_name, ((PyObject*)__pyx_t_7));
+    __pyx_t_7 = 0;
 
-    /* "backtracking.pyx":122
- *         day_name = days_names[day_idx]
+    /* "backtracking.pyx":155
  * 
- *         if day_name not in sol['dias']:             # <<<<<<<<<<<<<<
+ *         # Ms permisivo: aceptar si est en das preferidos O disponibles del docente
+ *         if day_name not in sol['dias'] and day_name not in docente['dias']:             # <<<<<<<<<<<<<<
  *             continue
- *         if day_name not in docente['dias']:
+ * 
 */
     if (unlikely(__pyx_v_sol == Py_None)) {
       PyErr_SetString(PyExc_TypeError, "'NoneType' object is not subscriptable");
-      __PYX_ERR(0, 122, __pyx_L1_error)
+      __PYX_ERR(0, 155, __pyx_L1_error)
     }
-    __pyx_t_3 = __Pyx_PyDict_GetItem(__pyx_v_sol, __pyx_mstate_global->__pyx_n_u_dias); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 122, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_3);
-    __pyx_t_2 = (__Pyx_PySequence_ContainsTF(__pyx_v_day_name, __pyx_t_3, Py_NE)); if (unlikely((__pyx_t_2 < 0))) __PYX_ERR(0, 122, __pyx_L1_error)
-    __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
-    if (__pyx_t_2) {
-
-      /* "backtracking.pyx":123
- * 
- *         if day_name not in sol['dias']:
- *             continue             # <<<<<<<<<<<<<<
- *         if day_name not in docente['dias']:
- *             continue
-*/
-      goto __pyx_L4_continue;
-
-      /* "backtracking.pyx":122
- *         day_name = days_names[day_idx]
- * 
- *         if day_name not in sol['dias']:             # <<<<<<<<<<<<<<
- *             continue
- *         if day_name not in docente['dias']:
-*/
+    __pyx_t_7 = __Pyx_PyDict_GetItem(__pyx_v_sol, __pyx_mstate_global->__pyx_n_u_dias); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 155, __pyx_L1_error)
+    __Pyx_GOTREF(__pyx_t_7);
+    __pyx_t_5 = (__Pyx_PySequence_ContainsTF(__pyx_v_day_name, __pyx_t_7, Py_NE)); if (unlikely((__pyx_t_5 < 0))) __PYX_ERR(0, 155, __pyx_L1_error)
+    __Pyx_DECREF(__pyx_t_7); __pyx_t_7 = 0;
+    if (__pyx_t_5) {
+    } else {
+      __pyx_t_2 = __pyx_t_5;
+      goto __pyx_L10_bool_binop_done;
     }
-
-    /* "backtracking.pyx":124
- *         if day_name not in sol['dias']:
- *             continue
- *         if day_name not in docente['dias']:             # <<<<<<<<<<<<<<
- *             continue
- * 
-*/
     if (unlikely(__pyx_v_docente == Py_None)) {
       PyErr_SetString(PyExc_TypeError, "'NoneType' object is not subscriptable");
-      __PYX_ERR(0, 124, __pyx_L1_error)
+      __PYX_ERR(0, 155, __pyx_L1_error)
     }
-    __pyx_t_3 = __Pyx_PyDict_GetItem(__pyx_v_docente, __pyx_mstate_global->__pyx_n_u_dias); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 124, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_3);
-    __pyx_t_2 = (__Pyx_PySequence_ContainsTF(__pyx_v_day_name, __pyx_t_3, Py_NE)); if (unlikely((__pyx_t_2 < 0))) __PYX_ERR(0, 124, __pyx_L1_error)
-    __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
+    __pyx_t_7 = __Pyx_PyDict_GetItem(__pyx_v_docente, __pyx_mstate_global->__pyx_n_u_dias); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 155, __pyx_L1_error)
+    __Pyx_GOTREF(__pyx_t_7);
+    __pyx_t_5 = (__Pyx_PySequence_ContainsTF(__pyx_v_day_name, __pyx_t_7, Py_NE)); if (unlikely((__pyx_t_5 < 0))) __PYX_ERR(0, 155, __pyx_L1_error)
+    __Pyx_DECREF(__pyx_t_7); __pyx_t_7 = 0;
+    __pyx_t_2 = __pyx_t_5;
+    __pyx_L10_bool_binop_done:;
     if (__pyx_t_2) {
 
-      /* "backtracking.pyx":125
- *             continue
- *         if day_name not in docente['dias']:
+      /* "backtracking.pyx":156
+ *         # Ms permisivo: aceptar si est en das preferidos O disponibles del docente
+ *         if day_name not in sol['dias'] and day_name not in docente['dias']:
  *             continue             # <<<<<<<<<<<<<<
  * 
- *         for hour in range(8, 21):
+ *         for hour in range(7, 21):  # 7 AM a 9 PM
 */
-      goto __pyx_L4_continue;
+      goto __pyx_L7_continue;
 
-      /* "backtracking.pyx":124
- *         if day_name not in sol['dias']:
- *             continue
- *         if day_name not in docente['dias']:             # <<<<<<<<<<<<<<
+      /* "backtracking.pyx":155
+ * 
+ *         # Ms permisivo: aceptar si est en das preferidos O disponibles del docente
+ *         if day_name not in sol['dias'] and day_name not in docente['dias']:             # <<<<<<<<<<<<<<
  *             continue
  * 
 */
     }
 
-    /* "backtracking.pyx":127
+    /* "backtracking.pyx":158
  *             continue
  * 
- *         for hour in range(8, 21):             # <<<<<<<<<<<<<<
- *             if not is_within_window(hour, sol['desde'], sol['hasta']):
- *                 continue
+ *         for hour in range(7, 21):  # 7 AM a 9 PM             # <<<<<<<<<<<<<<
+ *             # CRTICO: Priorizar ventana de solicitud pero aceptar horario de docente si falla
+ *             if is_within_window(hour, sol['desde'], sol['hasta']):
 */
-    for (__pyx_t_7 = 8; __pyx_t_7 < 21; __pyx_t_7+=1) {
-      __pyx_v_hour = __pyx_t_7;
+    for (__pyx_t_10 = 7; __pyx_t_10 < 21; __pyx_t_10+=1) {
+      __pyx_v_hour = __pyx_t_10;
 
-      /* "backtracking.pyx":128
- * 
- *         for hour in range(8, 21):
- *             if not is_within_window(hour, sol['desde'], sol['hasta']):             # <<<<<<<<<<<<<<
- *                 continue
- *             if not is_within_window(hour, docente['desde'], docente['hasta']):
+      /* "backtracking.pyx":160
+ *         for hour in range(7, 21):  # 7 AM a 9 PM
+ *             # CRTICO: Priorizar ventana de solicitud pero aceptar horario de docente si falla
+ *             if is_within_window(hour, sol['desde'], sol['hasta']):             # <<<<<<<<<<<<<<
+ *                 # Ideal: dentro de ambas ventanas
+ *                 if is_within_window(hour, docente['desde'], docente['hasta']) and respeta_turno(grupo, hour):
 */
       if (unlikely(__pyx_v_sol == Py_None)) {
         PyErr_SetString(PyExc_TypeError, "'NoneType' object is not subscriptable");
-        __PYX_ERR(0, 128, __pyx_L1_error)
+        __PYX_ERR(0, 160, __pyx_L1_error)
       }
-      __pyx_t_3 = __Pyx_PyDict_GetItem(__pyx_v_sol, __pyx_mstate_global->__pyx_n_u_desde); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 128, __pyx_L1_error)
-      __Pyx_GOTREF(__pyx_t_3);
-      if (!(likely(PyUnicode_CheckExact(__pyx_t_3))||((__pyx_t_3) == Py_None) || __Pyx_RaiseUnexpectedTypeError("str", __pyx_t_3))) __PYX_ERR(0, 128, __pyx_L1_error)
+      __pyx_t_7 = __Pyx_PyDict_GetItem(__pyx_v_sol, __pyx_mstate_global->__pyx_n_u_desde); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 160, __pyx_L1_error)
+      __Pyx_GOTREF(__pyx_t_7);
+      if (!(likely(PyUnicode_CheckExact(__pyx_t_7))||((__pyx_t_7) == Py_None) || __Pyx_RaiseUnexpectedTypeError("str", __pyx_t_7))) __PYX_ERR(0, 160, __pyx_L1_error)
       if (unlikely(__pyx_v_sol == Py_None)) {
         PyErr_SetString(PyExc_TypeError, "'NoneType' object is not subscriptable");
-        __PYX_ERR(0, 128, __pyx_L1_error)
+        __PYX_ERR(0, 160, __pyx_L1_error)
       }
-      __pyx_t_4 = __Pyx_PyDict_GetItem(__pyx_v_sol, __pyx_mstate_global->__pyx_n_u_hasta); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 128, __pyx_L1_error)
+      __pyx_t_4 = __Pyx_PyDict_GetItem(__pyx_v_sol, __pyx_mstate_global->__pyx_n_u_hasta); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 160, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_4);
-      if (!(likely(PyUnicode_CheckExact(__pyx_t_4))||((__pyx_t_4) == Py_None) || __Pyx_RaiseUnexpectedTypeError("str", __pyx_t_4))) __PYX_ERR(0, 128, __pyx_L1_error)
-      __pyx_t_2 = __pyx_f_12backtracking_is_within_window(__pyx_v_hour, ((PyObject*)__pyx_t_3), ((PyObject*)__pyx_t_4)); if (unlikely(__pyx_t_2 == ((int)-1) && PyErr_Occurred())) __PYX_ERR(0, 128, __pyx_L1_error)
-      __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
+      if (!(likely(PyUnicode_CheckExact(__pyx_t_4))||((__pyx_t_4) == Py_None) || __Pyx_RaiseUnexpectedTypeError("str", __pyx_t_4))) __PYX_ERR(0, 160, __pyx_L1_error)
+      __pyx_t_2 = __pyx_f_12backtracking_is_within_window(__pyx_v_hour, ((PyObject*)__pyx_t_7), ((PyObject*)__pyx_t_4)); if (unlikely(__pyx_t_2 == ((int)-1) && PyErr_Occurred())) __PYX_ERR(0, 160, __pyx_L1_error)
+      __Pyx_DECREF(__pyx_t_7); __pyx_t_7 = 0;
       __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
-      __pyx_t_8 = (!__pyx_t_2);
-      if (__pyx_t_8) {
-
-        /* "backtracking.pyx":129
- *         for hour in range(8, 21):
- *             if not is_within_window(hour, sol['desde'], sol['hasta']):
- *                 continue             # <<<<<<<<<<<<<<
- *             if not is_within_window(hour, docente['desde'], docente['hasta']):
- *                 continue
-*/
-        goto __pyx_L8_continue;
-
-        /* "backtracking.pyx":128
- * 
- *         for hour in range(8, 21):
- *             if not is_within_window(hour, sol['desde'], sol['hasta']):             # <<<<<<<<<<<<<<
- *                 continue
- *             if not is_within_window(hour, docente['desde'], docente['hasta']):
-*/
-      }
-
-      /* "backtracking.pyx":130
- *             if not is_within_window(hour, sol['desde'], sol['hasta']):
- *                 continue
- *             if not is_within_window(hour, docente['desde'], docente['hasta']):             # <<<<<<<<<<<<<<
- *                 continue
- *             if not respeta_turno(grupo, hour):
-*/
-      if (unlikely(__pyx_v_docente == Py_None)) {
-        PyErr_SetString(PyExc_TypeError, "'NoneType' object is not subscriptable");
-        __PYX_ERR(0, 130, __pyx_L1_error)
-      }
-      __pyx_t_4 = __Pyx_PyDict_GetItem(__pyx_v_docente, __pyx_mstate_global->__pyx_n_u_desde); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 130, __pyx_L1_error)
-      __Pyx_GOTREF(__pyx_t_4);
-      if (!(likely(PyUnicode_CheckExact(__pyx_t_4))||((__pyx_t_4) == Py_None) || __Pyx_RaiseUnexpectedTypeError("str", __pyx_t_4))) __PYX_ERR(0, 130, __pyx_L1_error)
-      if (unlikely(__pyx_v_docente == Py_None)) {
-        PyErr_SetString(PyExc_TypeError, "'NoneType' object is not subscriptable");
-        __PYX_ERR(0, 130, __pyx_L1_error)
-      }
-      __pyx_t_3 = __Pyx_PyDict_GetItem(__pyx_v_docente, __pyx_mstate_global->__pyx_n_u_hasta); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 130, __pyx_L1_error)
-      __Pyx_GOTREF(__pyx_t_3);
-      if (!(likely(PyUnicode_CheckExact(__pyx_t_3))||((__pyx_t_3) == Py_None) || __Pyx_RaiseUnexpectedTypeError("str", __pyx_t_3))) __PYX_ERR(0, 130, __pyx_L1_error)
-      __pyx_t_8 = __pyx_f_12backtracking_is_within_window(__pyx_v_hour, ((PyObject*)__pyx_t_4), ((PyObject*)__pyx_t_3)); if (unlikely(__pyx_t_8 == ((int)-1) && PyErr_Occurred())) __PYX_ERR(0, 130, __pyx_L1_error)
-      __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
-      __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
-      __pyx_t_2 = (!__pyx_t_8);
       if (__pyx_t_2) {
 
-        /* "backtracking.pyx":131
- *                 continue
- *             if not is_within_window(hour, docente['desde'], docente['hasta']):
- *                 continue             # <<<<<<<<<<<<<<
- *             if not respeta_turno(grupo, hour):
- *                 continue
+        /* "backtracking.pyx":162
+ *             if is_within_window(hour, sol['desde'], sol['hasta']):
+ *                 # Ideal: dentro de ambas ventanas
+ *                 if is_within_window(hour, docente['desde'], docente['hasta']) and respeta_turno(grupo, hour):             # <<<<<<<<<<<<<<
+ *                     candidatos.append({'day_idx': day_idx, 'hour': hour, 'priority': 1})
+ *                 # Aceptable: solo en ventana de docente
 */
-        goto __pyx_L8_continue;
+        if (unlikely(__pyx_v_docente == Py_None)) {
+          PyErr_SetString(PyExc_TypeError, "'NoneType' object is not subscriptable");
+          __PYX_ERR(0, 162, __pyx_L1_error)
+        }
+        __pyx_t_4 = __Pyx_PyDict_GetItem(__pyx_v_docente, __pyx_mstate_global->__pyx_n_u_desde); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 162, __pyx_L1_error)
+        __Pyx_GOTREF(__pyx_t_4);
+        if (!(likely(PyUnicode_CheckExact(__pyx_t_4))||((__pyx_t_4) == Py_None) || __Pyx_RaiseUnexpectedTypeError("str", __pyx_t_4))) __PYX_ERR(0, 162, __pyx_L1_error)
+        if (unlikely(__pyx_v_docente == Py_None)) {
+          PyErr_SetString(PyExc_TypeError, "'NoneType' object is not subscriptable");
+          __PYX_ERR(0, 162, __pyx_L1_error)
+        }
+        __pyx_t_7 = __Pyx_PyDict_GetItem(__pyx_v_docente, __pyx_mstate_global->__pyx_n_u_hasta); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 162, __pyx_L1_error)
+        __Pyx_GOTREF(__pyx_t_7);
+        if (!(likely(PyUnicode_CheckExact(__pyx_t_7))||((__pyx_t_7) == Py_None) || __Pyx_RaiseUnexpectedTypeError("str", __pyx_t_7))) __PYX_ERR(0, 162, __pyx_L1_error)
+        __pyx_t_5 = __pyx_f_12backtracking_is_within_window(__pyx_v_hour, ((PyObject*)__pyx_t_4), ((PyObject*)__pyx_t_7)); if (unlikely(__pyx_t_5 == ((int)-1) && PyErr_Occurred())) __PYX_ERR(0, 162, __pyx_L1_error)
+        __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
+        __Pyx_DECREF(__pyx_t_7); __pyx_t_7 = 0;
+        if (__pyx_t_5) {
+        } else {
+          __pyx_t_2 = __pyx_t_5;
+          goto __pyx_L16_bool_binop_done;
+        }
+        __pyx_t_5 = __pyx_f_12backtracking_respeta_turno(__pyx_v_grupo, __pyx_v_hour); if (unlikely(__pyx_t_5 == ((int)-1) && PyErr_Occurred())) __PYX_ERR(0, 162, __pyx_L1_error)
+        __pyx_t_2 = __pyx_t_5;
+        __pyx_L16_bool_binop_done:;
+        if (__pyx_t_2) {
 
-        /* "backtracking.pyx":130
- *             if not is_within_window(hour, sol['desde'], sol['hasta']):
- *                 continue
- *             if not is_within_window(hour, docente['desde'], docente['hasta']):             # <<<<<<<<<<<<<<
- *                 continue
- *             if not respeta_turno(grupo, hour):
+          /* "backtracking.pyx":163
+ *                 # Ideal: dentro de ambas ventanas
+ *                 if is_within_window(hour, docente['desde'], docente['hasta']) and respeta_turno(grupo, hour):
+ *                     candidatos.append({'day_idx': day_idx, 'hour': hour, 'priority': 1})             # <<<<<<<<<<<<<<
+ *                 # Aceptable: solo en ventana de docente
+ *                 elif is_within_window(hour, docente['desde'], docente['hasta']):
 */
+          __pyx_t_7 = __Pyx_PyDict_NewPresized(3); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 163, __pyx_L1_error)
+          __Pyx_GOTREF(__pyx_t_7);
+          __pyx_t_4 = __Pyx_PyLong_From_int(__pyx_v_day_idx); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 163, __pyx_L1_error)
+          __Pyx_GOTREF(__pyx_t_4);
+          if (PyDict_SetItem(__pyx_t_7, __pyx_mstate_global->__pyx_n_u_day_idx, __pyx_t_4) < (0)) __PYX_ERR(0, 163, __pyx_L1_error)
+          __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
+          __pyx_t_4 = __Pyx_PyLong_From_int(__pyx_v_hour); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 163, __pyx_L1_error)
+          __Pyx_GOTREF(__pyx_t_4);
+          if (PyDict_SetItem(__pyx_t_7, __pyx_mstate_global->__pyx_n_u_hour, __pyx_t_4) < (0)) __PYX_ERR(0, 163, __pyx_L1_error)
+          __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
+          if (PyDict_SetItem(__pyx_t_7, __pyx_mstate_global->__pyx_n_u_priority, __pyx_mstate_global->__pyx_int_1) < (0)) __PYX_ERR(0, 163, __pyx_L1_error)
+          __pyx_t_11 = __Pyx_PyList_Append(__pyx_v_candidatos, __pyx_t_7); if (unlikely(__pyx_t_11 == ((int)-1))) __PYX_ERR(0, 163, __pyx_L1_error)
+          __Pyx_DECREF(__pyx_t_7); __pyx_t_7 = 0;
+
+          /* "backtracking.pyx":162
+ *             if is_within_window(hour, sol['desde'], sol['hasta']):
+ *                 # Ideal: dentro de ambas ventanas
+ *                 if is_within_window(hour, docente['desde'], docente['hasta']) and respeta_turno(grupo, hour):             # <<<<<<<<<<<<<<
+ *                     candidatos.append({'day_idx': day_idx, 'hour': hour, 'priority': 1})
+ *                 # Aceptable: solo en ventana de docente
+*/
+          goto __pyx_L15;
+        }
+
+        /* "backtracking.pyx":165
+ *                     candidatos.append({'day_idx': day_idx, 'hour': hour, 'priority': 1})
+ *                 # Aceptable: solo en ventana de docente
+ *                 elif is_within_window(hour, docente['desde'], docente['hasta']):             # <<<<<<<<<<<<<<
+ *                     candidatos.append({'day_idx': day_idx, 'hour': hour, 'priority': 2})
+ *             # Alternativa: si no hay en ventana de solicitud, usar ventana de docente
+*/
+        if (unlikely(__pyx_v_docente == Py_None)) {
+          PyErr_SetString(PyExc_TypeError, "'NoneType' object is not subscriptable");
+          __PYX_ERR(0, 165, __pyx_L1_error)
+        }
+        __pyx_t_7 = __Pyx_PyDict_GetItem(__pyx_v_docente, __pyx_mstate_global->__pyx_n_u_desde); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 165, __pyx_L1_error)
+        __Pyx_GOTREF(__pyx_t_7);
+        if (!(likely(PyUnicode_CheckExact(__pyx_t_7))||((__pyx_t_7) == Py_None) || __Pyx_RaiseUnexpectedTypeError("str", __pyx_t_7))) __PYX_ERR(0, 165, __pyx_L1_error)
+        if (unlikely(__pyx_v_docente == Py_None)) {
+          PyErr_SetString(PyExc_TypeError, "'NoneType' object is not subscriptable");
+          __PYX_ERR(0, 165, __pyx_L1_error)
+        }
+        __pyx_t_4 = __Pyx_PyDict_GetItem(__pyx_v_docente, __pyx_mstate_global->__pyx_n_u_hasta); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 165, __pyx_L1_error)
+        __Pyx_GOTREF(__pyx_t_4);
+        if (!(likely(PyUnicode_CheckExact(__pyx_t_4))||((__pyx_t_4) == Py_None) || __Pyx_RaiseUnexpectedTypeError("str", __pyx_t_4))) __PYX_ERR(0, 165, __pyx_L1_error)
+        __pyx_t_2 = __pyx_f_12backtracking_is_within_window(__pyx_v_hour, ((PyObject*)__pyx_t_7), ((PyObject*)__pyx_t_4)); if (unlikely(__pyx_t_2 == ((int)-1) && PyErr_Occurred())) __PYX_ERR(0, 165, __pyx_L1_error)
+        __Pyx_DECREF(__pyx_t_7); __pyx_t_7 = 0;
+        __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
+        if (__pyx_t_2) {
+
+          /* "backtracking.pyx":166
+ *                 # Aceptable: solo en ventana de docente
+ *                 elif is_within_window(hour, docente['desde'], docente['hasta']):
+ *                     candidatos.append({'day_idx': day_idx, 'hour': hour, 'priority': 2})             # <<<<<<<<<<<<<<
+ *             # Alternativa: si no hay en ventana de solicitud, usar ventana de docente
+ *             elif is_within_window(hour, docente['desde'], docente['hasta']) and respeta_turno(grupo, hour):
+*/
+          __pyx_t_4 = __Pyx_PyDict_NewPresized(3); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 166, __pyx_L1_error)
+          __Pyx_GOTREF(__pyx_t_4);
+          __pyx_t_7 = __Pyx_PyLong_From_int(__pyx_v_day_idx); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 166, __pyx_L1_error)
+          __Pyx_GOTREF(__pyx_t_7);
+          if (PyDict_SetItem(__pyx_t_4, __pyx_mstate_global->__pyx_n_u_day_idx, __pyx_t_7) < (0)) __PYX_ERR(0, 166, __pyx_L1_error)
+          __Pyx_DECREF(__pyx_t_7); __pyx_t_7 = 0;
+          __pyx_t_7 = __Pyx_PyLong_From_int(__pyx_v_hour); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 166, __pyx_L1_error)
+          __Pyx_GOTREF(__pyx_t_7);
+          if (PyDict_SetItem(__pyx_t_4, __pyx_mstate_global->__pyx_n_u_hour, __pyx_t_7) < (0)) __PYX_ERR(0, 166, __pyx_L1_error)
+          __Pyx_DECREF(__pyx_t_7); __pyx_t_7 = 0;
+          if (PyDict_SetItem(__pyx_t_4, __pyx_mstate_global->__pyx_n_u_priority, __pyx_mstate_global->__pyx_int_2) < (0)) __PYX_ERR(0, 166, __pyx_L1_error)
+          __pyx_t_11 = __Pyx_PyList_Append(__pyx_v_candidatos, __pyx_t_4); if (unlikely(__pyx_t_11 == ((int)-1))) __PYX_ERR(0, 166, __pyx_L1_error)
+          __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
+
+          /* "backtracking.pyx":165
+ *                     candidatos.append({'day_idx': day_idx, 'hour': hour, 'priority': 1})
+ *                 # Aceptable: solo en ventana de docente
+ *                 elif is_within_window(hour, docente['desde'], docente['hasta']):             # <<<<<<<<<<<<<<
+ *                     candidatos.append({'day_idx': day_idx, 'hour': hour, 'priority': 2})
+ *             # Alternativa: si no hay en ventana de solicitud, usar ventana de docente
+*/
+        }
+        __pyx_L15:;
+
+        /* "backtracking.pyx":160
+ *         for hour in range(7, 21):  # 7 AM a 9 PM
+ *             # CRTICO: Priorizar ventana de solicitud pero aceptar horario de docente si falla
+ *             if is_within_window(hour, sol['desde'], sol['hasta']):             # <<<<<<<<<<<<<<
+ *                 # Ideal: dentro de ambas ventanas
+ *                 if is_within_window(hour, docente['desde'], docente['hasta']) and respeta_turno(grupo, hour):
+*/
+        goto __pyx_L14;
       }
 
-      /* "backtracking.pyx":132
- *             if not is_within_window(hour, docente['desde'], docente['hasta']):
- *                 continue
- *             if not respeta_turno(grupo, hour):             # <<<<<<<<<<<<<<
- *                 continue
+      /* "backtracking.pyx":168
+ *                     candidatos.append({'day_idx': day_idx, 'hour': hour, 'priority': 2})
+ *             # Alternativa: si no hay en ventana de solicitud, usar ventana de docente
+ *             elif is_within_window(hour, docente['desde'], docente['hasta']) and respeta_turno(grupo, hour):             # <<<<<<<<<<<<<<
+ *                 candidatos.append({'day_idx': day_idx, 'hour': hour, 'priority': 3})
  * 
 */
-      __pyx_t_2 = __pyx_f_12backtracking_respeta_turno(__pyx_v_grupo, __pyx_v_hour); if (unlikely(__pyx_t_2 == ((int)-1) && PyErr_Occurred())) __PYX_ERR(0, 132, __pyx_L1_error)
-      __pyx_t_8 = (!__pyx_t_2);
-      if (__pyx_t_8) {
-
-        /* "backtracking.pyx":133
- *                 continue
- *             if not respeta_turno(grupo, hour):
- *                 continue             # <<<<<<<<<<<<<<
- * 
- *             candidatos.append({'day_idx': day_idx, 'hour': hour})
-*/
-        goto __pyx_L8_continue;
-
-        /* "backtracking.pyx":132
- *             if not is_within_window(hour, docente['desde'], docente['hasta']):
- *                 continue
- *             if not respeta_turno(grupo, hour):             # <<<<<<<<<<<<<<
- *                 continue
- * 
-*/
+      if (unlikely(__pyx_v_docente == Py_None)) {
+        PyErr_SetString(PyExc_TypeError, "'NoneType' object is not subscriptable");
+        __PYX_ERR(0, 168, __pyx_L1_error)
       }
+      __pyx_t_4 = __Pyx_PyDict_GetItem(__pyx_v_docente, __pyx_mstate_global->__pyx_n_u_desde); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 168, __pyx_L1_error)
+      __Pyx_GOTREF(__pyx_t_4);
+      if (!(likely(PyUnicode_CheckExact(__pyx_t_4))||((__pyx_t_4) == Py_None) || __Pyx_RaiseUnexpectedTypeError("str", __pyx_t_4))) __PYX_ERR(0, 168, __pyx_L1_error)
+      if (unlikely(__pyx_v_docente == Py_None)) {
+        PyErr_SetString(PyExc_TypeError, "'NoneType' object is not subscriptable");
+        __PYX_ERR(0, 168, __pyx_L1_error)
+      }
+      __pyx_t_7 = __Pyx_PyDict_GetItem(__pyx_v_docente, __pyx_mstate_global->__pyx_n_u_hasta); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 168, __pyx_L1_error)
+      __Pyx_GOTREF(__pyx_t_7);
+      if (!(likely(PyUnicode_CheckExact(__pyx_t_7))||((__pyx_t_7) == Py_None) || __Pyx_RaiseUnexpectedTypeError("str", __pyx_t_7))) __PYX_ERR(0, 168, __pyx_L1_error)
+      __pyx_t_5 = __pyx_f_12backtracking_is_within_window(__pyx_v_hour, ((PyObject*)__pyx_t_4), ((PyObject*)__pyx_t_7)); if (unlikely(__pyx_t_5 == ((int)-1) && PyErr_Occurred())) __PYX_ERR(0, 168, __pyx_L1_error)
+      __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
+      __Pyx_DECREF(__pyx_t_7); __pyx_t_7 = 0;
+      if (__pyx_t_5) {
+      } else {
+        __pyx_t_2 = __pyx_t_5;
+        goto __pyx_L18_bool_binop_done;
+      }
+      __pyx_t_5 = __pyx_f_12backtracking_respeta_turno(__pyx_v_grupo, __pyx_v_hour); if (unlikely(__pyx_t_5 == ((int)-1) && PyErr_Occurred())) __PYX_ERR(0, 168, __pyx_L1_error)
+      __pyx_t_2 = __pyx_t_5;
+      __pyx_L18_bool_binop_done:;
+      if (__pyx_t_2) {
 
-      /* "backtracking.pyx":135
- *                 continue
- * 
- *             candidatos.append({'day_idx': day_idx, 'hour': hour})             # <<<<<<<<<<<<<<
+        /* "backtracking.pyx":169
+ *             # Alternativa: si no hay en ventana de solicitud, usar ventana de docente
+ *             elif is_within_window(hour, docente['desde'], docente['hasta']) and respeta_turno(grupo, hour):
+ *                 candidatos.append({'day_idx': day_idx, 'hour': hour, 'priority': 3})             # <<<<<<<<<<<<<<
  * 
  *     import random
 */
-      __pyx_t_3 = __Pyx_PyDict_NewPresized(2); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 135, __pyx_L1_error)
-      __Pyx_GOTREF(__pyx_t_3);
-      __pyx_t_4 = __Pyx_PyLong_From_int(__pyx_v_day_idx); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 135, __pyx_L1_error)
-      __Pyx_GOTREF(__pyx_t_4);
-      if (PyDict_SetItem(__pyx_t_3, __pyx_mstate_global->__pyx_n_u_day_idx, __pyx_t_4) < (0)) __PYX_ERR(0, 135, __pyx_L1_error)
-      __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
-      __pyx_t_4 = __Pyx_PyLong_From_int(__pyx_v_hour); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 135, __pyx_L1_error)
-      __Pyx_GOTREF(__pyx_t_4);
-      if (PyDict_SetItem(__pyx_t_3, __pyx_mstate_global->__pyx_n_u_hour, __pyx_t_4) < (0)) __PYX_ERR(0, 135, __pyx_L1_error)
-      __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
-      __pyx_t_9 = __Pyx_PyList_Append(__pyx_v_candidatos, __pyx_t_3); if (unlikely(__pyx_t_9 == ((int)-1))) __PYX_ERR(0, 135, __pyx_L1_error)
-      __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
-      __pyx_L8_continue:;
+        __pyx_t_7 = __Pyx_PyDict_NewPresized(3); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 169, __pyx_L1_error)
+        __Pyx_GOTREF(__pyx_t_7);
+        __pyx_t_4 = __Pyx_PyLong_From_int(__pyx_v_day_idx); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 169, __pyx_L1_error)
+        __Pyx_GOTREF(__pyx_t_4);
+        if (PyDict_SetItem(__pyx_t_7, __pyx_mstate_global->__pyx_n_u_day_idx, __pyx_t_4) < (0)) __PYX_ERR(0, 169, __pyx_L1_error)
+        __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
+        __pyx_t_4 = __Pyx_PyLong_From_int(__pyx_v_hour); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 169, __pyx_L1_error)
+        __Pyx_GOTREF(__pyx_t_4);
+        if (PyDict_SetItem(__pyx_t_7, __pyx_mstate_global->__pyx_n_u_hour, __pyx_t_4) < (0)) __PYX_ERR(0, 169, __pyx_L1_error)
+        __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
+        if (PyDict_SetItem(__pyx_t_7, __pyx_mstate_global->__pyx_n_u_priority, __pyx_mstate_global->__pyx_int_3) < (0)) __PYX_ERR(0, 169, __pyx_L1_error)
+        __pyx_t_11 = __Pyx_PyList_Append(__pyx_v_candidatos, __pyx_t_7); if (unlikely(__pyx_t_11 == ((int)-1))) __PYX_ERR(0, 169, __pyx_L1_error)
+        __Pyx_DECREF(__pyx_t_7); __pyx_t_7 = 0;
+
+        /* "backtracking.pyx":168
+ *                     candidatos.append({'day_idx': day_idx, 'hour': hour, 'priority': 2})
+ *             # Alternativa: si no hay en ventana de solicitud, usar ventana de docente
+ *             elif is_within_window(hour, docente['desde'], docente['hasta']) and respeta_turno(grupo, hour):             # <<<<<<<<<<<<<<
+ *                 candidatos.append({'day_idx': day_idx, 'hour': hour, 'priority': 3})
+ * 
+*/
+      }
+      __pyx_L14:;
     }
-    __pyx_L4_continue:;
+    __pyx_L7_continue:;
   }
 
-  /* "backtracking.pyx":137
- *             candidatos.append({'day_idx': day_idx, 'hour': hour})
+  /* "backtracking.pyx":171
+ *                 candidatos.append({'day_idx': day_idx, 'hour': hour, 'priority': 3})
  * 
  *     import random             # <<<<<<<<<<<<<<
- *     random.shuffle(candidatos)
- * 
+ *     # Ordenar por prioridad primero, luego aleatorizar dentro de cada prioridad
+ *     candidatos.sort(key=lambda x: x.get('priority', 999))
 */
-  __pyx_t_10 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_random, 0, 0, NULL, 0); if (unlikely(!__pyx_t_10)) __PYX_ERR(0, 137, __pyx_L1_error)
-  __pyx_t_3 = __pyx_t_10;
-  __Pyx_GOTREF(__pyx_t_3);
-  __pyx_v_random = __pyx_t_3;
-  __pyx_t_3 = 0;
+  __pyx_t_12 = __Pyx_Import(__pyx_mstate_global->__pyx_n_u_random, 0, 0, NULL, 0); if (unlikely(!__pyx_t_12)) __PYX_ERR(0, 171, __pyx_L1_error)
+  __pyx_t_7 = __pyx_t_12;
+  __Pyx_GOTREF(__pyx_t_7);
+  __pyx_v_random = __pyx_t_7;
+  __pyx_t_7 = 0;
 
-  /* "backtracking.pyx":138
- * 
+  /* "backtracking.pyx":173
  *     import random
- *     random.shuffle(candidatos)             # <<<<<<<<<<<<<<
+ *     # Ordenar por prioridad primero, luego aleatorizar dentro de cada prioridad
+ *     candidatos.sort(key=lambda x: x.get('priority', 999))             # <<<<<<<<<<<<<<
  * 
  *     cdef list parcial = []
 */
-  __pyx_t_4 = __pyx_v_random;
+  __pyx_t_4 = __pyx_v_candidatos;
   __Pyx_INCREF(__pyx_t_4);
-  __pyx_t_11 = 0;
+  __pyx_t_3 = __Pyx_CyFunction_New(&__pyx_mdef_12backtracking_10try_assign_lambda, 0, __pyx_mstate_global->__pyx_n_u_try_assign_locals_lambda, NULL, __pyx_mstate_global->__pyx_n_u_backtracking, __pyx_mstate_global->__pyx_d, ((PyObject *)__pyx_mstate_global->__pyx_codeobj_tab[0])); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 173, __pyx_L1_error)
+  __Pyx_GOTREF(__pyx_t_3);
+  __pyx_t_13 = 0;
   {
-    PyObject *__pyx_callargs[2] = {__pyx_t_4, __pyx_v_candidatos};
-    __pyx_t_3 = __Pyx_PyObject_FastCallMethod((PyObject*)__pyx_mstate_global->__pyx_n_u_shuffle, __pyx_callargs+__pyx_t_11, (2-__pyx_t_11) | (1*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
+    PyObject *__pyx_callargs[2 + ((CYTHON_VECTORCALL) ? 1 : 0)] = {__pyx_t_4, NULL};
+    __pyx_t_14 = __Pyx_MakeVectorcallBuilderKwds(1); if (unlikely(!__pyx_t_14)) __PYX_ERR(0, 173, __pyx_L1_error)
+    __Pyx_GOTREF(__pyx_t_14);
+    if (__Pyx_VectorcallBuilder_AddArg(__pyx_mstate_global->__pyx_n_u_key, __pyx_t_3, __pyx_t_14, __pyx_callargs+1, 0) < (0)) __PYX_ERR(0, 173, __pyx_L1_error)
+    __pyx_t_7 = __Pyx_Object_VectorcallMethod_CallFromBuilder((PyObject*)__pyx_mstate_global->__pyx_n_u_sort, __pyx_callargs+__pyx_t_13, (1-__pyx_t_13) | (1*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET), __pyx_t_14);
     __Pyx_XDECREF(__pyx_t_4); __pyx_t_4 = 0;
-    if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 138, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_3);
+    __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
+    __Pyx_DECREF(__pyx_t_14); __pyx_t_14 = 0;
+    if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 173, __pyx_L1_error)
+    __Pyx_GOTREF(__pyx_t_7);
   }
-  __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
+  __Pyx_DECREF(__pyx_t_7); __pyx_t_7 = 0;
 
-  /* "backtracking.pyx":140
- *     random.shuffle(candidatos)
+  /* "backtracking.pyx":175
+ *     candidatos.sort(key=lambda x: x.get('priority', 999))
  * 
  *     cdef list parcial = []             # <<<<<<<<<<<<<<
- *     cdef int result_count[1]
- *     result_count[0] = 0
+ *     cdef int max_achieved[1]
+ *     max_achieved[0] = 0
 */
-  __pyx_t_3 = PyList_New(0); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 140, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_t_3);
-  __pyx_v_parcial = ((PyObject*)__pyx_t_3);
-  __pyx_t_3 = 0;
+  __pyx_t_7 = PyList_New(0); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 175, __pyx_L1_error)
+  __Pyx_GOTREF(__pyx_t_7);
+  __pyx_v_parcial = ((PyObject*)__pyx_t_7);
+  __pyx_t_7 = 0;
 
-  /* "backtracking.pyx":142
+  /* "backtracking.pyx":177
  *     cdef list parcial = []
- *     cdef int result_count[1]
- *     result_count[0] = 0             # <<<<<<<<<<<<<<
+ *     cdef int max_achieved[1]
+ *     max_achieved[0] = 0             # <<<<<<<<<<<<<<
  * 
- *     if not backtrack_session(candidatos, 0, 0, sol['horas'],
+ *     # Intentar asignar las sesiones con el algoritmo flexible
 */
-  (__pyx_v_result_count[0]) = 0;
+  (__pyx_v_max_achieved[0]) = 0;
 
-  /* "backtracking.pyx":144
- *     result_count[0] = 0
+  /* "backtracking.pyx":180
  * 
- *     if not backtrack_session(candidatos, 0, 0, sol['horas'],             # <<<<<<<<<<<<<<
- *                             horario_actual, parcial, sol, result_count):
- *         return False
+ *     # Intentar asignar las sesiones con el algoritmo flexible
+ *     cdef int sesiones_asignadas = backtrack_session(candidatos, 0, 0, sol['horas'],             # <<<<<<<<<<<<<<
+ *                                                      horario_actual, parcial, sol, max_achieved)
+ * 
 */
   if (unlikely(__pyx_v_sol == Py_None)) {
     PyErr_SetString(PyExc_TypeError, "'NoneType' object is not subscriptable");
-    __PYX_ERR(0, 144, __pyx_L1_error)
+    __PYX_ERR(0, 180, __pyx_L1_error)
   }
-  __pyx_t_3 = __Pyx_PyDict_GetItem(__pyx_v_sol, __pyx_mstate_global->__pyx_n_u_horas); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 144, __pyx_L1_error)
+  __pyx_t_7 = __Pyx_PyDict_GetItem(__pyx_v_sol, __pyx_mstate_global->__pyx_n_u_horas); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 180, __pyx_L1_error)
+  __Pyx_GOTREF(__pyx_t_7);
+  __pyx_t_8 = __Pyx_PyLong_As_int(__pyx_t_7); if (unlikely((__pyx_t_8 == (int)-1) && PyErr_Occurred())) __PYX_ERR(0, 180, __pyx_L1_error)
+  __Pyx_DECREF(__pyx_t_7); __pyx_t_7 = 0;
+
+  /* "backtracking.pyx":181
+ *     # Intentar asignar las sesiones con el algoritmo flexible
+ *     cdef int sesiones_asignadas = backtrack_session(candidatos, 0, 0, sol['horas'],
+ *                                                      horario_actual, parcial, sol, max_achieved)             # <<<<<<<<<<<<<<
+ * 
+ *     # Registrar estadsticas (siempre, incluso si fall)
+*/
+  __pyx_t_10 = __pyx_f_12backtracking_backtrack_session(__pyx_v_candidatos, 0, 0, __pyx_t_8, __pyx_v_horario_actual, __pyx_v_parcial, __pyx_v_sol, __pyx_v_max_achieved); if (unlikely(__pyx_t_10 == ((int)-1) && PyErr_Occurred())) __PYX_ERR(0, 180, __pyx_L1_error)
+  __pyx_v_sesiones_asignadas = __pyx_t_10;
+
+  /* "backtracking.pyx":184
+ * 
+ *     # Registrar estadsticas (siempre, incluso si fall)
+ *     total_assigned[0] += sesiones_asignadas             # <<<<<<<<<<<<<<
+ *     total_required[0] += sol['horas']
+ * 
+*/
+  __pyx_t_6 = 0;
+  (__pyx_v_total_assigned[__pyx_t_6]) = ((__pyx_v_total_assigned[__pyx_t_6]) + __pyx_v_sesiones_asignadas);
+
+  /* "backtracking.pyx":185
+ *     # Registrar estadsticas (siempre, incluso si fall)
+ *     total_assigned[0] += sesiones_asignadas
+ *     total_required[0] += sol['horas']             # <<<<<<<<<<<<<<
+ * 
+ *     # IMPORTANTE: Continuar con la siguiente solicitud independientemente del resultado
+*/
+  __pyx_t_6 = 0;
+  __pyx_t_7 = __Pyx_PyLong_From_int((__pyx_v_total_required[__pyx_t_6])); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 185, __pyx_L1_error)
+  __Pyx_GOTREF(__pyx_t_7);
+  if (unlikely(__pyx_v_sol == Py_None)) {
+    PyErr_SetString(PyExc_TypeError, "'NoneType' object is not subscriptable");
+    __PYX_ERR(0, 185, __pyx_L1_error)
+  }
+  __pyx_t_14 = __Pyx_PyDict_GetItem(__pyx_v_sol, __pyx_mstate_global->__pyx_n_u_horas); if (unlikely(!__pyx_t_14)) __PYX_ERR(0, 185, __pyx_L1_error)
+  __Pyx_GOTREF(__pyx_t_14);
+  __pyx_t_3 = PyNumber_InPlaceAdd(__pyx_t_7, __pyx_t_14); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 185, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_3);
-  __pyx_t_6 = __Pyx_PyLong_As_int(__pyx_t_3); if (unlikely((__pyx_t_6 == (int)-1) && PyErr_Occurred())) __PYX_ERR(0, 144, __pyx_L1_error)
+  __Pyx_DECREF(__pyx_t_7); __pyx_t_7 = 0;
+  __Pyx_DECREF(__pyx_t_14); __pyx_t_14 = 0;
+  __pyx_t_10 = __Pyx_PyLong_As_int(__pyx_t_3); if (unlikely((__pyx_t_10 == (int)-1) && PyErr_Occurred())) __PYX_ERR(0, 185, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
+  (__pyx_v_total_required[__pyx_t_6]) = __pyx_t_10;
 
-  /* "backtracking.pyx":145
+  /* "backtracking.pyx":188
  * 
- *     if not backtrack_session(candidatos, 0, 0, sol['horas'],
- *                             horario_actual, parcial, sol, result_count):             # <<<<<<<<<<<<<<
- *         return False
- * 
-*/
-  __pyx_t_8 = __pyx_f_12backtracking_backtrack_session(__pyx_v_candidatos, 0, 0, __pyx_t_6, __pyx_v_horario_actual, __pyx_v_parcial, __pyx_v_sol, __pyx_v_result_count); if (unlikely(__pyx_t_8 == ((int)-1) && PyErr_Occurred())) __PYX_ERR(0, 144, __pyx_L1_error)
-
-  /* "backtracking.pyx":144
- *     result_count[0] = 0
- * 
- *     if not backtrack_session(candidatos, 0, 0, sol['horas'],             # <<<<<<<<<<<<<<
- *                             horario_actual, parcial, sol, result_count):
- *         return False
-*/
-  __pyx_t_2 = (!__pyx_t_8);
-  if (__pyx_t_2) {
-
-    /* "backtracking.pyx":146
- *     if not backtrack_session(candidatos, 0, 0, sol['horas'],
- *                             horario_actual, parcial, sol, result_count):
- *         return False             # <<<<<<<<<<<<<<
- * 
- *     return try_assign(index + 1, solicitudes, horario_actual, docentes_map, grupos_map, days_names)
-*/
-    __pyx_r = 0;
-    goto __pyx_L0;
-
-    /* "backtracking.pyx":144
- *     result_count[0] = 0
- * 
- *     if not backtrack_session(candidatos, 0, 0, sol['horas'],             # <<<<<<<<<<<<<<
- *                             horario_actual, parcial, sol, result_count):
- *         return False
-*/
-  }
-
-  /* "backtracking.pyx":148
- *         return False
- * 
- *     return try_assign(index + 1, solicitudes, horario_actual, docentes_map, grupos_map, days_names)             # <<<<<<<<<<<<<<
+ *     # IMPORTANTE: Continuar con la siguiente solicitud independientemente del resultado
+ *     try_assign(index + 1, solicitudes, horario_actual, docentes_map, grupos_map, days_names, total_assigned, total_required)             # <<<<<<<<<<<<<<
  * 
  * def generar_horario_cython(str data_json):
 */
-  __pyx_t_2 = __pyx_f_12backtracking_try_assign((__pyx_v_index + 1), __pyx_v_solicitudes, __pyx_v_horario_actual, __pyx_v_docentes_map, __pyx_v_grupos_map, __pyx_v_days_names); if (unlikely(__pyx_t_2 == ((int)-1) && PyErr_Occurred())) __PYX_ERR(0, 148, __pyx_L1_error)
-  __pyx_r = __pyx_t_2;
-  goto __pyx_L0;
+  __pyx_f_12backtracking_try_assign((__pyx_v_index + 1), __pyx_v_solicitudes, __pyx_v_horario_actual, __pyx_v_docentes_map, __pyx_v_grupos_map, __pyx_v_days_names, __pyx_v_total_assigned, __pyx_v_total_required); if (unlikely(PyErr_Occurred())) __PYX_ERR(0, 188, __pyx_L1_error)
 
-  /* "backtracking.pyx":106
- *     return False
+  /* "backtracking.pyx":127
+ *     return 0
  * 
- * cdef bint try_assign(int index, list solicitudes, list horario_actual,             # <<<<<<<<<<<<<<
- *                      dict docentes_map, dict grupos_map, list days_names):
- *     if index >= len(solicitudes):
+ * cdef void try_assign(int index, list solicitudes, list horario_actual,             # <<<<<<<<<<<<<<
+ *                      dict docentes_map, dict grupos_map, list days_names, int* total_assigned, int* total_required):
+ *     """
 */
 
   /* function exit code */
+  goto __pyx_L0;
   __pyx_L1_error:;
   __Pyx_XDECREF(__pyx_t_3);
   __Pyx_XDECREF(__pyx_t_4);
+  __Pyx_XDECREF(__pyx_t_7);
+  __Pyx_XDECREF(__pyx_t_14);
   __Pyx_AddTraceback("backtracking.try_assign", __pyx_clineno, __pyx_lineno, __pyx_filename);
-  __pyx_r = -1;
   __pyx_L0:;
   __Pyx_XDECREF(__pyx_v_sol);
   __Pyx_XDECREF(__pyx_v_docente);
@@ -4279,11 +4619,10 @@ static int __pyx_f_12backtracking_try_assign(int __pyx_v_index, PyObject *__pyx_
   __Pyx_XDECREF(__pyx_v_random);
   __Pyx_XDECREF(__pyx_v_parcial);
   __Pyx_RefNannyFinishContext();
-  return __pyx_r;
 }
 
-/* "backtracking.pyx":150
- *     return try_assign(index + 1, solicitudes, horario_actual, docentes_map, grupos_map, days_names)
+/* "backtracking.pyx":190
+ *     try_assign(index + 1, solicitudes, horario_actual, docentes_map, grupos_map, days_names, total_assigned, total_required)
  * 
  * def generar_horario_cython(str data_json):             # <<<<<<<<<<<<<<
  *     """
@@ -4330,32 +4669,32 @@ PyObject *__pyx_args, PyObject *__pyx_kwds
   {
     PyObject ** const __pyx_pyargnames[] = {&__pyx_mstate_global->__pyx_n_u_data_json,0};
     const Py_ssize_t __pyx_kwds_len = (__pyx_kwds) ? __Pyx_NumKwargs_FASTCALL(__pyx_kwds) : 0;
-    if (unlikely(__pyx_kwds_len) < 0) __PYX_ERR(0, 150, __pyx_L3_error)
+    if (unlikely(__pyx_kwds_len) < 0) __PYX_ERR(0, 190, __pyx_L3_error)
     if (__pyx_kwds_len > 0) {
       switch (__pyx_nargs) {
         case  1:
         values[0] = __Pyx_ArgRef_FASTCALL(__pyx_args, 0);
-        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 150, __pyx_L3_error)
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 190, __pyx_L3_error)
         CYTHON_FALLTHROUGH;
         case  0: break;
         default: goto __pyx_L5_argtuple_error;
       }
       const Py_ssize_t kwd_pos_args = __pyx_nargs;
-      if (__Pyx_ParseKeywords(__pyx_kwds, __pyx_kwvalues, __pyx_pyargnames, 0, values, kwd_pos_args, __pyx_kwds_len, "generar_horario_cython", 0) < (0)) __PYX_ERR(0, 150, __pyx_L3_error)
+      if (__Pyx_ParseKeywords(__pyx_kwds, __pyx_kwvalues, __pyx_pyargnames, 0, values, kwd_pos_args, __pyx_kwds_len, "generar_horario_cython", 0) < (0)) __PYX_ERR(0, 190, __pyx_L3_error)
       for (Py_ssize_t i = __pyx_nargs; i < 1; i++) {
-        if (unlikely(!values[i])) { __Pyx_RaiseArgtupleInvalid("generar_horario_cython", 1, 1, 1, i); __PYX_ERR(0, 150, __pyx_L3_error) }
+        if (unlikely(!values[i])) { __Pyx_RaiseArgtupleInvalid("generar_horario_cython", 1, 1, 1, i); __PYX_ERR(0, 190, __pyx_L3_error) }
       }
     } else if (unlikely(__pyx_nargs != 1)) {
       goto __pyx_L5_argtuple_error;
     } else {
       values[0] = __Pyx_ArgRef_FASTCALL(__pyx_args, 0);
-      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 150, __pyx_L3_error)
+      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 190, __pyx_L3_error)
     }
     __pyx_v_data_json = ((PyObject*)values[0]);
   }
   goto __pyx_L6_skip;
   __pyx_L5_argtuple_error:;
-  __Pyx_RaiseArgtupleInvalid("generar_horario_cython", 1, 1, 1, __pyx_nargs); __PYX_ERR(0, 150, __pyx_L3_error)
+  __Pyx_RaiseArgtupleInvalid("generar_horario_cython", 1, 1, 1, __pyx_nargs); __PYX_ERR(0, 190, __pyx_L3_error)
   __pyx_L6_skip:;
   goto __pyx_L4_argument_unpacking_done;
   __pyx_L3_error:;
@@ -4366,7 +4705,7 @@ PyObject *__pyx_args, PyObject *__pyx_kwds
   __Pyx_RefNannyFinishContext();
   return NULL;
   __pyx_L4_argument_unpacking_done:;
-  if (unlikely(!__Pyx_ArgTypeTest(((PyObject *)__pyx_v_data_json), (&PyUnicode_Type), 1, "data_json", 1))) __PYX_ERR(0, 150, __pyx_L1_error)
+  if (unlikely(!__Pyx_ArgTypeTest(((PyObject *)__pyx_v_data_json), (&PyUnicode_Type), 1, "data_json", 1))) __PYX_ERR(0, 190, __pyx_L1_error)
   __pyx_r = __pyx_pf_12backtracking_generar_horario_cython(__pyx_self, __pyx_v_data_json);
 
   /* function exit code */
@@ -4386,24 +4725,24 @@ PyObject *__pyx_args, PyObject *__pyx_kwds
   return __pyx_r;
 }
 
-/* "backtracking.pyx":186
- * 
- *     # Ordenar solicitudes por horas (descendente)
- *     solicitudes.sort(key=lambda x: x['horas'], reverse=True)             # <<<<<<<<<<<<<<
+/* "backtracking.pyx":227
+ *     # Ordenar solicitudes: distribuir entre grupos para mejor asignacin
+ *     # Primero las que tienen menos horas para facilitar el backtracking
+ *     solicitudes.sort(key=lambda x: x['horas'])             # <<<<<<<<<<<<<<
  * 
  *     # Crear mapas para acceso rpido
 */
 
 /* Python wrapper */
-static PyObject *__pyx_pw_12backtracking_22generar_horario_cython_lambda(PyObject *__pyx_self, 
+static PyObject *__pyx_pw_12backtracking_22generar_horario_cython_lambda1(PyObject *__pyx_self, 
 #if CYTHON_METH_FASTCALL
 PyObject *const *__pyx_args, Py_ssize_t __pyx_nargs, PyObject *__pyx_kwds
 #else
 PyObject *__pyx_args, PyObject *__pyx_kwds
 #endif
 ); /*proto*/
-static PyMethodDef __pyx_mdef_12backtracking_22generar_horario_cython_lambda = {"lambda", (PyCFunction)(void(*)(void))(__Pyx_PyCFunction_FastCallWithKeywords)__pyx_pw_12backtracking_22generar_horario_cython_lambda, __Pyx_METH_FASTCALL|METH_KEYWORDS, 0};
-static PyObject *__pyx_pw_12backtracking_22generar_horario_cython_lambda(PyObject *__pyx_self, 
+static PyMethodDef __pyx_mdef_12backtracking_22generar_horario_cython_lambda1 = {"lambda1", (PyCFunction)(void(*)(void))(__Pyx_PyCFunction_FastCallWithKeywords)__pyx_pw_12backtracking_22generar_horario_cython_lambda1, __Pyx_METH_FASTCALL|METH_KEYWORDS, 0};
+static PyObject *__pyx_pw_12backtracking_22generar_horario_cython_lambda1(PyObject *__pyx_self, 
 #if CYTHON_METH_FASTCALL
 PyObject *const *__pyx_args, Py_ssize_t __pyx_nargs, PyObject *__pyx_kwds
 #else
@@ -4421,7 +4760,7 @@ PyObject *__pyx_args, PyObject *__pyx_kwds
   int __pyx_clineno = 0;
   PyObject *__pyx_r = 0;
   __Pyx_RefNannyDeclarations
-  __Pyx_RefNannySetupContext("lambda (wrapper)", 0);
+  __Pyx_RefNannySetupContext("lambda1 (wrapper)", 0);
   #if !CYTHON_METH_FASTCALL
   #if CYTHON_ASSUME_SAFE_SIZE
   __pyx_nargs = PyTuple_GET_SIZE(__pyx_args);
@@ -4433,43 +4772,43 @@ PyObject *__pyx_args, PyObject *__pyx_kwds
   {
     PyObject ** const __pyx_pyargnames[] = {&__pyx_mstate_global->__pyx_n_u_x,0};
     const Py_ssize_t __pyx_kwds_len = (__pyx_kwds) ? __Pyx_NumKwargs_FASTCALL(__pyx_kwds) : 0;
-    if (unlikely(__pyx_kwds_len) < 0) __PYX_ERR(0, 186, __pyx_L3_error)
+    if (unlikely(__pyx_kwds_len) < 0) __PYX_ERR(0, 227, __pyx_L3_error)
     if (__pyx_kwds_len > 0) {
       switch (__pyx_nargs) {
         case  1:
         values[0] = __Pyx_ArgRef_FASTCALL(__pyx_args, 0);
-        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 186, __pyx_L3_error)
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 227, __pyx_L3_error)
         CYTHON_FALLTHROUGH;
         case  0: break;
         default: goto __pyx_L5_argtuple_error;
       }
       const Py_ssize_t kwd_pos_args = __pyx_nargs;
-      if (__Pyx_ParseKeywords(__pyx_kwds, __pyx_kwvalues, __pyx_pyargnames, 0, values, kwd_pos_args, __pyx_kwds_len, "lambda", 0) < (0)) __PYX_ERR(0, 186, __pyx_L3_error)
+      if (__Pyx_ParseKeywords(__pyx_kwds, __pyx_kwvalues, __pyx_pyargnames, 0, values, kwd_pos_args, __pyx_kwds_len, "lambda1", 0) < (0)) __PYX_ERR(0, 227, __pyx_L3_error)
       for (Py_ssize_t i = __pyx_nargs; i < 1; i++) {
-        if (unlikely(!values[i])) { __Pyx_RaiseArgtupleInvalid("lambda", 1, 1, 1, i); __PYX_ERR(0, 186, __pyx_L3_error) }
+        if (unlikely(!values[i])) { __Pyx_RaiseArgtupleInvalid("lambda1", 1, 1, 1, i); __PYX_ERR(0, 227, __pyx_L3_error) }
       }
     } else if (unlikely(__pyx_nargs != 1)) {
       goto __pyx_L5_argtuple_error;
     } else {
       values[0] = __Pyx_ArgRef_FASTCALL(__pyx_args, 0);
-      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 186, __pyx_L3_error)
+      if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 227, __pyx_L3_error)
     }
     __pyx_v_x = values[0];
   }
   goto __pyx_L6_skip;
   __pyx_L5_argtuple_error:;
-  __Pyx_RaiseArgtupleInvalid("lambda", 1, 1, 1, __pyx_nargs); __PYX_ERR(0, 186, __pyx_L3_error)
+  __Pyx_RaiseArgtupleInvalid("lambda1", 1, 1, 1, __pyx_nargs); __PYX_ERR(0, 227, __pyx_L3_error)
   __pyx_L6_skip:;
   goto __pyx_L4_argument_unpacking_done;
   __pyx_L3_error:;
   for (Py_ssize_t __pyx_temp=0; __pyx_temp < (Py_ssize_t)(sizeof(values)/sizeof(values[0])); ++__pyx_temp) {
     Py_XDECREF(values[__pyx_temp]);
   }
-  __Pyx_AddTraceback("backtracking.generar_horario_cython.lambda", __pyx_clineno, __pyx_lineno, __pyx_filename);
+  __Pyx_AddTraceback("backtracking.generar_horario_cython.lambda1", __pyx_clineno, __pyx_lineno, __pyx_filename);
   __Pyx_RefNannyFinishContext();
   return NULL;
   __pyx_L4_argument_unpacking_done:;
-  __pyx_r = __pyx_lambda_funcdef_lambda(__pyx_self, __pyx_v_x);
+  __pyx_r = __pyx_lambda_funcdef_lambda1(__pyx_self, __pyx_v_x);
 
   /* function exit code */
   for (Py_ssize_t __pyx_temp=0; __pyx_temp < (Py_ssize_t)(sizeof(values)/sizeof(values[0])); ++__pyx_temp) {
@@ -4479,16 +4818,16 @@ PyObject *__pyx_args, PyObject *__pyx_kwds
   return __pyx_r;
 }
 
-static PyObject *__pyx_lambda_funcdef_lambda(CYTHON_UNUSED PyObject *__pyx_self, PyObject *__pyx_v_x) {
+static PyObject *__pyx_lambda_funcdef_lambda1(CYTHON_UNUSED PyObject *__pyx_self, PyObject *__pyx_v_x) {
   PyObject *__pyx_r = NULL;
   __Pyx_RefNannyDeclarations
   PyObject *__pyx_t_1 = NULL;
   int __pyx_lineno = 0;
   const char *__pyx_filename = NULL;
   int __pyx_clineno = 0;
-  __Pyx_RefNannySetupContext("lambda", 0);
+  __Pyx_RefNannySetupContext("lambda1", 0);
   __Pyx_XDECREF(__pyx_r);
-  __pyx_t_1 = __Pyx_PyObject_Dict_GetItem(__pyx_v_x, __pyx_mstate_global->__pyx_n_u_horas); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 186, __pyx_L1_error)
+  __pyx_t_1 = __Pyx_PyObject_Dict_GetItem(__pyx_v_x, __pyx_mstate_global->__pyx_n_u_horas); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 227, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_1);
   __pyx_r = __pyx_t_1;
   __pyx_t_1 = 0;
@@ -4497,7 +4836,7 @@ static PyObject *__pyx_lambda_funcdef_lambda(CYTHON_UNUSED PyObject *__pyx_self,
   /* function exit code */
   __pyx_L1_error:;
   __Pyx_XDECREF(__pyx_t_1);
-  __Pyx_AddTraceback("backtracking.generar_horario_cython.lambda", __pyx_clineno, __pyx_lineno, __pyx_filename);
+  __Pyx_AddTraceback("backtracking.generar_horario_cython.lambda1", __pyx_clineno, __pyx_lineno, __pyx_filename);
   __pyx_r = NULL;
   __pyx_L0:;
   __Pyx_XGIVEREF(__pyx_r);
@@ -4505,8 +4844,8 @@ static PyObject *__pyx_lambda_funcdef_lambda(CYTHON_UNUSED PyObject *__pyx_self,
   return __pyx_r;
 }
 
-/* "backtracking.pyx":150
- *     return try_assign(index + 1, solicitudes, horario_actual, docentes_map, grupos_map, days_names)
+/* "backtracking.pyx":190
+ *     try_assign(index + 1, solicitudes, horario_actual, docentes_map, grupos_map, days_names, total_assigned, total_required)
  * 
  * def generar_horario_cython(str data_json):             # <<<<<<<<<<<<<<
  *     """
@@ -4522,8 +4861,11 @@ static PyObject *__pyx_pf_12backtracking_generar_horario_cython(CYTHON_UNUSED Py
   PyObject *__pyx_v_docentes_map = 0;
   PyObject *__pyx_v_grupos_map = 0;
   PyObject *__pyx_v_horario_resultado = 0;
-  int __pyx_v_exito;
+  int __pyx_v_total_assigned[1];
+  int __pyx_v_total_required[1];
   PyObject *__pyx_v_sesion = NULL;
+  float __pyx_v_porcentaje;
+  PyObject *__pyx_v_grupos_cubiertos = 0;
   PyObject *__pyx_v_resultado = NULL;
   PyObject *__pyx_7genexpr__pyx_v_d = NULL;
   PyObject *__pyx_8genexpr1__pyx_v_g = NULL;
@@ -4536,12 +4878,14 @@ static PyObject *__pyx_pf_12backtracking_generar_horario_cython(CYTHON_UNUSED Py
   size_t __pyx_t_5;
   Py_ssize_t __pyx_t_6;
   int __pyx_t_7;
+  int __pyx_t_8;
+  PyObject *__pyx_t_9 = NULL;
   int __pyx_lineno = 0;
   const char *__pyx_filename = NULL;
   int __pyx_clineno = 0;
   __Pyx_RefNannySetupContext("generar_horario_cython", 0);
 
-  /* "backtracking.pyx":179
+  /* "backtracking.pyx":219
  *         El horario contiene todas las sesiones asignadas para TODOS los grupos
  *     """
  *     cdef dict data = json.loads(data_json)             # <<<<<<<<<<<<<<
@@ -4549,9 +4893,9 @@ static PyObject *__pyx_pf_12backtracking_generar_horario_cython(CYTHON_UNUSED Py
  *     cdef list docentes = data['docentes']
 */
   __pyx_t_2 = NULL;
-  __Pyx_GetModuleGlobalName(__pyx_t_3, __pyx_mstate_global->__pyx_n_u_json); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 179, __pyx_L1_error)
+  __Pyx_GetModuleGlobalName(__pyx_t_3, __pyx_mstate_global->__pyx_n_u_json); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 219, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_3);
-  __pyx_t_4 = __Pyx_PyObject_GetAttrStr(__pyx_t_3, __pyx_mstate_global->__pyx_n_u_loads); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 179, __pyx_L1_error)
+  __pyx_t_4 = __Pyx_PyObject_GetAttrStr(__pyx_t_3, __pyx_mstate_global->__pyx_n_u_loads); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 219, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_4);
   __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
   __pyx_t_5 = 1;
@@ -4571,14 +4915,14 @@ static PyObject *__pyx_pf_12backtracking_generar_horario_cython(CYTHON_UNUSED Py
     __pyx_t_1 = __Pyx_PyObject_FastCall((PyObject*)__pyx_t_4, __pyx_callargs+__pyx_t_5, (2-__pyx_t_5) | (__pyx_t_5*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
     __Pyx_XDECREF(__pyx_t_2); __pyx_t_2 = 0;
     __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
-    if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 179, __pyx_L1_error)
+    if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 219, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_1);
   }
-  if (!(likely(PyDict_CheckExact(__pyx_t_1))||((__pyx_t_1) == Py_None) || __Pyx_RaiseUnexpectedTypeError("dict", __pyx_t_1))) __PYX_ERR(0, 179, __pyx_L1_error)
+  if (!(likely(PyDict_CheckExact(__pyx_t_1))||((__pyx_t_1) == Py_None) || __Pyx_RaiseUnexpectedTypeError("dict", __pyx_t_1))) __PYX_ERR(0, 219, __pyx_L1_error)
   __pyx_v_data = ((PyObject*)__pyx_t_1);
   __pyx_t_1 = 0;
 
-  /* "backtracking.pyx":180
+  /* "backtracking.pyx":220
  *     """
  *     cdef dict data = json.loads(data_json)
  *     cdef list solicitudes = data['solicitudes']             # <<<<<<<<<<<<<<
@@ -4587,15 +4931,15 @@ static PyObject *__pyx_pf_12backtracking_generar_horario_cython(CYTHON_UNUSED Py
 */
   if (unlikely(__pyx_v_data == Py_None)) {
     PyErr_SetString(PyExc_TypeError, "'NoneType' object is not subscriptable");
-    __PYX_ERR(0, 180, __pyx_L1_error)
+    __PYX_ERR(0, 220, __pyx_L1_error)
   }
-  __pyx_t_1 = __Pyx_PyDict_GetItem(__pyx_v_data, __pyx_mstate_global->__pyx_n_u_solicitudes); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 180, __pyx_L1_error)
+  __pyx_t_1 = __Pyx_PyDict_GetItem(__pyx_v_data, __pyx_mstate_global->__pyx_n_u_solicitudes); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 220, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_1);
-  if (!(likely(PyList_CheckExact(__pyx_t_1))||((__pyx_t_1) == Py_None) || __Pyx_RaiseUnexpectedTypeError("list", __pyx_t_1))) __PYX_ERR(0, 180, __pyx_L1_error)
+  if (!(likely(PyList_CheckExact(__pyx_t_1))||((__pyx_t_1) == Py_None) || __Pyx_RaiseUnexpectedTypeError("list", __pyx_t_1))) __PYX_ERR(0, 220, __pyx_L1_error)
   __pyx_v_solicitudes = ((PyObject*)__pyx_t_1);
   __pyx_t_1 = 0;
 
-  /* "backtracking.pyx":181
+  /* "backtracking.pyx":221
  *     cdef dict data = json.loads(data_json)
  *     cdef list solicitudes = data['solicitudes']
  *     cdef list docentes = data['docentes']             # <<<<<<<<<<<<<<
@@ -4604,15 +4948,15 @@ static PyObject *__pyx_pf_12backtracking_generar_horario_cython(CYTHON_UNUSED Py
 */
   if (unlikely(__pyx_v_data == Py_None)) {
     PyErr_SetString(PyExc_TypeError, "'NoneType' object is not subscriptable");
-    __PYX_ERR(0, 181, __pyx_L1_error)
+    __PYX_ERR(0, 221, __pyx_L1_error)
   }
-  __pyx_t_1 = __Pyx_PyDict_GetItem(__pyx_v_data, __pyx_mstate_global->__pyx_n_u_docentes); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 181, __pyx_L1_error)
+  __pyx_t_1 = __Pyx_PyDict_GetItem(__pyx_v_data, __pyx_mstate_global->__pyx_n_u_docentes); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 221, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_1);
-  if (!(likely(PyList_CheckExact(__pyx_t_1))||((__pyx_t_1) == Py_None) || __Pyx_RaiseUnexpectedTypeError("list", __pyx_t_1))) __PYX_ERR(0, 181, __pyx_L1_error)
+  if (!(likely(PyList_CheckExact(__pyx_t_1))||((__pyx_t_1) == Py_None) || __Pyx_RaiseUnexpectedTypeError("list", __pyx_t_1))) __PYX_ERR(0, 221, __pyx_L1_error)
   __pyx_v_docentes = ((PyObject*)__pyx_t_1);
   __pyx_t_1 = 0;
 
-  /* "backtracking.pyx":182
+  /* "backtracking.pyx":222
  *     cdef list solicitudes = data['solicitudes']
  *     cdef list docentes = data['docentes']
  *     cdef list grupos = data['grupos']             # <<<<<<<<<<<<<<
@@ -4621,59 +4965,58 @@ static PyObject *__pyx_pf_12backtracking_generar_horario_cython(CYTHON_UNUSED Py
 */
   if (unlikely(__pyx_v_data == Py_None)) {
     PyErr_SetString(PyExc_TypeError, "'NoneType' object is not subscriptable");
-    __PYX_ERR(0, 182, __pyx_L1_error)
+    __PYX_ERR(0, 222, __pyx_L1_error)
   }
-  __pyx_t_1 = __Pyx_PyDict_GetItem(__pyx_v_data, __pyx_mstate_global->__pyx_n_u_grupos); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 182, __pyx_L1_error)
+  __pyx_t_1 = __Pyx_PyDict_GetItem(__pyx_v_data, __pyx_mstate_global->__pyx_n_u_grupos); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 222, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_1);
-  if (!(likely(PyList_CheckExact(__pyx_t_1))||((__pyx_t_1) == Py_None) || __Pyx_RaiseUnexpectedTypeError("list", __pyx_t_1))) __PYX_ERR(0, 182, __pyx_L1_error)
+  if (!(likely(PyList_CheckExact(__pyx_t_1))||((__pyx_t_1) == Py_None) || __Pyx_RaiseUnexpectedTypeError("list", __pyx_t_1))) __PYX_ERR(0, 222, __pyx_L1_error)
   __pyx_v_grupos = ((PyObject*)__pyx_t_1);
   __pyx_t_1 = 0;
 
-  /* "backtracking.pyx":183
+  /* "backtracking.pyx":223
  *     cdef list docentes = data['docentes']
  *     cdef list grupos = data['grupos']
  *     cdef list days_names = data['days']             # <<<<<<<<<<<<<<
  * 
- *     # Ordenar solicitudes por horas (descendente)
+ *     # Ordenar solicitudes: distribuir entre grupos para mejor asignacin
 */
   if (unlikely(__pyx_v_data == Py_None)) {
     PyErr_SetString(PyExc_TypeError, "'NoneType' object is not subscriptable");
-    __PYX_ERR(0, 183, __pyx_L1_error)
+    __PYX_ERR(0, 223, __pyx_L1_error)
   }
-  __pyx_t_1 = __Pyx_PyDict_GetItem(__pyx_v_data, __pyx_mstate_global->__pyx_n_u_days); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 183, __pyx_L1_error)
+  __pyx_t_1 = __Pyx_PyDict_GetItem(__pyx_v_data, __pyx_mstate_global->__pyx_n_u_days); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 223, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_1);
-  if (!(likely(PyList_CheckExact(__pyx_t_1))||((__pyx_t_1) == Py_None) || __Pyx_RaiseUnexpectedTypeError("list", __pyx_t_1))) __PYX_ERR(0, 183, __pyx_L1_error)
+  if (!(likely(PyList_CheckExact(__pyx_t_1))||((__pyx_t_1) == Py_None) || __Pyx_RaiseUnexpectedTypeError("list", __pyx_t_1))) __PYX_ERR(0, 223, __pyx_L1_error)
   __pyx_v_days_names = ((PyObject*)__pyx_t_1);
   __pyx_t_1 = 0;
 
-  /* "backtracking.pyx":186
- * 
- *     # Ordenar solicitudes por horas (descendente)
- *     solicitudes.sort(key=lambda x: x['horas'], reverse=True)             # <<<<<<<<<<<<<<
+  /* "backtracking.pyx":227
+ *     # Ordenar solicitudes: distribuir entre grupos para mejor asignacin
+ *     # Primero las que tienen menos horas para facilitar el backtracking
+ *     solicitudes.sort(key=lambda x: x['horas'])             # <<<<<<<<<<<<<<
  * 
  *     # Crear mapas para acceso rpido
 */
   __pyx_t_4 = __pyx_v_solicitudes;
   __Pyx_INCREF(__pyx_t_4);
-  __pyx_t_2 = __Pyx_CyFunction_New(&__pyx_mdef_12backtracking_22generar_horario_cython_lambda, 0, __pyx_mstate_global->__pyx_n_u_generar_horario_cython_locals_la, NULL, __pyx_mstate_global->__pyx_n_u_backtracking, __pyx_mstate_global->__pyx_d, ((PyObject *)__pyx_mstate_global->__pyx_codeobj_tab[0])); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 186, __pyx_L1_error)
+  __pyx_t_2 = __Pyx_CyFunction_New(&__pyx_mdef_12backtracking_22generar_horario_cython_lambda1, 0, __pyx_mstate_global->__pyx_n_u_generar_horario_cython_locals_la, NULL, __pyx_mstate_global->__pyx_n_u_backtracking, __pyx_mstate_global->__pyx_d, ((PyObject *)__pyx_mstate_global->__pyx_codeobj_tab[1])); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 227, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_2);
   __pyx_t_5 = 0;
   {
-    PyObject *__pyx_callargs[2 + ((CYTHON_VECTORCALL) ? 2 : 0)] = {__pyx_t_4, NULL};
-    __pyx_t_3 = __Pyx_MakeVectorcallBuilderKwds(2); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 186, __pyx_L1_error)
+    PyObject *__pyx_callargs[2 + ((CYTHON_VECTORCALL) ? 1 : 0)] = {__pyx_t_4, NULL};
+    __pyx_t_3 = __Pyx_MakeVectorcallBuilderKwds(1); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 227, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_3);
-    if (__Pyx_VectorcallBuilder_AddArg(__pyx_mstate_global->__pyx_n_u_key, __pyx_t_2, __pyx_t_3, __pyx_callargs+1, 0) < (0)) __PYX_ERR(0, 186, __pyx_L1_error)
-    if (__Pyx_VectorcallBuilder_AddArg(__pyx_mstate_global->__pyx_n_u_reverse, Py_True, __pyx_t_3, __pyx_callargs+1, 1) < (0)) __PYX_ERR(0, 186, __pyx_L1_error)
+    if (__Pyx_VectorcallBuilder_AddArg(__pyx_mstate_global->__pyx_n_u_key, __pyx_t_2, __pyx_t_3, __pyx_callargs+1, 0) < (0)) __PYX_ERR(0, 227, __pyx_L1_error)
     __pyx_t_1 = __Pyx_Object_VectorcallMethod_CallFromBuilder((PyObject*)__pyx_mstate_global->__pyx_n_u_sort, __pyx_callargs+__pyx_t_5, (1-__pyx_t_5) | (1*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET), __pyx_t_3);
     __Pyx_XDECREF(__pyx_t_4); __pyx_t_4 = 0;
     __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
     __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
-    if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 186, __pyx_L1_error)
+    if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 227, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_1);
   }
   __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
 
-  /* "backtracking.pyx":189
+  /* "backtracking.pyx":230
  * 
  *     # Crear mapas para acceso rpido
  *     cdef dict docentes_map = {d['id']: d for d in docentes}             # <<<<<<<<<<<<<<
@@ -4681,11 +5024,11 @@ static PyObject *__pyx_pf_12backtracking_generar_horario_cython(CYTHON_UNUSED Py
  * 
 */
   { /* enter inner scope */
-    __pyx_t_1 = PyDict_New(); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 189, __pyx_L5_error)
+    __pyx_t_1 = PyDict_New(); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 230, __pyx_L5_error)
     __Pyx_GOTREF(__pyx_t_1);
     if (unlikely(__pyx_v_docentes == Py_None)) {
       PyErr_SetString(PyExc_TypeError, "'NoneType' object is not iterable");
-      __PYX_ERR(0, 189, __pyx_L5_error)
+      __PYX_ERR(0, 230, __pyx_L5_error)
     }
     __pyx_t_3 = __pyx_v_docentes; __Pyx_INCREF(__pyx_t_3);
     __pyx_t_6 = 0;
@@ -4693,19 +5036,19 @@ static PyObject *__pyx_pf_12backtracking_generar_horario_cython(CYTHON_UNUSED Py
       {
         Py_ssize_t __pyx_temp = __Pyx_PyList_GET_SIZE(__pyx_t_3);
         #if !CYTHON_ASSUME_SAFE_SIZE
-        if (unlikely((__pyx_temp < 0))) __PYX_ERR(0, 189, __pyx_L5_error)
+        if (unlikely((__pyx_temp < 0))) __PYX_ERR(0, 230, __pyx_L5_error)
         #endif
         if (__pyx_t_6 >= __pyx_temp) break;
       }
       __pyx_t_2 = __Pyx_PyList_GetItemRefFast(__pyx_t_3, __pyx_t_6, __Pyx_ReferenceSharing_OwnStrongReference);
       ++__pyx_t_6;
-      if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 189, __pyx_L5_error)
+      if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 230, __pyx_L5_error)
       __Pyx_GOTREF(__pyx_t_2);
       __Pyx_XDECREF_SET(__pyx_7genexpr__pyx_v_d, __pyx_t_2);
       __pyx_t_2 = 0;
-      __pyx_t_2 = __Pyx_PyObject_Dict_GetItem(__pyx_7genexpr__pyx_v_d, __pyx_mstate_global->__pyx_n_u_id); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 189, __pyx_L5_error)
+      __pyx_t_2 = __Pyx_PyObject_Dict_GetItem(__pyx_7genexpr__pyx_v_d, __pyx_mstate_global->__pyx_n_u_id); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 230, __pyx_L5_error)
       __Pyx_GOTREF(__pyx_t_2);
-      if (unlikely(PyDict_SetItem(__pyx_t_1, (PyObject*)__pyx_t_2, (PyObject*)__pyx_7genexpr__pyx_v_d))) __PYX_ERR(0, 189, __pyx_L5_error)
+      if (unlikely(PyDict_SetItem(__pyx_t_1, (PyObject*)__pyx_t_2, (PyObject*)__pyx_7genexpr__pyx_v_d))) __PYX_ERR(0, 230, __pyx_L5_error)
       __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
     }
     __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
@@ -4719,7 +5062,7 @@ static PyObject *__pyx_pf_12backtracking_generar_horario_cython(CYTHON_UNUSED Py
   __pyx_v_docentes_map = ((PyObject*)__pyx_t_1);
   __pyx_t_1 = 0;
 
-  /* "backtracking.pyx":190
+  /* "backtracking.pyx":231
  *     # Crear mapas para acceso rpido
  *     cdef dict docentes_map = {d['id']: d for d in docentes}
  *     cdef dict grupos_map = {g['id']: g for g in grupos}             # <<<<<<<<<<<<<<
@@ -4727,11 +5070,11 @@ static PyObject *__pyx_pf_12backtracking_generar_horario_cython(CYTHON_UNUSED Py
  *     cdef list horario_resultado = []
 */
   { /* enter inner scope */
-    __pyx_t_1 = PyDict_New(); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 190, __pyx_L12_error)
+    __pyx_t_1 = PyDict_New(); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 231, __pyx_L12_error)
     __Pyx_GOTREF(__pyx_t_1);
     if (unlikely(__pyx_v_grupos == Py_None)) {
       PyErr_SetString(PyExc_TypeError, "'NoneType' object is not iterable");
-      __PYX_ERR(0, 190, __pyx_L12_error)
+      __PYX_ERR(0, 231, __pyx_L12_error)
     }
     __pyx_t_3 = __pyx_v_grupos; __Pyx_INCREF(__pyx_t_3);
     __pyx_t_6 = 0;
@@ -4739,19 +5082,19 @@ static PyObject *__pyx_pf_12backtracking_generar_horario_cython(CYTHON_UNUSED Py
       {
         Py_ssize_t __pyx_temp = __Pyx_PyList_GET_SIZE(__pyx_t_3);
         #if !CYTHON_ASSUME_SAFE_SIZE
-        if (unlikely((__pyx_temp < 0))) __PYX_ERR(0, 190, __pyx_L12_error)
+        if (unlikely((__pyx_temp < 0))) __PYX_ERR(0, 231, __pyx_L12_error)
         #endif
         if (__pyx_t_6 >= __pyx_temp) break;
       }
       __pyx_t_2 = __Pyx_PyList_GetItemRefFast(__pyx_t_3, __pyx_t_6, __Pyx_ReferenceSharing_OwnStrongReference);
       ++__pyx_t_6;
-      if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 190, __pyx_L12_error)
+      if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 231, __pyx_L12_error)
       __Pyx_GOTREF(__pyx_t_2);
       __Pyx_XDECREF_SET(__pyx_8genexpr1__pyx_v_g, __pyx_t_2);
       __pyx_t_2 = 0;
-      __pyx_t_2 = __Pyx_PyObject_Dict_GetItem(__pyx_8genexpr1__pyx_v_g, __pyx_mstate_global->__pyx_n_u_id); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 190, __pyx_L12_error)
+      __pyx_t_2 = __Pyx_PyObject_Dict_GetItem(__pyx_8genexpr1__pyx_v_g, __pyx_mstate_global->__pyx_n_u_id); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 231, __pyx_L12_error)
       __Pyx_GOTREF(__pyx_t_2);
-      if (unlikely(PyDict_SetItem(__pyx_t_1, (PyObject*)__pyx_t_2, (PyObject*)__pyx_8genexpr1__pyx_v_g))) __PYX_ERR(0, 190, __pyx_L12_error)
+      if (unlikely(PyDict_SetItem(__pyx_t_1, (PyObject*)__pyx_t_2, (PyObject*)__pyx_8genexpr1__pyx_v_g))) __PYX_ERR(0, 231, __pyx_L12_error)
       __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
     }
     __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
@@ -4765,29 +5108,46 @@ static PyObject *__pyx_pf_12backtracking_generar_horario_cython(CYTHON_UNUSED Py
   __pyx_v_grupos_map = ((PyObject*)__pyx_t_1);
   __pyx_t_1 = 0;
 
-  /* "backtracking.pyx":192
+  /* "backtracking.pyx":233
  *     cdef dict grupos_map = {g['id']: g for g in grupos}
  * 
  *     cdef list horario_resultado = []             # <<<<<<<<<<<<<<
- *     cdef bint exito = try_assign(0, solicitudes, horario_resultado,
- *                                  docentes_map, grupos_map, days_names)
+ *     cdef int total_assigned[1]
+ *     cdef int total_required[1]
 */
-  __pyx_t_1 = PyList_New(0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 192, __pyx_L1_error)
+  __pyx_t_1 = PyList_New(0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 233, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_1);
   __pyx_v_horario_resultado = ((PyObject*)__pyx_t_1);
   __pyx_t_1 = 0;
 
-  /* "backtracking.pyx":193
- * 
- *     cdef list horario_resultado = []
- *     cdef bint exito = try_assign(0, solicitudes, horario_resultado,             # <<<<<<<<<<<<<<
- *                                  docentes_map, grupos_map, days_names)
+  /* "backtracking.pyx":236
+ *     cdef int total_assigned[1]
+ *     cdef int total_required[1]
+ *     total_assigned[0] = 0             # <<<<<<<<<<<<<<
+ *     total_required[0] = 0
  * 
 */
-  __pyx_t_7 = __pyx_f_12backtracking_try_assign(0, __pyx_v_solicitudes, __pyx_v_horario_resultado, __pyx_v_docentes_map, __pyx_v_grupos_map, __pyx_v_days_names); if (unlikely(__pyx_t_7 == ((int)-1) && PyErr_Occurred())) __PYX_ERR(0, 193, __pyx_L1_error)
-  __pyx_v_exito = __pyx_t_7;
+  (__pyx_v_total_assigned[0]) = 0;
 
-  /* "backtracking.pyx":197
+  /* "backtracking.pyx":237
+ *     cdef int total_required[1]
+ *     total_assigned[0] = 0
+ *     total_required[0] = 0             # <<<<<<<<<<<<<<
+ * 
+ *     # Procesar TODAS las solicitudes
+*/
+  (__pyx_v_total_required[0]) = 0;
+
+  /* "backtracking.pyx":240
+ * 
+ *     # Procesar TODAS las solicitudes
+ *     try_assign(0, solicitudes, horario_resultado,             # <<<<<<<<<<<<<<
+ *                docentes_map, grupos_map, days_names, total_assigned, total_required)
+ * 
+*/
+  __pyx_f_12backtracking_try_assign(0, __pyx_v_solicitudes, __pyx_v_horario_resultado, __pyx_v_docentes_map, __pyx_v_grupos_map, __pyx_v_days_names, __pyx_v_total_assigned, __pyx_v_total_required); if (unlikely(PyErr_Occurred())) __PYX_ERR(0, 240, __pyx_L1_error)
+
+  /* "backtracking.pyx":244
  * 
  *     # Convertir day_idx a nombre de da
  *     for sesion in horario_resultado:             # <<<<<<<<<<<<<<
@@ -4800,18 +5160,18 @@ static PyObject *__pyx_pf_12backtracking_generar_horario_cython(CYTHON_UNUSED Py
     {
       Py_ssize_t __pyx_temp = __Pyx_PyList_GET_SIZE(__pyx_t_1);
       #if !CYTHON_ASSUME_SAFE_SIZE
-      if (unlikely((__pyx_temp < 0))) __PYX_ERR(0, 197, __pyx_L1_error)
+      if (unlikely((__pyx_temp < 0))) __PYX_ERR(0, 244, __pyx_L1_error)
       #endif
       if (__pyx_t_6 >= __pyx_temp) break;
     }
     __pyx_t_3 = __Pyx_PyList_GetItemRefFast(__pyx_t_1, __pyx_t_6, __Pyx_ReferenceSharing_OwnStrongReference);
     ++__pyx_t_6;
-    if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 197, __pyx_L1_error)
+    if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 244, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_3);
     __Pyx_XDECREF_SET(__pyx_v_sesion, __pyx_t_3);
     __pyx_t_3 = 0;
 
-    /* "backtracking.pyx":198
+    /* "backtracking.pyx":245
  *     # Convertir day_idx a nombre de da
  *     for sesion in horario_resultado:
  *         sesion['day'] = days_names[sesion['day_idx']]             # <<<<<<<<<<<<<<
@@ -4820,26 +5180,26 @@ static PyObject *__pyx_pf_12backtracking_generar_horario_cython(CYTHON_UNUSED Py
 */
     if (unlikely(__pyx_v_days_names == Py_None)) {
       PyErr_SetString(PyExc_TypeError, "'NoneType' object is not subscriptable");
-      __PYX_ERR(0, 198, __pyx_L1_error)
+      __PYX_ERR(0, 245, __pyx_L1_error)
     }
-    __pyx_t_3 = __Pyx_PyObject_Dict_GetItem(__pyx_v_sesion, __pyx_mstate_global->__pyx_n_u_day_idx); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 198, __pyx_L1_error)
+    __pyx_t_3 = __Pyx_PyObject_Dict_GetItem(__pyx_v_sesion, __pyx_mstate_global->__pyx_n_u_day_idx); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 245, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_3);
-    __pyx_t_2 = __Pyx_PyObject_GetItem(__pyx_v_days_names, __pyx_t_3); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 198, __pyx_L1_error)
+    __pyx_t_2 = __Pyx_PyObject_GetItem(__pyx_v_days_names, __pyx_t_3); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 245, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_2);
     __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
-    if (unlikely((PyObject_SetItem(__pyx_v_sesion, __pyx_mstate_global->__pyx_n_u_day, __pyx_t_2) < 0))) __PYX_ERR(0, 198, __pyx_L1_error)
+    if (unlikely((PyObject_SetItem(__pyx_v_sesion, __pyx_mstate_global->__pyx_n_u_day, __pyx_t_2) < 0))) __PYX_ERR(0, 245, __pyx_L1_error)
     __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
 
-    /* "backtracking.pyx":199
+    /* "backtracking.pyx":246
  *     for sesion in horario_resultado:
  *         sesion['day'] = days_names[sesion['day_idx']]
  *         del sesion['day_idx']             # <<<<<<<<<<<<<<
  * 
- *     resultado = {
+ *     # Calcular porcentaje de completitud
 */
-    if (unlikely((PyObject_DelItem(__pyx_v_sesion, __pyx_mstate_global->__pyx_n_u_day_idx) < 0))) __PYX_ERR(0, 199, __pyx_L1_error)
+    if (unlikely((PyObject_DelItem(__pyx_v_sesion, __pyx_mstate_global->__pyx_n_u_day_idx) < 0))) __PYX_ERR(0, 246, __pyx_L1_error)
 
-    /* "backtracking.pyx":197
+    /* "backtracking.pyx":244
  * 
  *     # Convertir day_idx a nombre de da
  *     for sesion in horario_resultado:             # <<<<<<<<<<<<<<
@@ -4849,69 +5209,244 @@ static PyObject *__pyx_pf_12backtracking_generar_horario_cython(CYTHON_UNUSED Py
   }
   __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
 
-  /* "backtracking.pyx":202
+  /* "backtracking.pyx":249
+ * 
+ *     # Calcular porcentaje de completitud
+ *     cdef float porcentaje = 0.0             # <<<<<<<<<<<<<<
+ *     if total_required[0] > 0:
+ *         porcentaje = (float(total_assigned[0]) / float(total_required[0])) * 100.0
+*/
+  __pyx_v_porcentaje = 0.0;
+
+  /* "backtracking.pyx":250
+ *     # Calcular porcentaje de completitud
+ *     cdef float porcentaje = 0.0
+ *     if total_required[0] > 0:             # <<<<<<<<<<<<<<
+ *         porcentaje = (float(total_assigned[0]) / float(total_required[0])) * 100.0
+ * 
+*/
+  __pyx_t_7 = ((__pyx_v_total_required[0]) > 0);
+  if (__pyx_t_7) {
+
+    /* "backtracking.pyx":251
+ *     cdef float porcentaje = 0.0
+ *     if total_required[0] > 0:
+ *         porcentaje = (float(total_assigned[0]) / float(total_required[0])) * 100.0             # <<<<<<<<<<<<<<
+ * 
+ *     # Calcular grupos cubiertos
+*/
+    if (unlikely(((double)(__pyx_v_total_required[0])) == 0)) {
+      PyErr_SetString(PyExc_ZeroDivisionError, "float division");
+      __PYX_ERR(0, 251, __pyx_L1_error)
+    }
+    __pyx_v_porcentaje = ((((double)(__pyx_v_total_assigned[0])) / ((double)(__pyx_v_total_required[0]))) * 100.0);
+
+    /* "backtracking.pyx":250
+ *     # Calcular porcentaje de completitud
+ *     cdef float porcentaje = 0.0
+ *     if total_required[0] > 0:             # <<<<<<<<<<<<<<
+ *         porcentaje = (float(total_assigned[0]) / float(total_required[0])) * 100.0
+ * 
+*/
+  }
+
+  /* "backtracking.pyx":254
+ * 
+ *     # Calcular grupos cubiertos
+ *     cdef set grupos_cubiertos = set()             # <<<<<<<<<<<<<<
+ *     for sesion in horario_resultado:
+ *         grupos_cubiertos.add(sesion['grupoId'])
+*/
+  __pyx_t_1 = PySet_New(0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 254, __pyx_L1_error)
+  __Pyx_GOTREF(__pyx_t_1);
+  __pyx_v_grupos_cubiertos = ((PyObject*)__pyx_t_1);
+  __pyx_t_1 = 0;
+
+  /* "backtracking.pyx":255
+ *     # Calcular grupos cubiertos
+ *     cdef set grupos_cubiertos = set()
+ *     for sesion in horario_resultado:             # <<<<<<<<<<<<<<
+ *         grupos_cubiertos.add(sesion['grupoId'])
+ * 
+*/
+  __pyx_t_1 = __pyx_v_horario_resultado; __Pyx_INCREF(__pyx_t_1);
+  __pyx_t_6 = 0;
+  for (;;) {
+    {
+      Py_ssize_t __pyx_temp = __Pyx_PyList_GET_SIZE(__pyx_t_1);
+      #if !CYTHON_ASSUME_SAFE_SIZE
+      if (unlikely((__pyx_temp < 0))) __PYX_ERR(0, 255, __pyx_L1_error)
+      #endif
+      if (__pyx_t_6 >= __pyx_temp) break;
+    }
+    __pyx_t_2 = __Pyx_PyList_GetItemRefFast(__pyx_t_1, __pyx_t_6, __Pyx_ReferenceSharing_OwnStrongReference);
+    ++__pyx_t_6;
+    if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 255, __pyx_L1_error)
+    __Pyx_GOTREF(__pyx_t_2);
+    __Pyx_XDECREF_SET(__pyx_v_sesion, __pyx_t_2);
+    __pyx_t_2 = 0;
+
+    /* "backtracking.pyx":256
+ *     cdef set grupos_cubiertos = set()
+ *     for sesion in horario_resultado:
+ *         grupos_cubiertos.add(sesion['grupoId'])             # <<<<<<<<<<<<<<
  * 
  *     resultado = {
- *         'success': exito,             # <<<<<<<<<<<<<<
- *         'horario': horario_resultado
- *     }
 */
-  __pyx_t_1 = __Pyx_PyDict_NewPresized(2); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 202, __pyx_L1_error)
+    __pyx_t_2 = __Pyx_PyObject_Dict_GetItem(__pyx_v_sesion, __pyx_mstate_global->__pyx_n_u_grupoId); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 256, __pyx_L1_error)
+    __Pyx_GOTREF(__pyx_t_2);
+    __pyx_t_8 = PySet_Add(__pyx_v_grupos_cubiertos, __pyx_t_2); if (unlikely(__pyx_t_8 == ((int)-1))) __PYX_ERR(0, 256, __pyx_L1_error)
+    __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
+
+    /* "backtracking.pyx":255
+ *     # Calcular grupos cubiertos
+ *     cdef set grupos_cubiertos = set()
+ *     for sesion in horario_resultado:             # <<<<<<<<<<<<<<
+ *         grupos_cubiertos.add(sesion['grupoId'])
+ * 
+*/
+  }
+  __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
+
+  /* "backtracking.pyx":259
+ * 
+ *     resultado = {
+ *         'success': porcentaje >= 70.0,  # Considerar xito si se logra al menos 70%             # <<<<<<<<<<<<<<
+ *         'horario': horario_resultado,
+ *         'stats': {
+*/
+  __pyx_t_1 = __Pyx_PyDict_NewPresized(3); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 259, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_1);
-  __pyx_t_2 = __Pyx_PyBool_FromLong(__pyx_v_exito); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 202, __pyx_L1_error)
+  __pyx_t_2 = __Pyx_PyBool_FromLong((__pyx_v_porcentaje >= 70.0)); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 259, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_2);
-  if (PyDict_SetItem(__pyx_t_1, __pyx_mstate_global->__pyx_n_u_success, __pyx_t_2) < (0)) __PYX_ERR(0, 202, __pyx_L1_error)
+  if (PyDict_SetItem(__pyx_t_1, __pyx_mstate_global->__pyx_n_u_success, __pyx_t_2) < (0)) __PYX_ERR(0, 259, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
 
-  /* "backtracking.pyx":203
+  /* "backtracking.pyx":260
  *     resultado = {
- *         'success': exito,
- *         'horario': horario_resultado             # <<<<<<<<<<<<<<
- *     }
- * 
+ *         'success': porcentaje >= 70.0,  # Considerar xito si se logra al menos 70%
+ *         'horario': horario_resultado,             # <<<<<<<<<<<<<<
+ *         'stats': {
+ *             'sesiones_asignadas': total_assigned[0],
 */
-  if (PyDict_SetItem(__pyx_t_1, __pyx_mstate_global->__pyx_n_u_horario, __pyx_v_horario_resultado) < (0)) __PYX_ERR(0, 202, __pyx_L1_error)
+  if (PyDict_SetItem(__pyx_t_1, __pyx_mstate_global->__pyx_n_u_horario, __pyx_v_horario_resultado) < (0)) __PYX_ERR(0, 259, __pyx_L1_error)
+
+  /* "backtracking.pyx":262
+ *         'horario': horario_resultado,
+ *         'stats': {
+ *             'sesiones_asignadas': total_assigned[0],             # <<<<<<<<<<<<<<
+ *             'sesiones_requeridas': total_required[0],
+ *             'porcentaje_completitud': round(porcentaje, 2),
+*/
+  __pyx_t_2 = __Pyx_PyDict_NewPresized(5); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 262, __pyx_L1_error)
+  __Pyx_GOTREF(__pyx_t_2);
+  __pyx_t_3 = __Pyx_PyLong_From_int((__pyx_v_total_assigned[0])); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 262, __pyx_L1_error)
+  __Pyx_GOTREF(__pyx_t_3);
+  if (PyDict_SetItem(__pyx_t_2, __pyx_mstate_global->__pyx_n_u_sesiones_asignadas, __pyx_t_3) < (0)) __PYX_ERR(0, 262, __pyx_L1_error)
+  __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
+
+  /* "backtracking.pyx":263
+ *         'stats': {
+ *             'sesiones_asignadas': total_assigned[0],
+ *             'sesiones_requeridas': total_required[0],             # <<<<<<<<<<<<<<
+ *             'porcentaje_completitud': round(porcentaje, 2),
+ *             'grupos_cubiertos': len(grupos_cubiertos),
+*/
+  __pyx_t_3 = __Pyx_PyLong_From_int((__pyx_v_total_required[0])); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 263, __pyx_L1_error)
+  __Pyx_GOTREF(__pyx_t_3);
+  if (PyDict_SetItem(__pyx_t_2, __pyx_mstate_global->__pyx_n_u_sesiones_requeridas, __pyx_t_3) < (0)) __PYX_ERR(0, 262, __pyx_L1_error)
+  __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
+
+  /* "backtracking.pyx":264
+ *             'sesiones_asignadas': total_assigned[0],
+ *             'sesiones_requeridas': total_required[0],
+ *             'porcentaje_completitud': round(porcentaje, 2),             # <<<<<<<<<<<<<<
+ *             'grupos_cubiertos': len(grupos_cubiertos),
+ *             'total_grupos': len(grupos_map)
+*/
+  __pyx_t_4 = NULL;
+  __pyx_t_9 = PyFloat_FromDouble(__pyx_v_porcentaje); if (unlikely(!__pyx_t_9)) __PYX_ERR(0, 264, __pyx_L1_error)
+  __Pyx_GOTREF(__pyx_t_9);
+  __pyx_t_5 = 1;
+  {
+    PyObject *__pyx_callargs[3] = {__pyx_t_4, __pyx_t_9, __pyx_mstate_global->__pyx_int_2};
+    __pyx_t_3 = __Pyx_PyObject_FastCall((PyObject*)__pyx_builtin_round, __pyx_callargs+__pyx_t_5, (3-__pyx_t_5) | (__pyx_t_5*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
+    __Pyx_XDECREF(__pyx_t_4); __pyx_t_4 = 0;
+    __Pyx_DECREF(__pyx_t_9); __pyx_t_9 = 0;
+    if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 264, __pyx_L1_error)
+    __Pyx_GOTREF(__pyx_t_3);
+  }
+  if (PyDict_SetItem(__pyx_t_2, __pyx_mstate_global->__pyx_n_u_porcentaje_completitud, __pyx_t_3) < (0)) __PYX_ERR(0, 262, __pyx_L1_error)
+  __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
+
+  /* "backtracking.pyx":265
+ *             'sesiones_requeridas': total_required[0],
+ *             'porcentaje_completitud': round(porcentaje, 2),
+ *             'grupos_cubiertos': len(grupos_cubiertos),             # <<<<<<<<<<<<<<
+ *             'total_grupos': len(grupos_map)
+ *         }
+*/
+  __pyx_t_6 = __Pyx_PySet_GET_SIZE(__pyx_v_grupos_cubiertos); if (unlikely(__pyx_t_6 == ((Py_ssize_t)-1))) __PYX_ERR(0, 265, __pyx_L1_error)
+  __pyx_t_3 = PyLong_FromSsize_t(__pyx_t_6); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 265, __pyx_L1_error)
+  __Pyx_GOTREF(__pyx_t_3);
+  if (PyDict_SetItem(__pyx_t_2, __pyx_mstate_global->__pyx_n_u_grupos_cubiertos, __pyx_t_3) < (0)) __PYX_ERR(0, 262, __pyx_L1_error)
+  __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
+
+  /* "backtracking.pyx":266
+ *             'porcentaje_completitud': round(porcentaje, 2),
+ *             'grupos_cubiertos': len(grupos_cubiertos),
+ *             'total_grupos': len(grupos_map)             # <<<<<<<<<<<<<<
+ *         }
+ *     }
+*/
+  __pyx_t_6 = PyDict_Size(__pyx_v_grupos_map); if (unlikely(__pyx_t_6 == ((Py_ssize_t)-1))) __PYX_ERR(0, 266, __pyx_L1_error)
+  __pyx_t_3 = PyLong_FromSsize_t(__pyx_t_6); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 266, __pyx_L1_error)
+  __Pyx_GOTREF(__pyx_t_3);
+  if (PyDict_SetItem(__pyx_t_2, __pyx_mstate_global->__pyx_n_u_total_grupos, __pyx_t_3) < (0)) __PYX_ERR(0, 262, __pyx_L1_error)
+  __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
+  if (PyDict_SetItem(__pyx_t_1, __pyx_mstate_global->__pyx_n_u_stats, __pyx_t_2) < (0)) __PYX_ERR(0, 259, __pyx_L1_error)
+  __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
   __pyx_v_resultado = ((PyObject*)__pyx_t_1);
   __pyx_t_1 = 0;
 
-  /* "backtracking.pyx":206
+  /* "backtracking.pyx":270
  *     }
  * 
  *     return json.dumps(resultado)             # <<<<<<<<<<<<<<
 */
   __Pyx_XDECREF(__pyx_r);
   __pyx_t_2 = NULL;
-  __Pyx_GetModuleGlobalName(__pyx_t_3, __pyx_mstate_global->__pyx_n_u_json); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 206, __pyx_L1_error)
+  __Pyx_GetModuleGlobalName(__pyx_t_3, __pyx_mstate_global->__pyx_n_u_json); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 270, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_3);
-  __pyx_t_4 = __Pyx_PyObject_GetAttrStr(__pyx_t_3, __pyx_mstate_global->__pyx_n_u_dumps); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 206, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_t_4);
+  __pyx_t_9 = __Pyx_PyObject_GetAttrStr(__pyx_t_3, __pyx_mstate_global->__pyx_n_u_dumps); if (unlikely(!__pyx_t_9)) __PYX_ERR(0, 270, __pyx_L1_error)
+  __Pyx_GOTREF(__pyx_t_9);
   __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
   __pyx_t_5 = 1;
   #if CYTHON_UNPACK_METHODS
-  if (unlikely(PyMethod_Check(__pyx_t_4))) {
-    __pyx_t_2 = PyMethod_GET_SELF(__pyx_t_4);
+  if (unlikely(PyMethod_Check(__pyx_t_9))) {
+    __pyx_t_2 = PyMethod_GET_SELF(__pyx_t_9);
     assert(__pyx_t_2);
-    PyObject* __pyx__function = PyMethod_GET_FUNCTION(__pyx_t_4);
+    PyObject* __pyx__function = PyMethod_GET_FUNCTION(__pyx_t_9);
     __Pyx_INCREF(__pyx_t_2);
     __Pyx_INCREF(__pyx__function);
-    __Pyx_DECREF_SET(__pyx_t_4, __pyx__function);
+    __Pyx_DECREF_SET(__pyx_t_9, __pyx__function);
     __pyx_t_5 = 0;
   }
   #endif
   {
     PyObject *__pyx_callargs[2] = {__pyx_t_2, __pyx_v_resultado};
-    __pyx_t_1 = __Pyx_PyObject_FastCall((PyObject*)__pyx_t_4, __pyx_callargs+__pyx_t_5, (2-__pyx_t_5) | (__pyx_t_5*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
+    __pyx_t_1 = __Pyx_PyObject_FastCall((PyObject*)__pyx_t_9, __pyx_callargs+__pyx_t_5, (2-__pyx_t_5) | (__pyx_t_5*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
     __Pyx_XDECREF(__pyx_t_2); __pyx_t_2 = 0;
-    __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
-    if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 206, __pyx_L1_error)
+    __Pyx_DECREF(__pyx_t_9); __pyx_t_9 = 0;
+    if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 270, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_1);
   }
   __pyx_r = __pyx_t_1;
   __pyx_t_1 = 0;
   goto __pyx_L0;
 
-  /* "backtracking.pyx":150
- *     return try_assign(index + 1, solicitudes, horario_actual, docentes_map, grupos_map, days_names)
+  /* "backtracking.pyx":190
+ *     try_assign(index + 1, solicitudes, horario_actual, docentes_map, grupos_map, days_names, total_assigned, total_required)
  * 
  * def generar_horario_cython(str data_json):             # <<<<<<<<<<<<<<
  *     """
@@ -4924,6 +5459,7 @@ static PyObject *__pyx_pf_12backtracking_generar_horario_cython(CYTHON_UNUSED Py
   __Pyx_XDECREF(__pyx_t_2);
   __Pyx_XDECREF(__pyx_t_3);
   __Pyx_XDECREF(__pyx_t_4);
+  __Pyx_XDECREF(__pyx_t_9);
   __Pyx_AddTraceback("backtracking.generar_horario_cython", __pyx_clineno, __pyx_lineno, __pyx_filename);
   __pyx_r = NULL;
   __pyx_L0:;
@@ -4936,6 +5472,7 @@ static PyObject *__pyx_pf_12backtracking_generar_horario_cython(CYTHON_UNUSED Py
   __Pyx_XDECREF(__pyx_v_grupos_map);
   __Pyx_XDECREF(__pyx_v_horario_resultado);
   __Pyx_XDECREF(__pyx_v_sesion);
+  __Pyx_XDECREF(__pyx_v_grupos_cubiertos);
   __Pyx_XDECREF(__pyx_v_resultado);
   __Pyx_XDECREF(__pyx_7genexpr__pyx_v_d);
   __Pyx_XDECREF(__pyx_8genexpr1__pyx_v_g);
@@ -5325,19 +5862,19 @@ __Pyx_RefNannySetupContext("PyInit_backtracking", 0);
   if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_json, __pyx_t_2) < (0)) __PYX_ERR(0, 8, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
 
-  /* "backtracking.pyx":150
- *     return try_assign(index + 1, solicitudes, horario_actual, docentes_map, grupos_map, days_names)
+  /* "backtracking.pyx":190
+ *     try_assign(index + 1, solicitudes, horario_actual, docentes_map, grupos_map, days_names, total_assigned, total_required)
  * 
  * def generar_horario_cython(str data_json):             # <<<<<<<<<<<<<<
  *     """
  *     Funcin principal que genera el horario usando backtracking optimizado con Cython.
 */
-  __pyx_t_2 = __Pyx_CyFunction_New(&__pyx_mdef_12backtracking_1generar_horario_cython, 0, __pyx_mstate_global->__pyx_n_u_generar_horario_cython, NULL, __pyx_mstate_global->__pyx_n_u_backtracking, __pyx_mstate_global->__pyx_d, ((PyObject *)__pyx_mstate_global->__pyx_codeobj_tab[1])); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 150, __pyx_L1_error)
+  __pyx_t_2 = __Pyx_CyFunction_New(&__pyx_mdef_12backtracking_1generar_horario_cython, 0, __pyx_mstate_global->__pyx_n_u_generar_horario_cython, NULL, __pyx_mstate_global->__pyx_n_u_backtracking, __pyx_mstate_global->__pyx_d, ((PyObject *)__pyx_mstate_global->__pyx_codeobj_tab[2])); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 190, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_2);
   #if CYTHON_COMPILING_IN_CPYTHON && PY_VERSION_HEX >= 0x030E0000
   PyUnstable_Object_EnableDeferredRefcount(__pyx_t_2);
   #endif
-  if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_generar_horario_cython, __pyx_t_2) < (0)) __PYX_ERR(0, 150, __pyx_L1_error)
+  if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_generar_horario_cython, __pyx_t_2) < (0)) __PYX_ERR(0, 190, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
 
   /* "backtracking.pyx":1
@@ -5386,8 +5923,11 @@ __Pyx_RefNannySetupContext("PyInit_backtracking", 0);
 
 static int __Pyx_InitCachedBuiltins(__pyx_mstatetype *__pyx_mstate) {
   CYTHON_UNUSED_VAR(__pyx_mstate);
+  __pyx_builtin_round = __Pyx_GetBuiltinName(__pyx_mstate->__pyx_n_u_round); if (!__pyx_builtin_round) __PYX_ERR(0, 264, __pyx_L1_error)
 
   /* Cached unbound methods */
+  __pyx_mstate->__pyx_umethod_PyDict_Type_get.type = (PyObject*)&PyDict_Type;
+  __pyx_mstate->__pyx_umethod_PyDict_Type_get.method_name = &__pyx_mstate->__pyx_n_u_get;
   __pyx_mstate->__pyx_umethod_PyDict_Type_items.type = (PyObject*)&PyDict_Type;
   __pyx_mstate->__pyx_umethod_PyDict_Type_items.method_name = &__pyx_mstate->__pyx_n_u_items;
   __pyx_mstate->__pyx_umethod_PyDict_Type_pop.type = (PyObject*)&PyDict_Type;
@@ -5397,6 +5937,8 @@ static int __Pyx_InitCachedBuiltins(__pyx_mstatetype *__pyx_mstate) {
   __pyx_mstate->__pyx_umethod_PyList_Type_pop.type = (PyObject*)&PyList_Type;
   __pyx_mstate->__pyx_umethod_PyList_Type_pop.method_name = &__pyx_mstate->__pyx_n_u_pop;
   return 0;
+  __pyx_L1_error:;
+  return -1;
 }
 /* #### Code section: cached_constants ### */
 
@@ -5404,39 +5946,65 @@ static int __Pyx_InitCachedConstants(__pyx_mstatetype *__pyx_mstate) {
   __Pyx_RefNannyDeclarations
   CYTHON_UNUSED_VAR(__pyx_mstate);
   __Pyx_RefNannySetupContext("__Pyx_InitCachedConstants", 0);
+
+  /* "backtracking.pyx":173
+ *     import random
+ *     # Ordenar por prioridad primero, luego aleatorizar dentro de cada prioridad
+ *     candidatos.sort(key=lambda x: x.get('priority', 999))             # <<<<<<<<<<<<<<
+ * 
+ *     cdef list parcial = []
+*/
+  __pyx_mstate_global->__pyx_tuple[0] = PyTuple_Pack(2, __pyx_mstate_global->__pyx_n_u_priority, __pyx_mstate_global->__pyx_int_999); if (unlikely(!__pyx_mstate_global->__pyx_tuple[0])) __PYX_ERR(0, 173, __pyx_L1_error)
+  __Pyx_GOTREF(__pyx_mstate_global->__pyx_tuple[0]);
+  __Pyx_GIVEREF(__pyx_mstate_global->__pyx_tuple[0]);
+  #if CYTHON_IMMORTAL_CONSTANTS
+  {
+    PyObject **table = __pyx_mstate->__pyx_tuple;
+    for (Py_ssize_t i=0; i<1; ++i) {
+      #if CYTHON_COMPILING_IN_CPYTHON_FREETHREADING
+      Py_SET_REFCNT(table[i], _Py_IMMORTAL_REFCNT_LOCAL);
+      #else
+      Py_SET_REFCNT(table[i], _Py_IMMORTAL_INITIAL_REFCNT);
+      #endif
+    }
+  }
+  #endif
   __Pyx_RefNannyFinishContext();
   return 0;
+  __pyx_L1_error:;
+  __Pyx_RefNannyFinishContext();
+  return -1;
 }
 /* #### Code section: init_constants ### */
 
 static int __Pyx_InitConstants(__pyx_mstatetype *__pyx_mstate) {
   CYTHON_UNUSED_VAR(__pyx_mstate);
   {
-    const struct { const unsigned int length: 8; } index[] = {{1},{179},{1},{8},{16},{8},{20},{18},{6},{12},{17},{18},{1},{4},{9},{3},{7},{4},{10},{5},{4},{9},{8},{12},{5},{5},{8},{1},{22},{40},{7},{6},{10},{5},{7},{17},{5},{4},{2},{13},{5},{4},{3},{8},{5},{8},{9},{8},{10},{8},{3},{12},{6},{9},{7},{6},{12},{10},{7},{11},{11},{4},{7},{8},{5},{6},{1},{8},{195}};
-    #if (CYTHON_COMPRESS_STRINGS) == 2 /* compression: bz2 (719 bytes) */
-const char* const cstring = "BZh91AY&SY\235Lt\364\000\000=\177\373\347\365m\275p\203\247U\257#v\000\277\377\377d@@@@@@@@@@@\000@\000@\002]#\010Y\210\246iL\024\374\2213\323T<\246\0100\232mG\224\014\231\006\232z\t\246\030\232\200jO@&Sh\0054\332\217H4\000\000\000\000\000\000\3209\204\321\221\241\241\220\30242\032h\320\001\210\311\220\014 \030\006\232M\023A0\t\251\352O\"d\320\006\200\014\200\000\001\241\351\246Q\223\204\370\277\251\250\363l\330\020\305\004\333@\203\300\243V\265\254\036\210P\301^\317\225\307iR\203\361&\276\255pf\222\371\245\0264\032s\004\3078\225u\333W\352AN\215O\270cm\030\312\3456;;\336\n(\017\342c\301azlr\331\325^\251\022 S\264\311\024\301T'e)+\364\032\265s)\204\014\203\255\\D\\\366\330\243\003N\357=|\331\364\272\032\313\213O(X\005S\3047!\206w\300\021\025g$JJM\2145\352\215\037\342\010_\241\023\033;6\3766N)\003\237Fn9\202\204\250\343\024\223\214\332\037%G\010<\016\r\361\220u\302A\232\252\357~J\2304\003 \313p\021\324a@p\202\312\207\2540\254\\\326\372\253\t\"\251\211\350\270\202@s#\210\"lX]}\221\225\352\314\352\321{\014\322\253\354\211$\243?$4\307P\272RH%:[!\322 \322J\036*A\236r\372\304\246\252\003-\262P\034CY\322[\n\"\006P\271z%\211\231A\276N\027\006\264\3528\216pT\260\007\003\273\031\247\243\035\200\347B\360&\230\200\207\270#\025l\240\"z\226Ab\374D\260\360%81!\251eX($\236L$\022pF\006K\214\240\200\301\226\250\337\004\270?:\301\311@\2454P\316\300\035\367\022\034\246U@\327\206a.\223d\224\207Y=\220&\333H\253\205\332\023\307\204F\010\367\t\320\033\350i\236\370O\020\013\006;\311\332\231\244\275F8\271\345\243b\222'2<\\\3555\3261\232\\\322\306\303O\020h1B\206d\221\310\340g\312\016aHt\354q/\260,\220 \340&4t\231Q\261A\254\276\036\226\320\240\246\260\257\325\017\327\032p\3530:\265\002+4Vm\242\001-\026\225Au\221)\033\274\340\300\200\240\223\200\204\312\005\352\243\202|\231C\346?\023\303\036|D\347\213N\367\013\251\377o\313\333\037$\301\272M\310B\310u\334Q_[`q\313+\324\236s\312L\223\3037\"\267\204\375\0337\266\364\355\335\235l\305F\254\036X\203\221\377\213\271\"\234(HN\246:z\000";
-    PyObject *data = __Pyx_DecompressString(cstring, 719, 2);
+    const struct { const unsigned int length: 9; } index[] = {{1},{179},{1},{8},{16},{8},{20},{18},{12},{17},{18},{1},{4},{9},{3},{7},{4},{10},{5},{4},{9},{8},{12},{5},{8},{1},{22},{40},{3},{7},{6},{16},{10},{5},{7},{17},{5},{4},{2},{13},{5},{4},{3},{8},{5},{8},{9},{8},{10},{8},{3},{10},{22},{8},{12},{6},{9},{5},{6},{18},{19},{12},{10},{11},{11},{4},{5},{7},{8},{14},{12},{14},{28},{5},{6},{1},{8},{12},{345}};
+    #if (CYTHON_COMPRESS_STRINGS) == 2 /* compression: bz2 (906 bytes) */
+const char* const cstring = "BZh91AY&SY\343T\364!\000\000_\177\377\357\365\377\377}\2037]\257%w\004\277\377\377a@@@@@@@@@@@@@\000@\000@\002\371\331\024\000\354\342&\202#\022zjf\223z\223\365'\2424m@\000\000\000\000\323\324\320d\332\236\243OC\325\010\251\345\006\231\032\000\001\240\000\000\001\241\246\200\006\200\000\006\200\010\232bI0F&#M\001\223!\201\014&\206\231\001\240\014\230\232a\2414d\032\t\220M&\004\020\247\265&\311=M\006\010\000`\000\200\300\232h6\232\032\231\032\021\031B\252\315\344\306\274\244D\r\216|\340\000&\351@\017t\002\205\213\006)E\250\367\360\034\002(\014\377D\210\t\336\220\013\034\n4\013b\031\232,V!\010X\232\303\356\335\376[\364\376[\244x\312>hr@q\326\252\216\364\303\332Z\206:\215B.l2?\353\355\376,\236\216\360QvR\256\341\031\\3L8\272\371\340C\014\256`\024\312\257u\020U\022P\003\221\223%\206\300\342\002\024\2130iv\035\327\337qHz\035\006\355 \340\350:\202,\023\\\350\006\230\006Q\210\241Pg\252T\3100>\302D\342-\211\245\240h\007\n\207\016 \357\257c\304\030\232AI%5\002\203\027/\\\253\306`\303\257\220\304\316\363!\362\340?\236[\212`ro\333\321\260 +\357L}\324&Q>\221\250y^\r\240\007\010\337\342=\321\271\244H\256L1\324\027v\340\245\255\242\030\206;\200\313\343\200\264)o](U\361\232B\264\006S/@\2141\236\235\022\270y\307)\301\271\215\013\"T2\0242q\2529U\302\251$\302\342QR\026\340\360?Z\242\243\225x\004\310M\303DlL\357\270`\354b\267+\025\207\005\240\234\n\242\376={\334\\\375{5\215\270\201gQF\222\302\341\2149\220\324`\224W\3408\351\226e\352R\216\343\226\272Q\244\242\315A6P\t\251\222V\233h\371\310$N\2606\233\346`@\277\322B\245\262\300A\363\210B\210\314\322\"\300.R$\233\033A\021\320i@\211\370e!.\t\304\326R\311(\034 \006\035/\236L\3442\017\214P\255+\213~\260\\\306i\314\201\234\014\"$\324\201\204\203\006\201P\314\251\264\362\272\206\026\314\030\316\334\261\302\252\0067\277\014b7\200\332i`\300\231D\310\031\214\306\210\025\031\352\222\002\331\300\312\007\250\203\327\346\253\303J\rb\230U\2326*\246(\014\303\034\230dr\347c\210\240\233\231\211\226:'\300\031\334\301\030cD\214\311\230\233\210\322\315""\326X\r\001t\t\200\214\212mx\212@\\\366\001ySIE\204\234l\226\026\246\320\212\364\234m-\252\224\247\016\3149m\025=$\266\363R\346\026\247>w\2202D\002j5\303f@\231\024X\347\022R\260P\3050%\004W\201\016\213\263!\033\327\317\260\007\341Y\210\341\323A\014\201\220k\204\030w\327\217\024\2406\372\203\330\3660A\360]\233\226,\276o\333W\213x\006?\252 \211\341(\277\245Z\267\227n\3415\206\352l\004\201$x\257\302\027\351\222\227w\365\r\253o`\342\\R\347;e\334\271\321jx*r\334\341\303\230\2728\270`h\233\265\253\246\345\344$4 <\304H\235\2148\250\216\304\332a\232\277\305\334\221N\024$8\325=\010@";
+    PyObject *data = __Pyx_DecompressString(cstring, 906, 2);
     if (unlikely(!data)) __PYX_ERR(0, 1, __pyx_L1_error)
     const char* const bytes = __Pyx_PyBytes_AsString(data);
     #if !CYTHON_ASSUME_SAFE_MACROS
     if (likely(bytes)); else { Py_DECREF(data); __PYX_ERR(0, 1, __pyx_L1_error) }
     #endif
-    #elif (CYTHON_COMPRESS_STRINGS) != 0 /* compression: zlib (636 bytes) */
-const char* const cstring = "x\332mRMO\0331\020%Rh)BU\021\210\212\266\252\234^8\021\024)\255*TQ\241R\244\034\212\000\321\363\310YO\022\303\306^<v\224\225z\3501\307=\356q\2179\346\330\237\321c\216\374\004~B\307\341C\034\272\262\307\343\331\367f\3547\336?\261\036\205\037H/\276\345~`\215\320$\024\246\272\213NzLsA\336\351\304\243\213 #N\277\237\356\266?\267\2054J8\274\304\304\223\240\320MRI\204$lOt\203N\2756\302\347\031RStz\"\267A\030D%\274\025\031\343\236\022\374\000\215 \364\321\021;\322\030\353\245\327\326\000\323\265\351\357\010\245\035\027\321#\214\354c\231\0226\277J\245\200\201\330\225\311\225wl\030\331\314\3621'$\346\356\002\234\346c\236G|p8\301\261?\307\236\244\334$\3326\023\353l\340\363!\311\220\312\216z\232\003`q,\350\243\327\036\207q\313@\320|\032F,\312)%\275\214\023.\311\032%s\036\240\325\230\027\212\023\214\034\"\2518\224\226\244l\202\306cG\335;\017\001\202\241\314T\030f\204c\355-@/\230\004\240\337G\303\272;\030X\266\332B\262\350\311\377\243\315/\251MX\220\003v\344\260\253\344A\337\205\314v\324b\241;\033\353\014$yy\317}H\341\220B\3127Y\004h`\203\323\n4\301\243<Q\000\212w\274\302\374!\177j\245\"\340\224\254\010[~\024\232\025d'2\370\022C\253B\212\300_T\001 \263\031\300u\220\351\335\326\361\243\261\303\307\312\016G\350\270e\030{\006\300\217\340\236\306\236\342\2061\212\006\241\327K\221l\252\023\355\203\352\250G\227[m\235\247\220$\354\001\260\244\236mp\306\216d\032\220\306\345\233\252U\035Vg\277k\267\373K\313[\305E\271U^W\265y\375]yT\325\252\365y}\273\334,\317J9\257\277.|\331*\017\347\365\267e;bn\237--\277\232\204\342\260\270\370\273\2757\035\317\256c\344}\004\363\357\347\225\233nN\177\316\032\021\3174\016\367\253\363\312O?\316j7\365\017\025\307\267\212K.\261Q\375\230\255\317\033{\323_\177Z1\301\213\311j\321\230\257\274\234\310I^\256V\215\352\323t}\312\201\265\311q\321(Z7\365\345\371\312F\321Z\230\210_\233\264'\243\342\254\220\377\000e^ny";
-    PyObject *data = __Pyx_DecompressString(cstring, 636, 1);
+    #elif (CYTHON_COMPRESS_STRINGS) != 0 /* compression: zlib (822 bytes) */
+const char* const cstring = "x\332mRKo\0337\020\266P\271Q\002!\251\222\324}9\005\225\004\311\311\002T\310E\221\026.\214<\000\001\205a\005IN\005\010j9\226\350\254\310\025\037\206\366\022\344\250\343\036y\344q\217{\354\321\307\034{\334c~\202\177B\206\222\345\006H\027\273\334\341\360\373f>\316\314\223#e\201\330)\263\344in\247J\022a\010\207T\214A3\013iN\214\325\"\261\240#H\222\343\347\307{\203\337\006\204IN4\234Bb\r1n\234\244\314\0300D\235\220\261\023\251\025\222\330<\003\323#\303\023\222+G$\000'V\221\014q\237\023\354\024$1`\243A\0363)\225eV(I\221.\344\3441\341Bc\022q\006\221\375\202\245\006z\1772\316)\002a\314\222\267V\343\202\310^\226/0\240A\356\036\245\307\371\002\277g(\234\036\301\302\276\204\023fr\231\010\325K\224V\016\365\201\371\234M\351J\020\235\200\025\026fq\213\020*P\007\"V\2118g\226\305\217\236\032%9\313\361\245\202/\360g\342G%\233\201\341\361\345\202\031\256\022\220\026\206\374\322\3308\014\235\261\214\273Yf(=q2\241t2\001\211\305\326t\252p\025\212&\253F\374\277\267\367G\252\022\254\302\001\032l6\346\354\000%O\264\313\324\220\257~f\275\322\304\215\005h{\265\307\254Sf,\273\014\267\211\252\301\270\024\357\265r\230\251rZp*\220\276)S,\207\2117~\013\371&e\252\030G\3713\206\365\301\025\207C\260!G#2\024\272\024w)P|bM(\315T\226)\035\257\317N\341?\013\223\314\2624V\334\361\014\305hasJ\347\216\245k\232\306!S\263+\205(Hrl1vx\275b-\231\021\023\211]1W\036\rs\207z\320E)\316\325\245\002\2648\316\000\0062*\025I\3148\344W&\216\215\322\026\213c\215qI\202[J\261S\026W\034\307\024\263\3044\300\327\273uA\327v\314\206\003\312\255\316/Q_6\310:-\325\031K\035\230\205\3771\364\303a\030\371\033\241\033\006a^\266\253\303\367\215\213'[\333;\305+\277\343\347\241Q7w\375\263\320\010\235\272\371\203\277\353G\236\325\315\357\n\353\373\376\260n\376\344\007\021s\321\332\332\376f\351\212C$u.\276\336\332\3769\342\360\344Z\320\345\335\362u\325\215Pd\240{\022^\006[\356W\215\217\315\373\241\033\301w\212n\261\3571\321\355\265\021}\267\226li\212=?\257o\335\363\177\227\273\377\356\077\077\037\305\203\353\313\033E\267n\335\304\363|""\245\372\327\262S\242\243\275|\201\354~\204\334\213\312\256\275\177W\214\212\304\337\366\375\272\265S\000f?*\273\345\240\324\325\267\025\253\336\235\217\316\341\303/\037V1\037\206~\335l\255\003\177\357\233(\363M,\313\307\346v\335\272S\374\356\023\274<\032\030\350z\335\276\037zU\243\352\324\355\007\341\240\352\340\315\332\217\002\224\375\362\257\177\032u\233\204\257\"\263n\357\372\247\233\302\264\227\203\345\031ja\237\000\246'\350\315";
+    PyObject *data = __Pyx_DecompressString(cstring, 822, 1);
     if (unlikely(!data)) __PYX_ERR(0, 1, __pyx_L1_error)
     const char* const bytes = __Pyx_PyBytes_AsString(data);
     #if !CYTHON_ASSUME_SAFE_MACROS
     if (likely(bytes)); else { Py_DECREF(data); __PYX_ERR(0, 1, __pyx_L1_error) }
     #endif
-    #else /* compression: none (933 bytes) */
-const char* const bytes = ":Note that Cython is deliberately stricter than PEP-484 and rejects subclasses of builtin types. If you need to pass subclasses then set the 'annotation_typing' directive to False.?add_notebacktracking.pyxsession-__Pyx_PyDict_NextRefasyncio.coroutinesaulaIdbacktracking__class_getitem__cline_in_tracebackddatadata_jsondayday_idxdaysdays_namesdesdediasdocenteIddocentesdocentes_mapdumpsexito__func__ggenerar_horario_cythongenerar_horario_cython.<locals>.<lambda>grupoIdgruposgrupos_maphastahorariohorario_resultadohorashourid_is_coroutineitemsjsonkey<lambda>loads__main__materiaIdmatutino__module____name__pop__qualname__randomresultadoreversesesion__set_name__setdefaultshufflesolicitudIdsolicitudessortsuccess__test__turnovaluesx\230\032\2401\240A\240Q\200\001\360:\000\005\026\220T\230\026\230q\240\001\330\004\034\230D\240\001\240\021\330\004\031\230\024\230Q\230a\330\004\027\220t\2301\230A\330\004\033\2304\230q\240\001\360\006\000\005\020\210u\220A\220T\320\031/\250x\260q\360\006\000\005\036\230Q\230a\230q\240\007\240r\250\024\250U\260!\330\004\033\2301\230A\230Q\230g\240R\240t\2505\260\001\340\004\"\240!\330\004\026\220j\240\001\240\023\240M\260\021\330!/\250|\2701\360\006\000\005\t\210\n\220!\330\010\016\210a\210y\230\n\240!\2406\250\021\250!\330\010\014\210F\220!\2201\340\004\005\330\010\023\2201\330\010\023\2201\360\006\000\005\014\2104\210v\220Q\220a";
+    #else /* compression: none (1244 bytes) */
+const char* const bytes = ":Note that Cython is deliberately stricter than PEP-484 and rejects subclasses of builtin types. If you need to pass subclasses then set the 'annotation_typing' directive to False.?add_notebacktracking.pyxsession-__Pyx_PyDict_NextRefasyncio.coroutinesbacktracking__class_getitem__cline_in_tracebackddatadata_jsondayday_idxdaysdays_namesdesdediasdocenteIddocentesdocentes_mapdumps__func__ggenerar_horario_cythongenerar_horario_cython.<locals>.<lambda>getgrupoIdgruposgrupos_cubiertosgrupos_maphastahorariohorario_resultadohorashourid_is_coroutineitemsjsonkey<lambda>loads__main__materiaIdmatutino__module____name__popporcentajeporcentaje_completitudpriority__qualname__randomresultadoroundsesionsesiones_asignadassesiones_requeridas__set_name__setdefaultsolicitudIdsolicitudessortstatssuccess__test__total_assignedtotal_grupostotal_requiredtry_assign.<locals>.<lambda>turnovaluesx\230\032\2401\240A\240Q\230\n\240!\2404\240q\250\014\260A\200\001\360:\000\005\026\220T\230\026\230q\240\001\330\004\034\230D\240\001\240\021\330\004\031\230\024\230Q\230a\330\004\027\220t\2301\230A\330\004\033\2304\230q\240\001\360\010\000\005\020\210u\220A\220T\230\021\360\006\000\005\036\230Q\230a\230q\240\007\240r\250\024\250U\260!\330\004\033\2301\230A\230Q\230g\240R\240t\2505\260\001\340\004\"\240!\360\006\000\005\023\220!\2205\230\001\330\004\022\220!\2205\230\001\360\006\000\005\017\210a\210s\220-\230q\330\017\035\230\\\250\034\3205E\300Q\360\006\000\005\t\210\n\220!\330\010\016\210a\210y\230\n\240!\2406\250\021\250!\330\010\014\210F\220!\2201\360\006\000\005\035\230A\330\004\007\200~\220Q\220c\230\022\2301\330\010\026\220e\2301\230N\250!\2504\250r\260\025\260a\260~\300Q\300e\3102\310Q\360\006\000\005$\2401\330\004\010\210\n\220!\330\010\030\230\004\230A\230V\2401\240A\340\004\005\330\010\023\220;\230c\240\021\330\010\023\2201\330\010\t\330\014\"\240.\260\001\260\021\330\014#\240>\260\021\260!\330\014&\240e\2501\250L\270\001\330\014 \240\003\2401\240A\330\014\034\230C\230q\240\001\360\010\000""\005\014\2104\210v\220Q\220a";
     PyObject *data = NULL;
     CYTHON_UNUSED_VAR(__Pyx_DecompressString);
     #endif
     PyObject **stringtab = __pyx_mstate->__pyx_string_tab;
     Py_ssize_t pos = 0;
-    for (int i = 0; i < 67; i++) {
+    for (int i = 0; i < 76; i++) {
       Py_ssize_t bytes_length = index[i].length;
       PyObject *string = PyUnicode_DecodeUTF8(bytes + pos, bytes_length, NULL);
       if (likely(string) && i >= 6) PyUnicode_InternInPlace(&string);
@@ -5447,7 +6015,7 @@ const char* const bytes = ":Note that Cython is deliberately stricter than PEP-4
       stringtab[i] = string;
       pos += bytes_length;
     }
-    for (int i = 67; i < 69; i++) {
+    for (int i = 76; i < 79; i++) {
       Py_ssize_t bytes_length = index[i].length;
       PyObject *string = PyBytes_FromStringAndSize(bytes + pos, bytes_length);
       stringtab[i] = string;
@@ -5458,15 +6026,15 @@ const char* const bytes = ":Note that Cython is deliberately stricter than PEP-4
       }
     }
     Py_XDECREF(data);
-    for (Py_ssize_t i = 0; i < 69; i++) {
+    for (Py_ssize_t i = 0; i < 79; i++) {
       if (unlikely(PyObject_Hash(stringtab[i]) == -1)) {
         __PYX_ERR(0, 1, __pyx_L1_error)
       }
     }
     #if CYTHON_IMMORTAL_CONSTANTS
     {
-      PyObject **table = stringtab + 67;
-      for (Py_ssize_t i=0; i<2; ++i) {
+      PyObject **table = stringtab + 76;
+      for (Py_ssize_t i=0; i<3; ++i) {
         #if CYTHON_COMPILING_IN_CPYTHON_FREETHREADING
         Py_SET_REFCNT(table[i], _Py_IMMORTAL_REFCNT_LOCAL);
         #else
@@ -5476,6 +6044,27 @@ const char* const bytes = ":Note that Cython is deliberately stricter than PEP-4
     }
     #endif
   }
+  {
+    PyObject **numbertab = __pyx_mstate->__pyx_number_tab + 0;
+    int8_t const cint_constants_1[] = {1,2,3};
+    int16_t const cint_constants_2[] = {999};
+    for (int i = 0; i < 4; i++) {
+      numbertab[i] = PyLong_FromLong((i < 3 ? cint_constants_1[i - 0] : cint_constants_2[i - 3]));
+      if (unlikely(!numbertab[i])) __PYX_ERR(0, 1, __pyx_L1_error)
+    }
+  }
+  #if CYTHON_IMMORTAL_CONSTANTS
+  {
+    PyObject **table = __pyx_mstate->__pyx_number_tab;
+    for (Py_ssize_t i=0; i<4; ++i) {
+      #if CYTHON_COMPILING_IN_CPYTHON_FREETHREADING
+      Py_SET_REFCNT(table[i], _Py_IMMORTAL_REFCNT_LOCAL);
+      #else
+      Py_SET_REFCNT(table[i], _Py_IMMORTAL_INITIAL_REFCNT);
+      #endif
+    }
+  }
+  #endif
   return 0;
   __pyx_L1_error:;
   return -1;
@@ -5485,7 +6074,7 @@ typedef struct {
     unsigned int argcount : 1;
     unsigned int num_posonly_args : 1;
     unsigned int num_kwonly_args : 1;
-    unsigned int nlocals : 4;
+    unsigned int nlocals : 5;
     unsigned int flags : 10;
     unsigned int first_line : 8;
 } __Pyx_PyCode_New_function_description;
@@ -5504,14 +6093,19 @@ static int __Pyx_CreateCodeObjects(__pyx_mstatetype *__pyx_mstate) {
   PyObject* tuple_dedup_map = PyDict_New();
   if (unlikely(!tuple_dedup_map)) return -1;
   {
-    const __Pyx_PyCode_New_function_description descr = {1, 0, 0, 1, (unsigned int)(CO_OPTIMIZED|CO_NEWLOCALS), 186};
+    const __Pyx_PyCode_New_function_description descr = {1, 0, 0, 1, (unsigned int)(CO_OPTIMIZED|CO_NEWLOCALS), 173};
     PyObject* const varnames[] = {__pyx_mstate->__pyx_n_u_x};
-    __pyx_mstate_global->__pyx_codeobj_tab[0] = __Pyx_PyCode_New(descr, varnames, __pyx_mstate->__pyx_kp_u_backtracking_pyx, __pyx_mstate->__pyx_n_u_lambda, __pyx_mstate->__pyx_kp_b_iso88591_1AQ, tuple_dedup_map); if (unlikely(!__pyx_mstate_global->__pyx_codeobj_tab[0])) goto bad;
+    __pyx_mstate_global->__pyx_codeobj_tab[0] = __Pyx_PyCode_New(descr, varnames, __pyx_mstate->__pyx_kp_u_backtracking_pyx, __pyx_mstate->__pyx_n_u_lambda, __pyx_mstate->__pyx_kp_b_iso88591_4q_A, tuple_dedup_map); if (unlikely(!__pyx_mstate_global->__pyx_codeobj_tab[0])) goto bad;
   }
   {
-    const __Pyx_PyCode_New_function_description descr = {1, 0, 0, 14, (unsigned int)(CO_OPTIMIZED|CO_NEWLOCALS), 150};
-    PyObject* const varnames[] = {__pyx_mstate->__pyx_n_u_data_json, __pyx_mstate->__pyx_n_u_data, __pyx_mstate->__pyx_n_u_solicitudes, __pyx_mstate->__pyx_n_u_docentes, __pyx_mstate->__pyx_n_u_grupos, __pyx_mstate->__pyx_n_u_days_names, __pyx_mstate->__pyx_n_u_docentes_map, __pyx_mstate->__pyx_n_u_grupos_map, __pyx_mstate->__pyx_n_u_horario_resultado, __pyx_mstate->__pyx_n_u_exito, __pyx_mstate->__pyx_n_u_sesion, __pyx_mstate->__pyx_n_u_resultado, __pyx_mstate->__pyx_n_u_d, __pyx_mstate->__pyx_n_u_g};
-    __pyx_mstate_global->__pyx_codeobj_tab[1] = __Pyx_PyCode_New(descr, varnames, __pyx_mstate->__pyx_kp_u_backtracking_pyx, __pyx_mstate->__pyx_n_u_generar_horario_cython, __pyx_mstate->__pyx_kp_b_iso88591_T_q_D_Qa_t1A_4q_uAT_xq_Qaq_r_U, tuple_dedup_map); if (unlikely(!__pyx_mstate_global->__pyx_codeobj_tab[1])) goto bad;
+    const __Pyx_PyCode_New_function_description descr = {1, 0, 0, 1, (unsigned int)(CO_OPTIMIZED|CO_NEWLOCALS), 227};
+    PyObject* const varnames[] = {__pyx_mstate->__pyx_n_u_x};
+    __pyx_mstate_global->__pyx_codeobj_tab[1] = __Pyx_PyCode_New(descr, varnames, __pyx_mstate->__pyx_kp_u_backtracking_pyx, __pyx_mstate->__pyx_n_u_lambda, __pyx_mstate->__pyx_kp_b_iso88591_1AQ, tuple_dedup_map); if (unlikely(!__pyx_mstate_global->__pyx_codeobj_tab[1])) goto bad;
+  }
+  {
+    const __Pyx_PyCode_New_function_description descr = {1, 0, 0, 17, (unsigned int)(CO_OPTIMIZED|CO_NEWLOCALS), 190};
+    PyObject* const varnames[] = {__pyx_mstate->__pyx_n_u_data_json, __pyx_mstate->__pyx_n_u_data, __pyx_mstate->__pyx_n_u_solicitudes, __pyx_mstate->__pyx_n_u_docentes, __pyx_mstate->__pyx_n_u_grupos, __pyx_mstate->__pyx_n_u_days_names, __pyx_mstate->__pyx_n_u_docentes_map, __pyx_mstate->__pyx_n_u_grupos_map, __pyx_mstate->__pyx_n_u_horario_resultado, __pyx_mstate->__pyx_n_u_total_assigned, __pyx_mstate->__pyx_n_u_total_required, __pyx_mstate->__pyx_n_u_sesion, __pyx_mstate->__pyx_n_u_porcentaje, __pyx_mstate->__pyx_n_u_grupos_cubiertos, __pyx_mstate->__pyx_n_u_resultado, __pyx_mstate->__pyx_n_u_d, __pyx_mstate->__pyx_n_u_g};
+    __pyx_mstate_global->__pyx_codeobj_tab[2] = __Pyx_PyCode_New(descr, varnames, __pyx_mstate->__pyx_kp_u_backtracking_pyx, __pyx_mstate->__pyx_n_u_generar_horario_cython, __pyx_mstate->__pyx_kp_b_iso88591_T_q_D_Qa_t1A_4q_uAT_Qaq_r_U_1AQ, tuple_dedup_map); if (unlikely(!__pyx_mstate_global->__pyx_codeobj_tab[2])) goto bad;
   }
   Py_DECREF(tuple_dedup_map);
   return 0;
@@ -5589,6 +6183,155 @@ end:
     return (__Pyx_RefNannyAPIStruct *)r;
 }
 #endif
+
+/* PyErrExceptionMatches (used by PyObjectGetAttrStrNoError) */
+#if CYTHON_FAST_THREAD_STATE
+static int __Pyx_PyErr_ExceptionMatchesTuple(PyObject *exc_type, PyObject *tuple) {
+    Py_ssize_t i, n;
+    n = PyTuple_GET_SIZE(tuple);
+    for (i=0; i<n; i++) {
+        if (exc_type == PyTuple_GET_ITEM(tuple, i)) return 1;
+    }
+    for (i=0; i<n; i++) {
+        if (__Pyx_PyErr_GivenExceptionMatches(exc_type, PyTuple_GET_ITEM(tuple, i))) return 1;
+    }
+    return 0;
+}
+static CYTHON_INLINE int __Pyx_PyErr_ExceptionMatchesInState(PyThreadState* tstate, PyObject* err) {
+    int result;
+    PyObject *exc_type;
+#if PY_VERSION_HEX >= 0x030C00A6
+    PyObject *current_exception = tstate->current_exception;
+    if (unlikely(!current_exception)) return 0;
+    exc_type = (PyObject*) Py_TYPE(current_exception);
+    if (exc_type == err) return 1;
+#else
+    exc_type = tstate->curexc_type;
+    if (exc_type == err) return 1;
+    if (unlikely(!exc_type)) return 0;
+#endif
+    #if CYTHON_AVOID_BORROWED_REFS
+    Py_INCREF(exc_type);
+    #endif
+    if (unlikely(PyTuple_Check(err))) {
+        result = __Pyx_PyErr_ExceptionMatchesTuple(exc_type, err);
+    } else {
+        result = __Pyx_PyErr_GivenExceptionMatches(exc_type, err);
+    }
+    #if CYTHON_AVOID_BORROWED_REFS
+    Py_DECREF(exc_type);
+    #endif
+    return result;
+}
+#endif
+
+/* PyErrFetchRestore (used by PyObjectGetAttrStrNoError) */
+#if CYTHON_FAST_THREAD_STATE
+static CYTHON_INLINE void __Pyx_ErrRestoreInState(PyThreadState *tstate, PyObject *type, PyObject *value, PyObject *tb) {
+#if PY_VERSION_HEX >= 0x030C00A6
+    PyObject *tmp_value;
+    assert(type == NULL || (value != NULL && type == (PyObject*) Py_TYPE(value)));
+    if (value) {
+        #if CYTHON_COMPILING_IN_CPYTHON
+        if (unlikely(((PyBaseExceptionObject*) value)->traceback != tb))
+        #endif
+            PyException_SetTraceback(value, tb);
+    }
+    tmp_value = tstate->current_exception;
+    tstate->current_exception = value;
+    Py_XDECREF(tmp_value);
+    Py_XDECREF(type);
+    Py_XDECREF(tb);
+#else
+    PyObject *tmp_type, *tmp_value, *tmp_tb;
+    tmp_type = tstate->curexc_type;
+    tmp_value = tstate->curexc_value;
+    tmp_tb = tstate->curexc_traceback;
+    tstate->curexc_type = type;
+    tstate->curexc_value = value;
+    tstate->curexc_traceback = tb;
+    Py_XDECREF(tmp_type);
+    Py_XDECREF(tmp_value);
+    Py_XDECREF(tmp_tb);
+#endif
+}
+static CYTHON_INLINE void __Pyx_ErrFetchInState(PyThreadState *tstate, PyObject **type, PyObject **value, PyObject **tb) {
+#if PY_VERSION_HEX >= 0x030C00A6
+    PyObject* exc_value;
+    exc_value = tstate->current_exception;
+    tstate->current_exception = 0;
+    *value = exc_value;
+    *type = NULL;
+    *tb = NULL;
+    if (exc_value) {
+        *type = (PyObject*) Py_TYPE(exc_value);
+        Py_INCREF(*type);
+        #if CYTHON_COMPILING_IN_CPYTHON
+        *tb = ((PyBaseExceptionObject*) exc_value)->traceback;
+        Py_XINCREF(*tb);
+        #else
+        *tb = PyException_GetTraceback(exc_value);
+        #endif
+    }
+#else
+    *type = tstate->curexc_type;
+    *value = tstate->curexc_value;
+    *tb = tstate->curexc_traceback;
+    tstate->curexc_type = 0;
+    tstate->curexc_value = 0;
+    tstate->curexc_traceback = 0;
+#endif
+}
+#endif
+
+/* PyObjectGetAttrStr (used by PyObjectGetAttrStrNoError) */
+#if CYTHON_USE_TYPE_SLOTS
+static CYTHON_INLINE PyObject* __Pyx_PyObject_GetAttrStr(PyObject* obj, PyObject* attr_name) {
+    PyTypeObject* tp = Py_TYPE(obj);
+    if (likely(tp->tp_getattro))
+        return tp->tp_getattro(obj, attr_name);
+    return PyObject_GetAttr(obj, attr_name);
+}
+#endif
+
+/* PyObjectGetAttrStrNoError (used by GetBuiltinName) */
+#if __PYX_LIMITED_VERSION_HEX < 0x030d0000
+static void __Pyx_PyObject_GetAttrStr_ClearAttributeError(void) {
+    __Pyx_PyThreadState_declare
+    __Pyx_PyThreadState_assign
+    if (likely(__Pyx_PyErr_ExceptionMatches(PyExc_AttributeError)))
+        __Pyx_PyErr_Clear();
+}
+#endif
+static CYTHON_INLINE PyObject* __Pyx_PyObject_GetAttrStrNoError(PyObject* obj, PyObject* attr_name) {
+    PyObject *result;
+#if __PYX_LIMITED_VERSION_HEX >= 0x030d0000
+    (void) PyObject_GetOptionalAttr(obj, attr_name, &result);
+    return result;
+#else
+#if CYTHON_COMPILING_IN_CPYTHON && CYTHON_USE_TYPE_SLOTS
+    PyTypeObject* tp = Py_TYPE(obj);
+    if (likely(tp->tp_getattro == PyObject_GenericGetAttr)) {
+        return _PyObject_GenericGetAttrWithDict(obj, attr_name, NULL, 1);
+    }
+#endif
+    result = __Pyx_PyObject_GetAttrStr(obj, attr_name);
+    if (unlikely(!result)) {
+        __Pyx_PyObject_GetAttrStr_ClearAttributeError();
+    }
+    return result;
+#endif
+}
+
+/* GetBuiltinName */
+static PyObject *__Pyx_GetBuiltinName(PyObject *name) {
+    PyObject* result = __Pyx_PyObject_GetAttrStrNoError(__pyx_mstate_global->__pyx_b, name);
+    if (unlikely(!result) && !PyErr_Occurred()) {
+        PyErr_Format(PyExc_NameError,
+            "name '%U' is not defined", name);
+    }
+    return result;
+}
 
 /* GetItemInt */
 static PyObject *__Pyx_GetItemInt_Generic(PyObject *o, PyObject* j) {
@@ -6218,16 +6961,6 @@ static CYTHON_INLINE PyObject* __Pyx_PyObject_CallOneArg(PyObject *func, PyObjec
     return __Pyx_PyObject_FastCall(func, args+1, 1 | __Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET);
 }
 
-/* PyObjectGetAttrStr (used by PyObjectGetMethod) */
-#if CYTHON_USE_TYPE_SLOTS
-static CYTHON_INLINE PyObject* __Pyx_PyObject_GetAttrStr(PyObject* obj, PyObject* attr_name) {
-    PyTypeObject* tp = Py_TYPE(obj);
-    if (likely(tp->tp_getattro))
-        return tp->tp_getattro(obj, attr_name);
-    return PyObject_GetAttr(obj, attr_name);
-}
-#endif
-
 /* PyObjectGetMethod (used by PyObjectCallMethod0) */
 #if !(CYTHON_VECTORCALL && (__PYX_LIMITED_VERSION_HEX >= 0x030C0000 || (!CYTHON_COMPILING_IN_LIMITED_API && PY_VERSION_HEX >= 0x03090000)))
 static int __Pyx_PyObject_GetMethod(PyObject *obj, PyObject *name, PyObject **method) {
@@ -6486,155 +7219,7 @@ static CYTHON_INLINE PyObject* __Pyx_PyList_Pop(PyObject* L) {
 }
 #endif
 
-/* PyErrExceptionMatches (used by PyObjectGetAttrStrNoError) */
-#if CYTHON_FAST_THREAD_STATE
-static int __Pyx_PyErr_ExceptionMatchesTuple(PyObject *exc_type, PyObject *tuple) {
-    Py_ssize_t i, n;
-    n = PyTuple_GET_SIZE(tuple);
-    for (i=0; i<n; i++) {
-        if (exc_type == PyTuple_GET_ITEM(tuple, i)) return 1;
-    }
-    for (i=0; i<n; i++) {
-        if (__Pyx_PyErr_GivenExceptionMatches(exc_type, PyTuple_GET_ITEM(tuple, i))) return 1;
-    }
-    return 0;
-}
-static CYTHON_INLINE int __Pyx_PyErr_ExceptionMatchesInState(PyThreadState* tstate, PyObject* err) {
-    int result;
-    PyObject *exc_type;
-#if PY_VERSION_HEX >= 0x030C00A6
-    PyObject *current_exception = tstate->current_exception;
-    if (unlikely(!current_exception)) return 0;
-    exc_type = (PyObject*) Py_TYPE(current_exception);
-    if (exc_type == err) return 1;
-#else
-    exc_type = tstate->curexc_type;
-    if (exc_type == err) return 1;
-    if (unlikely(!exc_type)) return 0;
-#endif
-    #if CYTHON_AVOID_BORROWED_REFS
-    Py_INCREF(exc_type);
-    #endif
-    if (unlikely(PyTuple_Check(err))) {
-        result = __Pyx_PyErr_ExceptionMatchesTuple(exc_type, err);
-    } else {
-        result = __Pyx_PyErr_GivenExceptionMatches(exc_type, err);
-    }
-    #if CYTHON_AVOID_BORROWED_REFS
-    Py_DECREF(exc_type);
-    #endif
-    return result;
-}
-#endif
-
-/* PyErrFetchRestore (used by PyObjectGetAttrStrNoError) */
-#if CYTHON_FAST_THREAD_STATE
-static CYTHON_INLINE void __Pyx_ErrRestoreInState(PyThreadState *tstate, PyObject *type, PyObject *value, PyObject *tb) {
-#if PY_VERSION_HEX >= 0x030C00A6
-    PyObject *tmp_value;
-    assert(type == NULL || (value != NULL && type == (PyObject*) Py_TYPE(value)));
-    if (value) {
-        #if CYTHON_COMPILING_IN_CPYTHON
-        if (unlikely(((PyBaseExceptionObject*) value)->traceback != tb))
-        #endif
-            PyException_SetTraceback(value, tb);
-    }
-    tmp_value = tstate->current_exception;
-    tstate->current_exception = value;
-    Py_XDECREF(tmp_value);
-    Py_XDECREF(type);
-    Py_XDECREF(tb);
-#else
-    PyObject *tmp_type, *tmp_value, *tmp_tb;
-    tmp_type = tstate->curexc_type;
-    tmp_value = tstate->curexc_value;
-    tmp_tb = tstate->curexc_traceback;
-    tstate->curexc_type = type;
-    tstate->curexc_value = value;
-    tstate->curexc_traceback = tb;
-    Py_XDECREF(tmp_type);
-    Py_XDECREF(tmp_value);
-    Py_XDECREF(tmp_tb);
-#endif
-}
-static CYTHON_INLINE void __Pyx_ErrFetchInState(PyThreadState *tstate, PyObject **type, PyObject **value, PyObject **tb) {
-#if PY_VERSION_HEX >= 0x030C00A6
-    PyObject* exc_value;
-    exc_value = tstate->current_exception;
-    tstate->current_exception = 0;
-    *value = exc_value;
-    *type = NULL;
-    *tb = NULL;
-    if (exc_value) {
-        *type = (PyObject*) Py_TYPE(exc_value);
-        Py_INCREF(*type);
-        #if CYTHON_COMPILING_IN_CPYTHON
-        *tb = ((PyBaseExceptionObject*) exc_value)->traceback;
-        Py_XINCREF(*tb);
-        #else
-        *tb = PyException_GetTraceback(exc_value);
-        #endif
-    }
-#else
-    *type = tstate->curexc_type;
-    *value = tstate->curexc_value;
-    *tb = tstate->curexc_traceback;
-    tstate->curexc_type = 0;
-    tstate->curexc_value = 0;
-    tstate->curexc_traceback = 0;
-#endif
-}
-#endif
-
-/* PyObjectGetAttrStrNoError (used by HasAttr) */
-#if __PYX_LIMITED_VERSION_HEX < 0x030d0000
-static void __Pyx_PyObject_GetAttrStr_ClearAttributeError(void) {
-    __Pyx_PyThreadState_declare
-    __Pyx_PyThreadState_assign
-    if (likely(__Pyx_PyErr_ExceptionMatches(PyExc_AttributeError)))
-        __Pyx_PyErr_Clear();
-}
-#endif
-static CYTHON_INLINE PyObject* __Pyx_PyObject_GetAttrStrNoError(PyObject* obj, PyObject* attr_name) {
-    PyObject *result;
-#if __PYX_LIMITED_VERSION_HEX >= 0x030d0000
-    (void) PyObject_GetOptionalAttr(obj, attr_name, &result);
-    return result;
-#else
-#if CYTHON_COMPILING_IN_CPYTHON && CYTHON_USE_TYPE_SLOTS
-    PyTypeObject* tp = Py_TYPE(obj);
-    if (likely(tp->tp_getattro == PyObject_GenericGetAttr)) {
-        return _PyObject_GenericGetAttrWithDict(obj, attr_name, NULL, 1);
-    }
-#endif
-    result = __Pyx_PyObject_GetAttrStr(obj, attr_name);
-    if (unlikely(!result)) {
-        __Pyx_PyObject_GetAttrStr_ClearAttributeError();
-    }
-    return result;
-#endif
-}
-
-/* HasAttr (used by ImportImpl) */
-#if __PYX_LIMITED_VERSION_HEX < 0x030d0000
-static CYTHON_INLINE int __Pyx_HasAttr(PyObject *o, PyObject *n) {
-    PyObject *r;
-    if (unlikely(!PyUnicode_Check(n))) {
-        PyErr_SetString(PyExc_TypeError,
-                        "hasattr(): attribute name must be string");
-        return -1;
-    }
-    r = __Pyx_PyObject_GetAttrStrNoError(o, n);
-    if (!r) {
-        return (unlikely(PyErr_Occurred())) ? -1 : 0;
-    } else {
-        Py_DECREF(r);
-        return 1;
-    }
-}
-#endif
-
-/* TupleAndListFromArray (used by ImportImpl) */
+/* TupleAndListFromArray (used by fastcall) */
 #if !CYTHON_COMPILING_IN_CPYTHON && CYTHON_METH_FASTCALL
 static CYTHON_INLINE PyObject *
 __Pyx_PyTuple_FromArray(PyObject *const *src, Py_ssize_t n)
@@ -6687,138 +7272,6 @@ __Pyx_PyList_FromArray(PyObject *const *src, Py_ssize_t n)
     if (unlikely(res == NULL)) return NULL;
     __Pyx_copy_object_array(src, ((PyListObject*)res)->ob_item, n);
     return res;
-}
-#endif
-
-/* ImportImpl (used by Import) */
-static int __Pyx__Import_GetModule(PyObject *qualname, PyObject **module) {
-    PyObject *imported_module = PyImport_GetModule(qualname);
-    if (unlikely(!imported_module)) {
-        *module = NULL;
-        if (PyErr_Occurred()) {
-            return -1;
-        }
-        return 0;
-    }
-    *module = imported_module;
-    return 1;
-}
-static int __Pyx__Import_Lookup(PyObject *qualname, PyObject *const *imported_names, Py_ssize_t len_imported_names, PyObject **module) {
-    PyObject *imported_module;
-    PyObject *top_level_package_name;
-    Py_ssize_t i;
-    int status, module_found;
-    Py_ssize_t dot_index;
-    module_found = __Pyx__Import_GetModule(qualname, &imported_module);
-    if (unlikely(!module_found || module_found == -1)) {
-        *module = NULL;
-        return module_found;
-    }
-    if (imported_names) {
-        for (i = 0; i < len_imported_names; i++) {
-            PyObject *imported_name = imported_names[i];
-#if __PYX_LIMITED_VERSION_HEX < 0x030d0000
-            int has_imported_attribute = PyObject_HasAttr(imported_module, imported_name);
-#else
-            int has_imported_attribute = PyObject_HasAttrWithError(imported_module, imported_name);
-            if (unlikely(has_imported_attribute == -1)) goto error;
-#endif
-            if (!has_imported_attribute) {
-                goto not_found;
-            }
-        }
-        *module = imported_module;
-        return 1;
-    }
-    dot_index = PyUnicode_FindChar(qualname, '.', 0, PY_SSIZE_T_MAX, 1);
-    if (dot_index == -1) {
-        *module = imported_module;
-        return 1;
-    }
-    if (unlikely(dot_index == -2)) goto error;
-    top_level_package_name = PyUnicode_Substring(qualname, 0, dot_index);
-    if (unlikely(!top_level_package_name)) goto error;
-    Py_DECREF(imported_module);
-    status = __Pyx__Import_GetModule(top_level_package_name, module);
-    Py_DECREF(top_level_package_name);
-    return status;
-error:
-    Py_DECREF(imported_module);
-    *module = NULL;
-    return -1;
-not_found:
-    Py_DECREF(imported_module);
-    *module = NULL;
-    return 0;
-}
-static PyObject *__Pyx__Import(PyObject *name, PyObject *const *imported_names, Py_ssize_t len_imported_names, PyObject *qualname, PyObject *moddict, int level) {
-    PyObject *module = 0;
-    PyObject *empty_dict = 0;
-    PyObject *from_list = 0;
-    int module_found;
-    if (!qualname) {
-        qualname = name;
-    }
-    module_found = __Pyx__Import_Lookup(qualname, imported_names, len_imported_names, &module);
-    if (likely(module_found == 1)) {
-        return module;
-    } else if (unlikely(module_found == -1)) {
-        return NULL;
-    }
-    empty_dict = PyDict_New();
-    if (unlikely(!empty_dict))
-        goto bad;
-    if (imported_names) {
-#if CYTHON_COMPILING_IN_CPYTHON
-        from_list = __Pyx_PyList_FromArray(imported_names, len_imported_names);
-        if (unlikely(!from_list))
-            goto bad;
-#else
-        from_list = PyList_New(len_imported_names);
-        if (unlikely(!from_list)) goto bad;
-        for (Py_ssize_t i=0; i<len_imported_names; ++i) {
-            if (PyList_SetItem(from_list, i, __Pyx_NewRef(imported_names[i])) < 0) goto bad;
-        }
-#endif
-    }
-    if (level == -1) {
-        const char* package_sep = strchr(__Pyx_MODULE_NAME, '.');
-        if (package_sep != (0)) {
-            module = PyImport_ImportModuleLevelObject(
-                name, moddict, empty_dict, from_list, 1);
-            if (unlikely(!module)) {
-                if (unlikely(!PyErr_ExceptionMatches(PyExc_ImportError)))
-                    goto bad;
-                PyErr_Clear();
-            }
-        }
-        level = 0;
-    }
-    if (!module) {
-        module = PyImport_ImportModuleLevelObject(
-            name, moddict, empty_dict, from_list, level);
-    }
-bad:
-    Py_XDECREF(from_list);
-    Py_XDECREF(empty_dict);
-    return module;
-}
-
-/* Import */
-static PyObject *__Pyx_Import(PyObject *name, PyObject *const *imported_names, Py_ssize_t len_imported_names, PyObject *qualname, int level) {
-    return __Pyx__Import(name, imported_names, len_imported_names, qualname, __pyx_mstate_global->__pyx_d, level);
-}
-
-/* PyObjectFastCallMethod */
-#if !CYTHON_VECTORCALL || PY_VERSION_HEX < 0x03090000
-static PyObject *__Pyx_PyObject_FastCallMethod(PyObject *name, PyObject *const *args, size_t nargsf) {
-    PyObject *result;
-    PyObject *attr = PyObject_GetAttr(args[0], name);
-    if (unlikely(!attr))
-        return NULL;
-    result = __Pyx_PyObject_FastCall(attr, args+1, nargsf - 1);
-    Py_DECREF(attr);
-    return result;
 }
 #endif
 
@@ -7424,124 +7877,231 @@ static void __Pyx_RaiseArgtupleInvalid(
                  (num_expected == 1) ? "" : "s", num_found);
 }
 
-/* ArgTypeTestFunc (used by ArgTypeTest) */
-static int __Pyx__ArgTypeTest(PyObject *obj, PyTypeObject *type, const char *name, int exact)
-{
-    __Pyx_TypeName type_name;
-    __Pyx_TypeName obj_type_name;
-    PyObject *extra_info = __pyx_mstate_global->__pyx_empty_unicode;
-    int from_annotation_subclass = 0;
-    if (unlikely(!type)) {
-        PyErr_SetString(PyExc_SystemError, "Missing type object");
-        return 0;
-    }
-    else if (!exact) {
-        if (likely(__Pyx_TypeCheck(obj, type))) return 1;
-    } else if (exact == 2) {
-        if (__Pyx_TypeCheck(obj, type)) {
-            from_annotation_subclass = 1;
-            extra_info = __pyx_mstate_global->__pyx_kp_u_Note_that_Cython_is_deliberately;
-        }
-    }
-    type_name = __Pyx_PyType_GetFullyQualifiedName(type);
-    obj_type_name = __Pyx_PyType_GetFullyQualifiedName(Py_TYPE(obj));
-    PyErr_Format(PyExc_TypeError,
-        "Argument '%.200s' has incorrect type (expected " __Pyx_FMT_TYPENAME
-        ", got " __Pyx_FMT_TYPENAME ")"
-#if __PYX_LIMITED_VERSION_HEX < 0x030C0000
-        "%s%U"
-#endif
-        , name, type_name, obj_type_name
-#if __PYX_LIMITED_VERSION_HEX < 0x030C0000
-        , (from_annotation_subclass ? ". " : ""), extra_info
-#endif
-        );
-#if __PYX_LIMITED_VERSION_HEX >= 0x030C0000
-    if (exact == 2 && from_annotation_subclass) {
-        PyObject *res;
-        PyObject *vargs[2];
-        vargs[0] = PyErr_GetRaisedException();
-        vargs[1] = extra_info;
-        res = PyObject_VectorcallMethod(__pyx_mstate_global->__pyx_kp_u_add_note, vargs, 2, NULL);
-        Py_XDECREF(res);
-        PyErr_SetRaisedException(vargs[0]);
-    }
-#endif
-    __Pyx_DECREF_TypeName(type_name);
-    __Pyx_DECREF_TypeName(obj_type_name);
-    return 0;
+/* PyObjectCall2Args (used by CallUnboundCMethod1) */
+static CYTHON_INLINE PyObject* __Pyx_PyObject_Call2Args(PyObject* function, PyObject* arg1, PyObject* arg2) {
+    PyObject *args[3] = {NULL, arg1, arg2};
+    return __Pyx_PyObject_FastCall(function, args+1, 2 | __Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET);
 }
 
-/* GetBuiltinName (used by GetModuleGlobalName) */
-static PyObject *__Pyx_GetBuiltinName(PyObject *name) {
-    PyObject* result = __Pyx_PyObject_GetAttrStrNoError(__pyx_mstate_global->__pyx_b, name);
-    if (unlikely(!result) && !PyErr_Occurred()) {
-        PyErr_Format(PyExc_NameError,
-            "name '%U' is not defined", name);
+/* CallUnboundCMethod1 */
+#if CYTHON_COMPILING_IN_CPYTHON
+static CYTHON_INLINE PyObject* __Pyx_CallUnboundCMethod1(__Pyx_CachedCFunction* cfunc, PyObject* self, PyObject* arg) {
+    int was_initialized =  __Pyx_CachedCFunction_GetAndSetInitializing(cfunc);
+    if (likely(was_initialized == 2 && cfunc->func)) {
+        int flag = cfunc->flag;
+        if (flag == METH_O) {
+            return __Pyx_CallCFunction(cfunc, self, arg);
+        } else if (flag == METH_FASTCALL) {
+            return __Pyx_CallCFunctionFast(cfunc, self, &arg, 1);
+        } else if (flag == (METH_FASTCALL | METH_KEYWORDS)) {
+            return __Pyx_CallCFunctionFastWithKeywords(cfunc, self, &arg, 1, NULL);
+        }
+    }
+#if CYTHON_COMPILING_IN_CPYTHON_FREETHREADING
+    else if (unlikely(was_initialized == 1)) {
+        __Pyx_CachedCFunction tmp_cfunc = {
+#ifndef __cplusplus
+            0
+#endif
+        };
+        tmp_cfunc.type = cfunc->type;
+        tmp_cfunc.method_name = cfunc->method_name;
+        return __Pyx__CallUnboundCMethod1(&tmp_cfunc, self, arg);
+    }
+#endif
+    PyObject* result = __Pyx__CallUnboundCMethod1(cfunc, self, arg);
+    __Pyx_CachedCFunction_SetFinishedInitializing(cfunc);
+    return result;
+}
+#endif
+static PyObject* __Pyx__CallUnboundCMethod1(__Pyx_CachedCFunction* cfunc, PyObject* self, PyObject* arg){
+    PyObject *result = NULL;
+    if (unlikely(!cfunc->func && !cfunc->method) && unlikely(__Pyx_TryUnpackUnboundCMethod(cfunc) < 0)) return NULL;
+#if CYTHON_COMPILING_IN_CPYTHON
+    if (cfunc->func && (cfunc->flag & METH_VARARGS)) {
+        PyObject *args = PyTuple_New(1);
+        if (unlikely(!args)) return NULL;
+        Py_INCREF(arg);
+        PyTuple_SET_ITEM(args, 0, arg);
+        if (cfunc->flag & METH_KEYWORDS)
+            result = __Pyx_CallCFunctionWithKeywords(cfunc, self, args, NULL);
+        else
+            result = __Pyx_CallCFunction(cfunc, self, args);
+        Py_DECREF(args);
+    } else
+#endif
+    {
+        result = __Pyx_PyObject_Call2Args(cfunc->method, self, arg);
     }
     return result;
 }
 
-/* PyDictVersioning (used by GetModuleGlobalName) */
-#if CYTHON_USE_DICT_VERSIONS && CYTHON_USE_TYPE_SLOTS
-static CYTHON_INLINE PY_UINT64_T __Pyx_get_tp_dict_version(PyObject *obj) {
-    PyObject *dict = Py_TYPE(obj)->tp_dict;
-    return likely(dict) ? __PYX_GET_DICT_VERSION(dict) : 0;
-}
-static CYTHON_INLINE PY_UINT64_T __Pyx_get_object_dict_version(PyObject *obj) {
-    PyObject **dictptr = NULL;
-    Py_ssize_t offset = Py_TYPE(obj)->tp_dictoffset;
-    if (offset) {
-#if CYTHON_COMPILING_IN_CPYTHON
-        dictptr = (likely(offset > 0)) ? (PyObject **) ((char *)obj + offset) : _PyObject_GetDictPtr(obj);
-#else
-        dictptr = _PyObject_GetDictPtr(obj);
-#endif
+/* dict_getitem_default */
+static PyObject* __Pyx_PyDict_GetItemDefault(PyObject* d, PyObject* key, PyObject* default_value) {
+    PyObject* value;
+#if !CYTHON_COMPILING_IN_PYPY || PYPY_VERSION_NUM >= 0x07020000
+    value = PyDict_GetItemWithError(d, key);
+    if (unlikely(!value)) {
+        if (unlikely(PyErr_Occurred()))
+            return NULL;
+        value = default_value;
     }
-    return (dictptr && *dictptr) ? __PYX_GET_DICT_VERSION(*dictptr) : 0;
+    Py_INCREF(value);
+    if ((1));
+#else
+    if (PyBytes_CheckExact(key) || PyUnicode_CheckExact(key) || PyLong_CheckExact(key)) {
+        value = PyDict_GetItem(d, key);
+        if (unlikely(!value)) {
+            value = default_value;
+        }
+        Py_INCREF(value);
+    }
+#endif
+    else {
+        if (default_value == Py_None)
+            value = __Pyx_CallUnboundCMethod1(&__pyx_mstate_global->__pyx_umethod_PyDict_Type_get, d, key);
+        else
+            value = __Pyx_CallUnboundCMethod2(&__pyx_mstate_global->__pyx_umethod_PyDict_Type_get, d, key, default_value);
+    }
+    return value;
 }
-static CYTHON_INLINE int __Pyx_object_dict_version_matches(PyObject* obj, PY_UINT64_T tp_dict_version, PY_UINT64_T obj_dict_version) {
-    PyObject *dict = Py_TYPE(obj)->tp_dict;
-    if (unlikely(!dict) || unlikely(tp_dict_version != __PYX_GET_DICT_VERSION(dict)))
-        return 0;
-    return obj_dict_version == __Pyx_get_object_dict_version(obj);
+
+/* HasAttr (used by ImportImpl) */
+#if __PYX_LIMITED_VERSION_HEX < 0x030d0000
+static CYTHON_INLINE int __Pyx_HasAttr(PyObject *o, PyObject *n) {
+    PyObject *r;
+    if (unlikely(!PyUnicode_Check(n))) {
+        PyErr_SetString(PyExc_TypeError,
+                        "hasattr(): attribute name must be string");
+        return -1;
+    }
+    r = __Pyx_PyObject_GetAttrStrNoError(o, n);
+    if (!r) {
+        return (unlikely(PyErr_Occurred())) ? -1 : 0;
+    } else {
+        Py_DECREF(r);
+        return 1;
+    }
 }
 #endif
 
-/* GetModuleGlobalName */
-#if CYTHON_USE_DICT_VERSIONS
-static PyObject *__Pyx__GetModuleGlobalName(PyObject *name, PY_UINT64_T *dict_version, PyObject **dict_cached_value)
+/* ImportImpl (used by Import) */
+static int __Pyx__Import_GetModule(PyObject *qualname, PyObject **module) {
+    PyObject *imported_module = PyImport_GetModule(qualname);
+    if (unlikely(!imported_module)) {
+        *module = NULL;
+        if (PyErr_Occurred()) {
+            return -1;
+        }
+        return 0;
+    }
+    *module = imported_module;
+    return 1;
+}
+static int __Pyx__Import_Lookup(PyObject *qualname, PyObject *const *imported_names, Py_ssize_t len_imported_names, PyObject **module) {
+    PyObject *imported_module;
+    PyObject *top_level_package_name;
+    Py_ssize_t i;
+    int status, module_found;
+    Py_ssize_t dot_index;
+    module_found = __Pyx__Import_GetModule(qualname, &imported_module);
+    if (unlikely(!module_found || module_found == -1)) {
+        *module = NULL;
+        return module_found;
+    }
+    if (imported_names) {
+        for (i = 0; i < len_imported_names; i++) {
+            PyObject *imported_name = imported_names[i];
+#if __PYX_LIMITED_VERSION_HEX < 0x030d0000
+            int has_imported_attribute = PyObject_HasAttr(imported_module, imported_name);
 #else
-static CYTHON_INLINE PyObject *__Pyx__GetModuleGlobalName(PyObject *name)
+            int has_imported_attribute = PyObject_HasAttrWithError(imported_module, imported_name);
+            if (unlikely(has_imported_attribute == -1)) goto error;
 #endif
-{
-    PyObject *result;
-#if CYTHON_COMPILING_IN_LIMITED_API
-    if (unlikely(!__pyx_m)) {
-        if (!PyErr_Occurred())
-            PyErr_SetNone(PyExc_NameError);
+            if (!has_imported_attribute) {
+                goto not_found;
+            }
+        }
+        *module = imported_module;
+        return 1;
+    }
+    dot_index = PyUnicode_FindChar(qualname, '.', 0, PY_SSIZE_T_MAX, 1);
+    if (dot_index == -1) {
+        *module = imported_module;
+        return 1;
+    }
+    if (unlikely(dot_index == -2)) goto error;
+    top_level_package_name = PyUnicode_Substring(qualname, 0, dot_index);
+    if (unlikely(!top_level_package_name)) goto error;
+    Py_DECREF(imported_module);
+    status = __Pyx__Import_GetModule(top_level_package_name, module);
+    Py_DECREF(top_level_package_name);
+    return status;
+error:
+    Py_DECREF(imported_module);
+    *module = NULL;
+    return -1;
+not_found:
+    Py_DECREF(imported_module);
+    *module = NULL;
+    return 0;
+}
+static PyObject *__Pyx__Import(PyObject *name, PyObject *const *imported_names, Py_ssize_t len_imported_names, PyObject *qualname, PyObject *moddict, int level) {
+    PyObject *module = 0;
+    PyObject *empty_dict = 0;
+    PyObject *from_list = 0;
+    int module_found;
+    if (!qualname) {
+        qualname = name;
+    }
+    module_found = __Pyx__Import_Lookup(qualname, imported_names, len_imported_names, &module);
+    if (likely(module_found == 1)) {
+        return module;
+    } else if (unlikely(module_found == -1)) {
         return NULL;
     }
-    result = PyObject_GetAttr(__pyx_m, name);
-    if (likely(result)) {
-        return result;
-    }
-    PyErr_Clear();
-#elif CYTHON_AVOID_BORROWED_REFS || CYTHON_AVOID_THREAD_UNSAFE_BORROWED_REFS
-    if (unlikely(__Pyx_PyDict_GetItemRef(__pyx_mstate_global->__pyx_d, name, &result) == -1)) PyErr_Clear();
-    __PYX_UPDATE_DICT_CACHE(__pyx_mstate_global->__pyx_d, result, *dict_cached_value, *dict_version)
-    if (likely(result)) {
-        return result;
-    }
+    empty_dict = PyDict_New();
+    if (unlikely(!empty_dict))
+        goto bad;
+    if (imported_names) {
+#if CYTHON_COMPILING_IN_CPYTHON
+        from_list = __Pyx_PyList_FromArray(imported_names, len_imported_names);
+        if (unlikely(!from_list))
+            goto bad;
 #else
-    result = _PyDict_GetItem_KnownHash(__pyx_mstate_global->__pyx_d, name, ((PyASCIIObject *) name)->hash);
-    __PYX_UPDATE_DICT_CACHE(__pyx_mstate_global->__pyx_d, result, *dict_cached_value, *dict_version)
-    if (likely(result)) {
-        return __Pyx_NewRef(result);
-    }
-    PyErr_Clear();
+        from_list = PyList_New(len_imported_names);
+        if (unlikely(!from_list)) goto bad;
+        for (Py_ssize_t i=0; i<len_imported_names; ++i) {
+            if (PyList_SetItem(from_list, i, __Pyx_NewRef(imported_names[i])) < 0) goto bad;
+        }
 #endif
-    return __Pyx_GetBuiltinName(name);
+    }
+    if (level == -1) {
+        const char* package_sep = strchr(__Pyx_MODULE_NAME, '.');
+        if (package_sep != (0)) {
+            module = PyImport_ImportModuleLevelObject(
+                name, moddict, empty_dict, from_list, 1);
+            if (unlikely(!module)) {
+                if (unlikely(!PyErr_ExceptionMatches(PyExc_ImportError)))
+                    goto bad;
+                PyErr_Clear();
+            }
+        }
+        level = 0;
+    }
+    if (!module) {
+        module = PyImport_ImportModuleLevelObject(
+            name, moddict, empty_dict, from_list, level);
+    }
+bad:
+    Py_XDECREF(from_list);
+    Py_XDECREF(empty_dict);
+    return module;
+}
+
+/* Import */
+static PyObject *__Pyx_Import(PyObject *name, PyObject *const *imported_names, Py_ssize_t len_imported_names, PyObject *qualname, int level) {
+    return __Pyx__Import(name, imported_names, len_imported_names, qualname, __pyx_mstate_global->__pyx_d, level);
 }
 
 /* dict_setdefault (used by FetchCommonType) */
@@ -9127,6 +9687,116 @@ static PyObject *__Pyx_Object_VectorcallMethod_CallFromBuilder(PyObject *name, P
     return result;
 }
 #endif
+
+/* ArgTypeTestFunc (used by ArgTypeTest) */
+static int __Pyx__ArgTypeTest(PyObject *obj, PyTypeObject *type, const char *name, int exact)
+{
+    __Pyx_TypeName type_name;
+    __Pyx_TypeName obj_type_name;
+    PyObject *extra_info = __pyx_mstate_global->__pyx_empty_unicode;
+    int from_annotation_subclass = 0;
+    if (unlikely(!type)) {
+        PyErr_SetString(PyExc_SystemError, "Missing type object");
+        return 0;
+    }
+    else if (!exact) {
+        if (likely(__Pyx_TypeCheck(obj, type))) return 1;
+    } else if (exact == 2) {
+        if (__Pyx_TypeCheck(obj, type)) {
+            from_annotation_subclass = 1;
+            extra_info = __pyx_mstate_global->__pyx_kp_u_Note_that_Cython_is_deliberately;
+        }
+    }
+    type_name = __Pyx_PyType_GetFullyQualifiedName(type);
+    obj_type_name = __Pyx_PyType_GetFullyQualifiedName(Py_TYPE(obj));
+    PyErr_Format(PyExc_TypeError,
+        "Argument '%.200s' has incorrect type (expected " __Pyx_FMT_TYPENAME
+        ", got " __Pyx_FMT_TYPENAME ")"
+#if __PYX_LIMITED_VERSION_HEX < 0x030C0000
+        "%s%U"
+#endif
+        , name, type_name, obj_type_name
+#if __PYX_LIMITED_VERSION_HEX < 0x030C0000
+        , (from_annotation_subclass ? ". " : ""), extra_info
+#endif
+        );
+#if __PYX_LIMITED_VERSION_HEX >= 0x030C0000
+    if (exact == 2 && from_annotation_subclass) {
+        PyObject *res;
+        PyObject *vargs[2];
+        vargs[0] = PyErr_GetRaisedException();
+        vargs[1] = extra_info;
+        res = PyObject_VectorcallMethod(__pyx_mstate_global->__pyx_kp_u_add_note, vargs, 2, NULL);
+        Py_XDECREF(res);
+        PyErr_SetRaisedException(vargs[0]);
+    }
+#endif
+    __Pyx_DECREF_TypeName(type_name);
+    __Pyx_DECREF_TypeName(obj_type_name);
+    return 0;
+}
+
+/* PyDictVersioning (used by GetModuleGlobalName) */
+#if CYTHON_USE_DICT_VERSIONS && CYTHON_USE_TYPE_SLOTS
+static CYTHON_INLINE PY_UINT64_T __Pyx_get_tp_dict_version(PyObject *obj) {
+    PyObject *dict = Py_TYPE(obj)->tp_dict;
+    return likely(dict) ? __PYX_GET_DICT_VERSION(dict) : 0;
+}
+static CYTHON_INLINE PY_UINT64_T __Pyx_get_object_dict_version(PyObject *obj) {
+    PyObject **dictptr = NULL;
+    Py_ssize_t offset = Py_TYPE(obj)->tp_dictoffset;
+    if (offset) {
+#if CYTHON_COMPILING_IN_CPYTHON
+        dictptr = (likely(offset > 0)) ? (PyObject **) ((char *)obj + offset) : _PyObject_GetDictPtr(obj);
+#else
+        dictptr = _PyObject_GetDictPtr(obj);
+#endif
+    }
+    return (dictptr && *dictptr) ? __PYX_GET_DICT_VERSION(*dictptr) : 0;
+}
+static CYTHON_INLINE int __Pyx_object_dict_version_matches(PyObject* obj, PY_UINT64_T tp_dict_version, PY_UINT64_T obj_dict_version) {
+    PyObject *dict = Py_TYPE(obj)->tp_dict;
+    if (unlikely(!dict) || unlikely(tp_dict_version != __PYX_GET_DICT_VERSION(dict)))
+        return 0;
+    return obj_dict_version == __Pyx_get_object_dict_version(obj);
+}
+#endif
+
+/* GetModuleGlobalName */
+#if CYTHON_USE_DICT_VERSIONS
+static PyObject *__Pyx__GetModuleGlobalName(PyObject *name, PY_UINT64_T *dict_version, PyObject **dict_cached_value)
+#else
+static CYTHON_INLINE PyObject *__Pyx__GetModuleGlobalName(PyObject *name)
+#endif
+{
+    PyObject *result;
+#if CYTHON_COMPILING_IN_LIMITED_API
+    if (unlikely(!__pyx_m)) {
+        if (!PyErr_Occurred())
+            PyErr_SetNone(PyExc_NameError);
+        return NULL;
+    }
+    result = PyObject_GetAttr(__pyx_m, name);
+    if (likely(result)) {
+        return result;
+    }
+    PyErr_Clear();
+#elif CYTHON_AVOID_BORROWED_REFS || CYTHON_AVOID_THREAD_UNSAFE_BORROWED_REFS
+    if (unlikely(__Pyx_PyDict_GetItemRef(__pyx_mstate_global->__pyx_d, name, &result) == -1)) PyErr_Clear();
+    __PYX_UPDATE_DICT_CACHE(__pyx_mstate_global->__pyx_d, result, *dict_cached_value, *dict_version)
+    if (likely(result)) {
+        return result;
+    }
+#else
+    result = _PyDict_GetItem_KnownHash(__pyx_mstate_global->__pyx_d, name, ((PyASCIIObject *) name)->hash);
+    __PYX_UPDATE_DICT_CACHE(__pyx_mstate_global->__pyx_d, result, *dict_cached_value, *dict_version)
+    if (likely(result)) {
+        return __Pyx_NewRef(result);
+    }
+    PyErr_Clear();
+#endif
+    return __Pyx_GetBuiltinName(name);
+}
 
 /* ObjectGetItem */
 #if CYTHON_USE_TYPE_SLOTS

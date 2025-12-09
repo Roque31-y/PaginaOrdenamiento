@@ -12,7 +12,6 @@
         role: "coordinacion",
         materias: [],
         docentes: [],
-        aulas: [],
         grupos: [],
         solicitudes: [],
         horario: [],
@@ -85,21 +84,7 @@
             </div>
         `);
 
-        renderItems(state.aulas, 'tabla-aulas', a => `
-            <div class="item-card">
-                <div class="item-info">
-                    <div class="item-title">${a.clave}</div>
-                    <div class="item-details">
-                        <span class="badge">Capacidad: ${a.capacidad}</span>
-                        <span class="badge">${a.tipo}</span>
-                    </div>
-                </div>
-                <div class="item-actions">
-                    <button class="action-btn" onclick="window.editAula('${a.id}')"><i class="bi bi-pencil"></i></button>
-                    <button class="action-btn delete" onclick="window.deleteAula('${a.id}')"><i class="bi bi-trash"></i></button>
-                </div>
-            </div>
-        `);
+
 
         renderItems(state.grupos, 'tabla-grupos', g => `
             <div class="item-card">
@@ -128,7 +113,6 @@
                     <div class="item-title">${getNombre('grupos', s.grupoId)} - ${getNombre('materias', s.materiaId)}</div>
                     <div class="item-details">
                         <span class="badge">Docente: ${getNombre('docentes', s.docenteId)}</span>
-                        <span class="badge">Aula: ${getNombre('aulas', s.aulaId)}</span>
                         <span class="badge">${s.horas}h/semana</span>
                         <span class="badge">${s.dias.join(', ')}</span>
                     </div>
@@ -166,7 +150,6 @@
                     <div class="title">${getNombre('materias', slot.materiaId)}</div>
                     <div class="meta">Grupo: ${getNombre('grupos', slot.grupoId)}</div>
                     <div class="meta">Docente: ${getNombre('docentes', slot.docenteId)}</div>
-                    <div class="meta">Aula: ${getNombre('aulas', slot.aulaId)}</div>
                 </div></td>`;
             });
             html += '</tr>';
@@ -181,7 +164,6 @@
         if (!item) return '';
         if (catalog === 'materias') return item.clave;
         if (catalog === 'docentes') return item.nombre;
-        if (catalog === 'aulas') return item.clave;
         if (catalog === 'grupos') return item.clave;
         return '';
     }
@@ -192,7 +174,6 @@
         let items = [];
         if (tipo === 'grupo') items = state.grupos;
         if (tipo === 'docente') items = state.docentes;
-        if (tipo === 'aula') items = state.aulas;
         
         items.forEach(item => {
             const opt = document.createElement('option');
@@ -391,61 +372,6 @@
         });
     };
 
-    // ========== CRUD: Aulas ===========
-    window.openAulaModal = (id = null) => {
-        const a = id ? state.aulas.find(x => x.id === id) : null;
-        openModal(a ? 'Editar Aula' : 'Nueva Aula', [
-            { label: 'Clave', name: 'clave', value: a?.clave || '', required: true },
-            { label: 'Capacidad', name: 'capacidad', type: 'number', value: a?.capacidad || '', required: true, min: 10, max: 60 },
-            { label: 'Tipo', name: 'tipo', type: 'select', options: [
-                { value: 'teoria', label: 'Teoría', selected: a?.tipo === 'teoria' },
-                { value: 'laboratorio', label: 'Laboratorio', selected: a?.tipo === 'laboratorio' },
-                { value: 'computo', label: 'Cómputo', selected: a?.tipo === 'computo' }
-            ]}
-        ], (data) => {
-            const aula = {
-                id: a?.id || crypto.randomUUID(),
-                clave: data.get('clave'),
-                capacidad: Number(data.get('capacidad')),
-                tipo: data.get('tipo')
-            };
-            if (a) {
-                Object.assign(a, aula);
-                showSuccess('Aula actualizada');
-            } else {
-                state.aulas.push(aula);
-                showSuccess('Aula creada');
-            }
-            renderCatalogs();
-        });
-    };
-
-    window.editAula = (id) => window.openAulaModal(id);
-
-    window.deleteAula = (id) => {
-        const aula = state.aulas.find(a => a.id === id);
-        Swal.fire({
-            title: '¿Eliminar aula?',
-            text: `Se eliminará "${aula.clave}" y sus solicitudes asociadas`,
-            icon: 'warning',
-            showCancelButton: true,
-            confirmButtonText: 'Sí, eliminar',
-            cancelButtonText: 'Cancelar',
-            confirmButtonColor: '#f87171'
-        }).then(result => {
-            if (result.isConfirmed) {
-                state.aulas = state.aulas.filter(a => a.id !== id);
-                state.solicitudes = state.solicitudes.filter(s => s.aulaId !== id);
-                state.horario = state.horario.filter(h => h.aulaId !== id);
-                renderCatalogs();
-                renderSolicitudes();
-                renderHorario();
-                updateStats();
-                showSuccess('Aula eliminada');
-            }
-        });
-    };
-
     // ========== CRUD: Grupos ===========
     window.openGrupoModal = (id = null) => {
         const g = id ? state.grupos.find(x => x.id === id) : null;
@@ -504,8 +430,8 @@
 
     // ========== CRUD: Solicitudes ===========
     window.openSolicitudModal = () => {
-        if (!state.grupos.length || !state.materias.length || !state.docentes.length || !state.aulas.length) {
-            Swal.fire('Error', 'Primero debes crear catálogos de grupos, materias, docentes y aulas', 'error');
+        if (!state.grupos.length || !state.materias.length || !state.docentes.length) {
+            Swal.fire('Error', 'Primero debes crear catálogos de grupos, materias y docentes', 'error');
             return;
         }
         
@@ -513,7 +439,6 @@
             { label: 'Grupo', name: 'grupo', type: 'select', required: true, options: state.grupos.map(g => ({ value: g.id, label: g.clave })) },
             { label: 'Materia', name: 'materia', type: 'select', required: true, options: state.materias.map(m => ({ value: m.id, label: `${m.clave} - ${m.nombre}` })) },
             { label: 'Docente', name: 'docente', type: 'select', required: true, options: state.docentes.map(d => ({ value: d.id, label: d.nombre })) },
-            { label: 'Aula', name: 'aula', type: 'select', required: true, options: state.aulas.map(a => ({ value: a.id, label: `${a.clave} (${a.tipo})` })) },
             { label: 'Horas requeridas/semana', name: 'horas', type: 'number', value: '', required: true, min: 1, max: 10 },
             { label: 'Días preferidos', name: 'dias', type: 'day-selector', options: DAYS, selected: [...DAYS] },
             { label: 'Horario preferido', name: 'horario', type: 'time-range', desde: '07:00', hasta: '18:00' }
@@ -524,7 +449,6 @@
                 grupoId: data.get('grupo'),
                 materiaId: data.get('materia'),
                 docenteId: data.get('docente'),
-                aulaId: data.get('aula'),
                 horas: Number(data.get('horas')),
                 dias: diasStr ? diasStr.split(',') : [...DAYS],
                 desde: data.get('horario-desde'),
@@ -569,7 +493,7 @@
             title: 'Generando horario global...',
             html: `<p>Procesando <strong>${state.solicitudes.length} solicitudes</strong> de <strong>${new Set(state.solicitudes.map(s => s.grupoId)).size} grupos</strong></p>
                    <p style="color:#94a3b8;font-size:0.9rem">Usando backtracking con Cython</p>
-                   <small style="color:#94a3b8">El algoritmo garantiza que no haya conflictos de horarios entre docentes, grupos y aulas</small>`,
+                   <small style="color:#94a3b8">El algoritmo garantiza que no haya conflictos de horarios entre docentes y grupos</small>`,
             allowOutsideClick: false,
             didOpen: () => Swal.showLoading()
         });
@@ -583,14 +507,20 @@
                 days: DAYS
             };
 
-            // Llamar al servidor Python/Cython
+            // Llamar al servidor Python/Cython con timeout de 30 segundos
+            const controller = new AbortController();
+            const timeoutId = setTimeout(() => controller.abort(), 30000);
+            
             const response = await fetch('http://localhost:5000/api/generar-horario', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
                 },
-                body: JSON.stringify(payload)
+                body: JSON.stringify(payload),
+                signal: controller.signal
             });
+            
+            clearTimeout(timeoutId);
 
             if (!response.ok) {
                 throw new Error('Error en el servidor de backtracking');
@@ -600,143 +530,95 @@
             
             Swal.close();
             
-            if (resultado.success) {
+            // Aceptar soluciones parciales
+            if (resultado.horario && resultado.horario.length > 0) {
                 state.horario = resultado.horario;
                 renderHorario();
                 validarConflictos();
                 updateStats();
-                showSuccess('Horario generado exitosamente con Cython');
+                
+                // Usar estadísticas del backend si están disponibles
+                const stats = resultado.stats || {};
+                const sesionesGeneradas = stats.sesiones_asignadas || resultado.horario.length;
+                const sesionesRequeridas = stats.sesiones_requeridas || state.solicitudes.reduce((sum, s) => sum + s.horas, 0);
+                const porcentajeCobertura = stats.porcentaje_completitud || Math.round((sesionesGeneradas / sesionesRequeridas) * 100);
+                const solicitudesAsignadas = new Set(resultado.horario.map(h => h.solicitudId)).size;
+                const totalSolicitudes = state.solicitudes.length;
+                
+                // Calcular grupos con horario
+                const gruposConHorario = new Set(resultado.horario.map(h => h.grupoId));
+                const totalGrupos = state.grupos.length;
+                
+                if (resultado.success && porcentajeCobertura >= 95) {
+                    Swal.fire({
+                        title: '✅ Horario generado exitosamente',
+                        html: `
+                            <div style="text-align:left;padding:10px;">
+                                <p><strong>📊 Resumen de asignación:</strong></p>
+                                <ul style="list-style:none;padding:0;">
+                                    <li>👥 Grupos con horario: <strong>${gruposConHorario.size}/${totalGrupos}</strong></li>
+                                    <li>✅ Solicitudes asignadas: <strong>${solicitudesAsignadas}/${totalSolicitudes}</strong></li>
+                                    <li>📅 Sesiones generadas: <strong>${sesionesGeneradas}/${sesionesRequeridas}</strong></li>
+                                    <li>📈 Cobertura: <strong style="color:#10b981;">${porcentajeCobertura}%</strong></li>
+                                </ul>
+                            </div>
+                        `,
+                        icon: 'success',
+                        confirmButtonText: 'Ver horario generado'
+                    });
+                } else {
+                    // Mostrar resultado parcial con detalles
+                    Swal.fire({
+                        title: '⚠️ Solución parcial generada',
+                        html: `
+                            <div style="text-align:left;padding:10px;">
+                                <p><strong>📊 Resumen de asignación:</strong></p>
+                                <ul style="list-style:none;padding:0;">
+                                    <li>👥 Grupos con horario: <strong>${gruposConHorario.size}/${totalGrupos}</strong></li>
+                                    <li>✅ Solicitudes asignadas: <strong>${solicitudesAsignadas}/${totalSolicitudes}</strong></li>
+                                    <li>📅 Sesiones generadas: <strong>${sesionesGeneradas}/${sesionesRequeridas}</strong></li>
+                                    <li>📈 Cobertura: <strong style="color:#${porcentajeCobertura >= 70 ? 'f59e0b' : 'ef4444'};">${porcentajeCobertura}%</strong></li>
+                                </ul>
+                                <p style="margin-top:15px;color:#64748b;font-size:0.9rem;">
+                                    El algoritmo no pudo asignar todas las solicitudes debido a restricciones de disponibilidad, turnos o conflictos de horario.
+                                </p>
+                                <p style="color:#64748b;font-size:0.9rem;">
+                                    <strong>Sugerencia:</strong> Revisa la disponibilidad de los docentes y las restricciones de turno en la sección de Validación.
+                                </p>
+                            </div>
+                        `,
+                        icon: 'warning',
+                        confirmButtonText: 'Ver horario generado'
+                    });
+                }
             } else {
-                Swal.fire('Atención', 'No se pudo asignar toda la carga. Revisa las restricciones.', 'warning');
+                Swal.fire({
+                    title: '❌ No se pudo generar ningún horario',
+                    text: 'Las restricciones son demasiado estrictas. Verifica la disponibilidad de docentes, días y horarios.',
+                    icon: 'error'
+                });
             }
         } catch (error) {
             Swal.close();
             console.error('Error al generar horario:', error);
             
-            // Fallback a JavaScript si el servidor no está disponible
+            // Mostrar error si el servidor no está disponible
+            const errorMsg = error.name === 'AbortError' 
+                ? 'El proceso tardó más de 30 segundos. Intenta reducir el número de solicitudes o verifica las restricciones.'
+                : 'El servidor de backtracking no está disponible. Asegúrate de que el servidor Flask esté corriendo en http://localhost:5000';
+            
             Swal.fire({
-                title: 'Servidor Cython no disponible',
-                text: '¿Usar algoritmo JavaScript como respaldo?',
-                icon: 'warning',
-                showCancelButton: true,
-                confirmButtonText: 'Sí, usar JS',
-                cancelButtonText: 'Cancelar'
-            }).then(result => {
-                if (result.isConfirmed) {
-                    generarHorarioFallback();
-                }
+                title: 'Error al generar horario',
+                text: errorMsg,
+                icon: 'error',
+                confirmButtonText: 'Entendido'
             });
         }
     }
 
-    // Fallback JavaScript implementation
-    function generarHorarioFallback() {
-        Swal.fire({
-            title: 'Generando horario global...',
-            html: `<p>Procesando <strong>${state.solicitudes.length} solicitudes</strong> de <strong>${new Set(state.solicitudes.map(s => s.grupoId)).size} grupos</strong></p>
-                   <p style="color:#94a3b8;font-size:0.9rem">Usando algoritmo JavaScript</p>
-                   <small style="color:#94a3b8">Garantizando no conflictos entre docentes, grupos y aulas</small>`,
-            allowOutsideClick: false,
-            didOpen: () => Swal.showLoading()
-        });
 
-        setTimeout(() => {
-            const ordenadas = [...state.solicitudes].sort((a, b) => b.horas - a.horas);
-            const nuevo = [];
-            const exito = tryAssign(0, ordenadas, nuevo);
-            
-            state.horario = nuevo;
-            renderHorario();
-            validarConflictos();
-            updateStats();
-            
-            Swal.close();
-            if (exito) {
-                showSuccess('Horario generado con JavaScript');
-            } else {
-                Swal.fire('Atención', 'No se pudo asignar toda la carga. Revisa las restricciones.', 'warning');
-            }
-        }, 100);
-    }
 
-    function tryAssign(index, solicitudes, horarioActual) {
-        if (index >= solicitudes.length) return true;
-        
-        const sol = solicitudes[index];
-        const docente = state.docentes.find(d => d.id === sol.docenteId);
-        const grupo = state.grupos.find(g => g.id === sol.grupoId);
-        
-        const candidatos = [];
-        DAYS.forEach(day => {
-            if (!sol.dias.includes(day)) return;
-            if (!docente.dias.includes(day)) return;
-            
-            HOURS.forEach(hour => {
-                if (!isWithinWindow(hour, sol.desde, sol.hasta)) return;
-                if (!isWithinWindow(hour, docente.desde, docente.hasta)) return;
-                if (!respetaTurno(grupo, hour)) return;
-                candidatos.push({ day, hour });
-            });
-        });
 
-        candidatos.sort(() => Math.random() - 0.5);
-
-        function backtrackSession(startIdx, sesiones, parcial) {
-            if (sesiones === sol.horas) {
-                horarioActual.push(...parcial);
-                return true;
-            }
-
-            for (let i = startIdx; i < candidatos.length; i++) {
-                const slot = candidatos[i];
-                const conflictos = [...horarioActual, ...parcial];
-                
-                // Validar que no haya conflictos de tiempo
-                const docenteBusy = conflictos.some(h => h.day === slot.day && h.hour === slot.hour && h.docenteId === sol.docenteId);
-                const grupoBusy = conflictos.some(h => h.day === slot.day && h.hour === slot.hour && h.grupoId === sol.grupoId);
-                const aulaBusy = conflictos.some(h => h.day === slot.day && h.hour === slot.hour && h.aulaId === sol.aulaId);
-                
-                if (docenteBusy || grupoBusy || aulaBusy) continue;
-
-                // Validar que el mismo docente no dé más de 2 clases al mismo grupo en el mismo día
-                const sameDocenteGroupDay = conflictos.filter(h => 
-                    h.day === slot.day && 
-                    h.grupoId === sol.grupoId && 
-                    h.docenteId === sol.docenteId
-                ).length;
-                
-                if (sameDocenteGroupDay >= 2) continue;
-
-                parcial.push({
-                    id: crypto.randomUUID(),
-                    solicitudId: sol.id,
-                    grupoId: sol.grupoId,
-                    materiaId: sol.materiaId,
-                    docenteId: sol.docenteId,
-                    aulaId: sol.aulaId,
-                    day: slot.day,
-                    hour: slot.hour
-                });
-
-                if (backtrackSession(i + 1, sesiones + 1, parcial)) return true;
-                parcial.pop();
-            }
-            return false;
-        }
-
-        if (!backtrackSession(0, 0, [])) return false;
-        return tryAssign(index + 1, solicitudes, horarioActual);
-    }
-
-    function isWithinWindow(hour, desde, hasta) {
-        const [dH] = desde.split(':').map(Number);
-        const [hH] = hasta.split(':').map(Number);
-        return hour >= dH && hour < hH;
-    }
-
-    function respetaTurno(grupo, hour) {
-        return grupo.turno === 'matutino' ? hour < 15 : hour >= 12;
-    }
 
     // ========== Validation ===========
     function validarConflictos() {
@@ -745,18 +627,16 @@
 
         state.horario.forEach(h => {
             const key = `${h.day}-${h.hour}`;
-            if (!mapa[key]) mapa[key] = { docentes: {}, grupos: {}, aulas: {}, slots: [] };
+            if (!mapa[key]) mapa[key] = { docentes: {}, grupos: {}, slots: [] };
             mapa[key].slots.push(h);
             mapa[key].docentes[h.docenteId] = (mapa[key].docentes[h.docenteId] || 0) + 1;
             mapa[key].grupos[h.grupoId] = (mapa[key].grupos[h.grupoId] || 0) + 1;
-            mapa[key].aulas[h.aulaId] = (mapa[key].aulas[h.aulaId] || 0) + 1;
         });
 
         Object.entries(mapa).forEach(([key, m]) => {
             const dups = [
                 ...Object.entries(m.docentes).filter(([, c]) => c > 1).map(([id]) => `Docente ${getNombre('docentes', id)}`),
-                ...Object.entries(m.grupos).filter(([, c]) => c > 1).map(([id]) => `Grupo ${getNombre('grupos', id)}`),
-                ...Object.entries(m.aulas).filter(([, c]) => c > 1).map(([id]) => `Aula ${getNombre('aulas', id)}`)
+                ...Object.entries(m.grupos).filter(([, c]) => c > 1).map(([id]) => `Grupo ${getNombre('grupos', id)}`)
             ];
             if (dups.length) {
                 incidencias.push(`<i class="bi bi-x-circle"></i> ${key.replace('-', ' ')}:00 - Traslape: ${dups.join(', ')}`);
@@ -792,7 +672,7 @@
     // ========== Export ===========
     function exportJSON() {
         const data = {
-            catalogos: { materias: state.materias, docentes: state.docentes, aulas: state.aulas, grupos: state.grupos },
+            catalogos: { materias: state.materias, docentes: state.docentes, grupos: state.grupos },
             solicitudes: state.solicitudes,
             horario: state.horario
         };
@@ -801,13 +681,12 @@
     }
 
     function exportCSV() {
-        const header = 'dia,hora,grupo,materia,docente,aula';
+        const header = 'dia,hora,grupo,materia,docente';
         const rows = state.horario.map(h => [
             h.day, h.hour,
             getNombre('grupos', h.grupoId),
             getNombre('materias', h.materiaId),
-            getNombre('docentes', h.docenteId),
-            getNombre('aulas', h.aulaId)
+            getNombre('docentes', h.docenteId)
         ].join(','));
         download('horario.csv', [header, ...rows].join('\n'));
         showSuccess('CSV exportado');
@@ -844,106 +723,110 @@
             // Filtrar horario del grupo
             const horarioGrupo = state.horario.filter(h => h.grupoId === grupo.id);
 
-            // ==================== ENCABEZADO SUPERIOR ====================
-            // Logo y títulos (simulado con texto)
-            doc.setFontSize(9);
+            // ==================== ENCABEZADO SUPERIOR CON ESTILO ====================
+            // Banda superior con color institucional
+            doc.setFillColor(0, 51, 102); // Azul oscuro
+            doc.rect(0, 0, 280, 25, 'F');
+            
+            // Logo y títulos en blanco
+            doc.setTextColor(255, 255, 255);
+            doc.setFontSize(16);
+            doc.setFont(undefined, 'bold');
+            doc.text('UNIVERSIDAD POLITÉCNICA DE VICTORIA', 140, 9, { align: 'center' });
+            
+            doc.setFontSize(11);
+            doc.setFont(undefined, 'normal');
+            doc.text('Secretaría de Educación Pública', 140, 15, { align: 'center' });
+            
+            doc.setFontSize(13);
+            doc.setFont(undefined, 'bold');
+            doc.text('HORARIO DE CLASES', 140, 21, { align: 'center' });
+
+            // ==================== INFORMACIÓN DEL GRUPO EN CAJA ====================
+            const startInfoY = 30;
+            
+            // Caja de información con fondo gris claro
+            doc.setFillColor(245, 245, 245);
+            doc.setDrawColor(200, 200, 200);
+            doc.setLineWidth(0.3);
+            doc.rect(14, startInfoY, 252, 28, 'FD');
+            
+            // Información en grid de 2 columnas
             doc.setTextColor(0, 0, 0);
-            doc.setFont(undefined, 'bold');
-            doc.text('Universidad Politécnica de Victoria', 14, 10);
-            doc.setFont(undefined, 'normal');
-            doc.setFontSize(8);
-            doc.text('Secretaría de Educación', 14, 14);
+            doc.setFontSize(10);
+            const infoStartX = 18;
+            const infoStartY = startInfoY + 6;
+            const colGap = 126;
             
-            // Título principal
-            doc.setFontSize(14);
+            // Columna izquierda
             doc.setFont(undefined, 'bold');
-            doc.text('HORARIO DE CLASES', 140, 12, { align: 'center' });
+            doc.text('Grupo:', infoStartX, infoStartY);
+            doc.setFont(undefined, 'normal');
+            doc.text(grupo.clave, infoStartX + 25, infoStartY);
+            
+            doc.setFont(undefined, 'bold');
+            doc.text('Turno:', infoStartX, infoStartY + 7);
+            doc.setFont(undefined, 'normal');
+            doc.text(grupo.turno.charAt(0).toUpperCase() + grupo.turno.slice(1), infoStartX + 25, infoStartY + 7);
+            
+            doc.setFont(undefined, 'bold');
+            doc.text('Cuatrimestre:', infoStartX, infoStartY + 14);
+            doc.setFont(undefined, 'normal');
+            doc.text(grupo.semestre.toString(), infoStartX + 25, infoStartY + 14);
+            
+            // Columna derecha
+            doc.setFont(undefined, 'bold');
+            doc.text('Periodo:', infoStartX + colGap, infoStartY);
+            doc.setFont(undefined, 'normal');
+            doc.text('Enero-Abril 2025', infoStartX + colGap + 25, infoStartY);
+            
+            doc.setFont(undefined, 'bold');
+            doc.text('Programa:', infoStartX + colGap, infoStartY + 7);
+            doc.setFont(undefined, 'normal');
+            const programaText = doc.splitTextToSize('Ingeniería en TI', 90);
+            doc.text(programaText, infoStartX + colGap + 25, infoStartY + 7);
+            
+            doc.setFont(undefined, 'bold');
+            doc.text('Sede:', infoStartX + colGap, infoStartY + 14);
+            doc.setFont(undefined, 'normal');
+            doc.text('Victoria, Tamaulipas', infoStartX + colGap + 25, infoStartY + 14);
 
-            // ==================== INFORMACIÓN DEL GRUPO ====================
-            const startInfoY = 20;
-            doc.setFontSize(9);
-            doc.setFont(undefined, 'normal');
-            
-            // Información en dos columnas
-            doc.setFont(undefined, 'bold');
-            doc.text('Grupo:', 14, startInfoY);
-            doc.setFont(undefined, 'normal');
-            doc.text(grupo.clave, 35, startInfoY);
-            
-            doc.setFont(undefined, 'bold');
-            doc.text('Matrícula:', 14, startInfoY + 5);
-            doc.setFont(undefined, 'normal');
-            doc.text(grupo.id.substring(0, 10), 35, startInfoY + 5);
-            
-            doc.setFont(undefined, 'bold');
-            doc.text('Periodo Escolar:', 14, startInfoY + 10);
-            doc.setFont(undefined, 'normal');
-            doc.text('ENERO-ABRIL 2025', 35, startInfoY + 10);
-            
-            doc.setFont(undefined, 'bold');
-            doc.text('Programa académico:', 14, startInfoY + 15);
-            doc.setFont(undefined, 'normal');
-            doc.text('INGENIERÍA EN TECNOLOGÍAS DE LA INFORMACIÓN', 35, startInfoY + 15);
-            
-            doc.setFont(undefined, 'bold');
-            doc.text('Plan de Estudio:', 14, startInfoY + 20);
-            doc.setFont(undefined, 'normal');
-            doc.text('ITI-2024', 35, startInfoY + 20);
-            
-            doc.setFont(undefined, 'bold');
-            doc.text('Sede:', 220, startInfoY + 20);
-            doc.setFont(undefined, 'normal');
-            doc.text('VICTORIA', 232, startInfoY + 20);
-
-            // Línea separadora
-            doc.setDrawColor(0, 0, 0);
-            doc.setLineWidth(0.5);
-            doc.line(14, startInfoY + 24, 266, startInfoY + 24);
-
-            // ==================== TABLA DE HORARIOS ====================
-            const tableStartY = startInfoY + 28;
-            const cellHeight = 14;
+            // ==================== TABLA DE HORARIOS MEJORADA ====================
+            const tableStartY = startInfoY + 34;
+            const cellHeight = 12;
             const colWidths = {
-                materia: 50,
-                profesor: 40,
-                grupo: 18,
-                lunes: 20,
-                martes: 20,
-                miercoles: 20,
-                jueves: 20,
-                viernes: 20,
-                sabado: 18
+                materia: 55,
+                profesor: 45,
+                lunes: 24,
+                martes: 24,
+                miercoles: 24,
+                jueves: 24,
+                viernes: 24
             };
 
-            // Encabezados de la tabla
-            doc.setFillColor(240, 240, 240);
-            doc.setDrawColor(0, 0, 0);
-            doc.setLineWidth(0.5);
+            // Encabezados de la tabla con degradado
+            doc.setFillColor(70, 130, 180); // Azul acero
+            doc.setDrawColor(50, 50, 50);
+            doc.setLineWidth(0.4);
             doc.setFont(undefined, 'bold');
             doc.setFontSize(9);
-            doc.setTextColor(0, 0, 0);
+            doc.setTextColor(255, 255, 255);
 
-            // Headers
             const headers = [
-                { text: 'Materias', width: colWidths.materia },
-                { text: 'Profesor', width: colWidths.profesor },
-                { text: 'Grupo', width: colWidths.grupo },
+                { text: 'Materia', width: colWidths.materia },
+                { text: 'Docente', width: colWidths.profesor },
                 { text: 'Lunes', width: colWidths.lunes },
                 { text: 'Martes', width: colWidths.martes },
                 { text: 'Miércoles', width: colWidths.miercoles },
                 { text: 'Jueves', width: colWidths.jueves },
-                { text: 'Viernes', width: colWidths.viernes },
-                { text: 'Sábado', width: colWidths.sabado }
+                { text: 'Viernes', width: colWidths.viernes }
             ];
 
             let currentX = 14;
             headers.forEach(header => {
-                if (header.width > 0) {
-                    doc.setFillColor(240, 240, 240);
-                    doc.rect(currentX, tableStartY, header.width, cellHeight, 'FD');
-                    doc.text(header.text, currentX + (header.width / 2), tableStartY + 9, { align: 'center' });
-                    currentX += header.width;
-                }
+                doc.rect(currentX, tableStartY, header.width, cellHeight, 'FD');
+                doc.text(header.text, currentX + (header.width / 2), tableStartY + 8, { align: 'center' });
+                currentX += header.width;
             });
 
             // Agrupar horario por materia
@@ -954,83 +837,98 @@
                     materiaMap[key] = {
                         materia: getNombre('materias', h.materiaId),
                         docente: getNombre('docentes', h.docenteId),
-                        grupo: grupo.clave,
-                        dias: { Lunes: [], Martes: [], Miércoles: [], Jueves: [], Viernes: [], Sábado: [] }
+                        dias: { Lunes: [], Martes: [], Miércoles: [], Jueves: [], Viernes: [] }
                     };
                 }
                 materiaMap[key].dias[h.day].push(h.hour);
             });
 
-            // Renderizar filas
+            // Renderizar filas con colores alternados
             let currentY = tableStartY + cellHeight;
             doc.setFont(undefined, 'normal');
             doc.setFontSize(8);
+            doc.setTextColor(0, 0, 0);
+            let rowIndex = 0;
 
             Object.values(materiaMap).forEach(item => {
                 currentX = 14;
+                
+                // Alternar color de fondo
+                const bgColor = rowIndex % 2 === 0 ? [255, 255, 255] : [250, 250, 250];
+                rowIndex++;
 
                 // Materia
-                if (colWidths.materia > 0) {
-                    doc.setFillColor(255, 255, 255);
-                    doc.rect(currentX, currentY, colWidths.materia, cellHeight, 'FD');
-                    const materiaLines = doc.splitTextToSize(item.materia, colWidths.materia - 4);
-                    doc.setFont(undefined, 'bold');
-                    doc.text(materiaLines.slice(0, 2), currentX + 2, currentY + 5);
-                    doc.setFont(undefined, 'normal');
-                    currentX += colWidths.materia;
-                }
+                doc.setFillColor(bgColor[0], bgColor[1], bgColor[2]);
+                doc.rect(currentX, currentY, colWidths.materia, cellHeight, 'FD');
+                const materiaLines = doc.splitTextToSize(item.materia, colWidths.materia - 4);
+                doc.setFont(undefined, 'bold');
+                doc.text(materiaLines.slice(0, 2), currentX + 2, currentY + 5);
+                doc.setFont(undefined, 'normal');
+                currentX += colWidths.materia;
 
                 // Profesor
-                if (colWidths.profesor > 0) {
-                    doc.setFillColor(255, 255, 255);
-                    doc.rect(currentX, currentY, colWidths.profesor, cellHeight, 'FD');
-                    const profLines = doc.splitTextToSize(item.docente, colWidths.profesor - 4);
-                    doc.text(profLines.slice(0, 2), currentX + 2, currentY + 5);
-                    currentX += colWidths.profesor;
-                }
-
-                // Grupo
-                if (colWidths.grupo > 0) {
-                    doc.setFillColor(255, 255, 255);
-                    doc.rect(currentX, currentY, colWidths.grupo, cellHeight, 'FD');
-                    doc.text(item.grupo, currentX + (colWidths.grupo / 2), currentY + 9, { align: 'center' });
-                    currentX += colWidths.grupo;
-                }
+                doc.setFillColor(bgColor[0], bgColor[1], bgColor[2]);
+                doc.rect(currentX, currentY, colWidths.profesor, cellHeight, 'FD');
+                const profLines = doc.splitTextToSize(item.docente, colWidths.profesor - 4);
+                doc.setFontSize(7);
+                doc.text(profLines.slice(0, 2), currentX + 2, currentY + 5);
+                doc.setFontSize(8);
+                currentX += colWidths.profesor;
 
                 // Días de la semana
-                ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'].forEach(dia => {
-                    const width = dia === 'Sábado' ? colWidths.sabado : colWidths[dia.toLowerCase()];
-                    if (width > 0) {
-                        doc.setFillColor(255, 255, 255);
-                        doc.rect(currentX, currentY, width, cellHeight, 'FD');
-                        
-                        if (item.dias[dia] && item.dias[dia].length > 0) {
-                            const horas = item.dias[dia].sort((a, b) => a - b);
-                            doc.setFontSize(7);
-                            let textY = currentY + 4;
-                            horas.slice(0, 3).forEach(h => {
-                                doc.text(`${h}:00-${h + 1}:00`, currentX + (width / 2), textY, { align: 'center' });
-                                textY += 3;
-                            });
-                            doc.setFontSize(8);
-                        }
-                        
-                        currentX += width;
+                ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes'].forEach(dia => {
+                    const diaKey = dia.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+                    const width = colWidths[diaKey];
+                    doc.setFillColor(bgColor[0], bgColor[1], bgColor[2]);
+                    doc.rect(currentX, currentY, width, cellHeight, 'FD');
+                    
+                    if (item.dias[dia] && item.dias[dia].length > 0) {
+                        const horas = item.dias[dia].sort((a, b) => a - b);
+                        doc.setFontSize(7);
+                        doc.setFont(undefined, 'bold');
+                        doc.setTextColor(0, 51, 102); // Azul para horarios
+                        let textY = currentY + 4;
+                        horas.slice(0, 3).forEach(h => {
+                            const horaInicio = `${h}:00`.padStart(5, '0');
+                            const horaFin = `${h + 1}:00`.padStart(5, '0');
+                            doc.text(`${horaInicio}`, currentX + (width / 2), textY, { align: 'center' });
+                            textY += 3;
+                        });
+                        doc.setTextColor(0, 0, 0);
+                        doc.setFont(undefined, 'normal');
+                        doc.setFontSize(8);
                     }
+                    
+                    currentX += width;
                 });
 
                 currentY += cellHeight;
             });
 
             // ==================== PIE DE PÁGINA ====================
-            doc.setFontSize(7);
-            doc.setFont(undefined, 'normal');
-            doc.setTextColor(100, 100, 100);
-            
             const footerY = 195;
-            doc.text('UNIVERSIDAD POLITÉCNICA DE VICTORIA', 14, footerY);
-            doc.text(`Total de horas: ${horarioGrupo.length}`, 140, footerY, { align: 'center' });
-            doc.text(`Página ${index + 1} de ${state.grupos.length}`, 252, footerY);
+            doc.setDrawColor(200, 200, 200);
+            doc.setLineWidth(0.3);
+            doc.line(14, footerY, 266, footerY);
+            
+            doc.setFontSize(8);
+            doc.setTextColor(100, 100, 100);
+            doc.setFont(undefined, 'italic');
+            const fecha = new Date().toLocaleDateString('es-MX', { 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric' 
+            });
+            doc.text(`Generado el ${fecha}`, 14, footerY + 5);
+            doc.text(`Página ${index + 1} de ${state.grupos.length}`, 266, footerY + 5, { align: 'right' });
+            
+            // Total de materias
+            const totalMaterias = Object.keys(materiaMap).length;
+            doc.setFont(undefined, 'bold');
+            doc.setTextColor(0, 51, 102);
+            doc.text(`Total de materias: ${totalMaterias}`, 140, footerY + 5, { align: 'center' });
+            doc.setTextColor(0, 0, 0);
+            doc.setFont(undefined, 'normal');
             });
 
             console.log('Guardando PDF...');
@@ -1092,15 +990,14 @@
 
             state.materias = cat.materias || [];
             state.docentes = cat.docentes || [];
-            state.aulas = cat.aulas || [];
             state.grupos = cat.grupos || [];
             state.solicitudes = data.solicitudes || [];
-            state.horario = data.horario || [];
+            // No cargar horarios automáticamente
+            state.horario = [];
             
             console.log('✅ Datos cargados:', {
                 materias: state.materias.length,
                 docentes: state.docentes.length,
-                aulas: state.aulas.length,
                 grupos: state.grupos.length,
                 solicitudes: state.solicitudes.length,
                 horario: state.horario.length
@@ -1122,10 +1019,6 @@
         state.docentes.push(
             { id: crypto.randomUUID(), nombre: 'Ana Ruiz', correo: 'ana@uni.mx', dias: [...DAYS], desde: '07:00', hasta: '14:00' },
             { id: crypto.randomUUID(), nombre: 'Luis Pérez', correo: 'luis@uni.mx', dias: [...DAYS], desde: '10:00', hasta: '18:00' }
-        );
-        state.aulas.push(
-            { id: crypto.randomUUID(), clave: 'A-101', capacidad: 40, tipo: 'teoria' },
-            { id: crypto.randomUUID(), clave: 'LAB-3', capacidad: 30, tipo: 'computo' }
         );
         state.grupos.push(
             { id: crypto.randomUUID(), clave: 'ITI-602', semestre: 6, turno: 'matutino', cupo: 35 },
@@ -1169,6 +1062,7 @@
         el('btn-export-json').addEventListener('click', exportJSON);
         el('btn-export-csv').addEventListener('click', exportCSV);
         el('btn-export-pdf').addEventListener('click', exportPDF);
+        el('btn-visualizar-grafo').addEventListener('click', visualizarGrafo);
         
         document.querySelectorAll('input[name="role"]').forEach(r => {
             r.addEventListener('change', (e) => setRole(e.target.value));
@@ -1178,8 +1072,292 @@
         el('modal-main').addEventListener('click', (e) => {
             if (e.target.id === 'modal-main') closeModal();
         });
+
+        // Modal de grafo
+        el('modal-grafo-close').addEventListener('click', () => {
+            el('modal-grafo').style.display = 'none';
+        });
+        el('modal-grafo').addEventListener('click', (e) => {
+            if (e.target.id === 'modal-grafo') el('modal-grafo').style.display = 'none';
+        });
         
         setRole('coordinacion');
+    }
+
+    // ==================== VISUALIZACIÓN DE GRAFO ====================
+    let grafoSimulation = null;
+
+    function visualizarGrafo() {
+        if (!state.horario || state.horario.length === 0) {
+            Swal.fire({
+                icon: 'warning',
+                title: 'Sin Datos',
+                text: 'No hay horarios generados para visualizar',
+                confirmButtonColor: '#4A90E2'
+            });
+            return;
+        }
+
+        el('modal-grafo').style.display = 'flex';
+        renderGrafo();
+    }
+
+    function renderGrafo() {
+        const container = el('grafo-container');
+        container.innerHTML = '';
+
+        const width = container.clientWidth;
+        const height = container.clientHeight;
+
+        // Crear datos del grafo
+        const nodes = [];
+        const links = [];
+        const nodeMap = new Map();
+
+        // Agregar nodos de grupos
+        state.grupos.forEach(grupo => {
+            const node = {
+                id: `grupo-${grupo.id}`,
+                label: grupo.clave,
+                type: 'grupo',
+                data: grupo
+            };
+            nodes.push(node);
+            nodeMap.set(node.id, node);
+        });
+
+        // Agregar nodos de materias
+        state.materias.forEach(materia => {
+            const node = {
+                id: `materia-${materia.id}`,
+                label: materia.nombre,
+                type: 'materia',
+                data: materia
+            };
+            nodes.push(node);
+            nodeMap.set(node.id, node);
+        });
+
+        // Agregar nodos de docentes
+        state.docentes.forEach(docente => {
+            const node = {
+                id: `docente-${docente.id}`,
+                label: docente.nombre,
+                type: 'docente',
+                data: docente
+            };
+            nodes.push(node);
+            nodeMap.set(node.id, node);
+        });
+
+        // Crear enlaces basados en el horario
+        const linkSet = new Set();
+        state.horario.forEach(sesion => {
+            const grupoId = `grupo-${sesion.grupoId}`;
+            const materiaId = `materia-${sesion.materiaId}`;
+            const docenteId = `docente-${sesion.docenteId}`;
+
+            // Grupo -> Materia
+            const gmKey = `${grupoId}-${materiaId}`;
+            if (!linkSet.has(gmKey)) {
+                links.push({
+                    source: grupoId,
+                    target: materiaId,
+                    type: 'grupo-materia'
+                });
+                linkSet.add(gmKey);
+            }
+
+            // Materia -> Docente
+            const mdKey = `${materiaId}-${docenteId}`;
+            if (!linkSet.has(mdKey)) {
+                links.push({
+                    source: materiaId,
+                    target: docenteId,
+                    type: 'materia-docente'
+                });
+                linkSet.add(mdKey);
+            }
+        });
+
+        // Configurar SVG
+        const svg = d3.select(container)
+            .append('svg')
+            .attr('width', width)
+            .attr('height', height)
+            .call(d3.zoom()
+                .scaleExtent([0.1, 4])
+                .on('zoom', (event) => {
+                    g.attr('transform', event.transform);
+                })
+            );
+
+        const g = svg.append('g');
+
+        // Simulación de fuerzas
+        grafoSimulation = d3.forceSimulation(nodes)
+            .force('link', d3.forceLink(links).id(d => d.id).distance(150))
+            .force('charge', d3.forceManyBody().strength(-800))
+            .force('center', d3.forceCenter(width / 2, height / 2))
+            .force('collision', d3.forceCollide().radius(50));
+
+        // Dibujar enlaces
+        const link = g.append('g')
+            .selectAll('line')
+            .data(links)
+            .enter()
+            .append('line')
+            .attr('class', d => `link-${d.type}`)
+            .attr('stroke', '#999')
+            .attr('stroke-opacity', 0.6)
+            .attr('stroke-width', 2);
+
+        // Dibujar nodos
+        const node = g.append('g')
+            .selectAll('g')
+            .data(nodes)
+            .enter()
+            .append('g')
+            .attr('class', d => `node-${d.type}`)
+            .call(d3.drag()
+                .on('start', dragstarted)
+                .on('drag', dragged)
+                .on('end', dragended)
+            );
+
+        // Círculos de nodos
+        node.append('circle')
+            .attr('r', d => d.type === 'grupo' ? 25 : d.type === 'materia' ? 20 : 18)
+            .attr('fill', d => {
+                if (d.type === 'grupo') return '#4A90E2';
+                if (d.type === 'materia') return '#E94B3C';
+                return '#50C878';
+            })
+            .attr('stroke', '#fff')
+            .attr('stroke-width', 3)
+            .style('cursor', 'pointer');
+
+        // Etiquetas
+        node.append('text')
+            .text(d => {
+                if (d.type === 'grupo') return d.label;
+                if (d.type === 'materia') {
+                    // Abreviar nombre de materia
+                    const words = d.label.split(' ');
+                    return words.length > 2 ? words.slice(0, 2).join(' ') + '...' : d.label;
+                }
+                // Abreviar nombre de docente
+                const parts = d.label.split(' ');
+                return parts.length > 1 ? `${parts[0]} ${parts[parts.length - 1]}` : d.label;
+            })
+            .attr('text-anchor', 'middle')
+            .attr('dy', d => d.type === 'grupo' ? 40 : d.type === 'materia' ? 35 : 33)
+            .attr('font-size', '11px')
+            .attr('font-weight', 'bold')
+            .attr('fill', '#333')
+            .style('pointer-events', 'none');
+
+        // Tooltip
+        const tooltip = d3.select('body')
+            .append('div')
+            .style('position', 'absolute')
+            .style('background', 'rgba(0, 0, 0, 0.8)')
+            .style('color', '#fff')
+            .style('padding', '8px 12px')
+            .style('border-radius', '4px')
+            .style('font-size', '12px')
+            .style('pointer-events', 'none')
+            .style('opacity', 0)
+            .style('z-index', 10000);
+
+        node.on('mouseover', function(event, d) {
+            tooltip.transition().duration(200).style('opacity', 1);
+            let content = `<strong>${d.label}</strong><br>`;
+            if (d.type === 'grupo') {
+                content += `Turno: ${d.data.turno}<br>`;
+                content += `Programa: ${d.data.programa}`;
+            } else if (d.type === 'materia') {
+                content += `Horas: ${d.data.horas}<br>`;
+                content += `Días: ${d.data.dias.join(', ')}`;
+            } else if (d.type === 'docente') {
+                const sesiones = state.horario.filter(h => h.docenteId === d.data.id).length;
+                content += `Sesiones asignadas: ${sesiones}`;
+            }
+            tooltip.html(content)
+                .style('left', (event.pageX + 10) + 'px')
+                .style('top', (event.pageY - 10) + 'px');
+        })
+        .on('mouseout', function() {
+            tooltip.transition().duration(200).style('opacity', 0);
+        });
+
+        // Actualizar posiciones en cada tick
+        grafoSimulation.on('tick', () => {
+            link
+                .attr('x1', d => d.source.x)
+                .attr('y1', d => d.source.y)
+                .attr('x2', d => d.target.x)
+                .attr('y2', d => d.target.y);
+
+            node.attr('transform', d => `translate(${d.x},${d.y})`);
+        });
+
+        // Funciones de arrastre
+        function dragstarted(event, d) {
+            if (!event.active) grafoSimulation.alphaTarget(0.3).restart();
+            d.fx = d.x;
+            d.fy = d.y;
+        }
+
+        function dragged(event, d) {
+            d.fx = event.x;
+            d.fy = event.y;
+        }
+
+        function dragended(event, d) {
+            if (!event.active) grafoSimulation.alphaTarget(0);
+            d.fx = null;
+            d.fy = null;
+        }
+
+        // Filtros de visualización
+        el('grafo-toggle-grupos').addEventListener('change', updateVisibility);
+        el('grafo-toggle-materias').addEventListener('change', updateVisibility);
+        el('grafo-toggle-docentes').addEventListener('change', updateVisibility);
+        el('btn-reset-grafo').addEventListener('click', () => {
+            grafoSimulation.alpha(1).restart();
+            svg.transition().duration(750).call(
+                d3.zoom().transform,
+                d3.zoomIdentity
+            );
+        });
+
+        function updateVisibility() {
+            const showGrupos = el('grafo-toggle-grupos').checked;
+            const showMaterias = el('grafo-toggle-materias').checked;
+            const showDocentes = el('grafo-toggle-docentes').checked;
+
+            node.style('display', d => {
+                if (d.type === 'grupo' && !showGrupos) return 'none';
+                if (d.type === 'materia' && !showMaterias) return 'none';
+                if (d.type === 'docente' && !showDocentes) return 'none';
+                return 'block';
+            });
+
+            link.style('display', d => {
+                const sourceNode = nodeMap.get(typeof d.source === 'object' ? d.source.id : d.source);
+                const targetNode = nodeMap.get(typeof d.target === 'object' ? d.target.id : d.target);
+                
+                if (sourceNode.type === 'grupo' && !showGrupos) return 'none';
+                if (targetNode.type === 'grupo' && !showGrupos) return 'none';
+                if (sourceNode.type === 'materia' && !showMaterias) return 'none';
+                if (targetNode.type === 'materia' && !showMaterias) return 'none';
+                if (sourceNode.type === 'docente' && !showDocentes) return 'none';
+                if (targetNode.type === 'docente' && !showDocentes) return 'none';
+                
+                return 'block';
+            });
+        }
     }
 
     document.addEventListener('DOMContentLoaded', init);
